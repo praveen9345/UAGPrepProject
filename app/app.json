@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a2540",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      },
+      "package": "com.appdesk.part107",
+      "versionCode": 3
+    },
+    "extra": {
+      "eas": {
+        "projectId": "TODO — set after `eas init` (needs Expo account; do not invent)"
+      },
+      "priceUsdFull": 24.99,
+      "priceUsdLaunch": 19.99,
+      "revenueCatEntitlement": "pro"
+    },
+    "ios": {
+      "buildNumber": "3",
+      "bundleIdentifier": "com.appdesk.part107",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Not used."
+      },
+      "supportsTablet": true
+    },
+    "name": "UAGPrep",
+    "orientation": "portrait",
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "uagprep",
+    "slug": "uagprep",
+    "userInterfaceStyle": "automatic",
+    "version": "1.0.2",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a2540"
+    },
+    "updates": {
+      "checkAutomatically": "ON_ERROR_RECOVERY"
+    }
+  }
+}

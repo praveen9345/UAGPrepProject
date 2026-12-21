@@ -1,0 +1,3041 @@
+{
+ "ui": {
+  "en": {
+   "home": "Home",
+   "learn": "Learn",
+   "chart": "Chart Trainer",
+   "fly": "Can I fly here?",
+   "practice": "Practice",
+   "mock": "Mock Exam",
+   "progress": "Progress",
+   "strategy": "Strategy",
+   "ready": "Readiness",
+   "startMock": "Start 60-question mock",
+   "drillWeak": "Drill my weakest topic",
+   "chartDrill": "Chart Gauntlet",
+   "today": "Today's session",
+   "streak": "day streak",
+   "answered": "questions answered",
+   "accuracy": "accuracy",
+   "passMark": "Pass mark 70% · 42/60",
+   "examNote": "The FAA exam is English-only (14 CFR 107.61), so questions stay in English. Interface and help text follow your language.",
+   "search": "Search lessons, symbols, strategy…",
+   "learnTitle": "Learn — plain language, cited rules",
+   "chartTitle": "Chart Trainer — tap the chart",
+   "practiceTitle": "Practice by topic",
+   "mockTitle": "Mock exam — exam-faithful",
+   "progressTitle": "Progress",
+   "next": "Next →",
+   "previous": "← Previous",
+   "finish": "Finish & see results",
+   "submitExam": "Submit exam",
+   "exit": "Exit",
+   "markReview": "⚑ Mark for review",
+   "marked": "⚑ Marked",
+   "question": "Question",
+   "of": "of",
+   "unlockPro": "Unlock Pro",
+   "proActive": "Pro unlocked",
+   "freeTier": "Free tier",
+   "diagnostic": "10-question diagnostic",
+   "flashcards": "Flashcards",
+   "reviewDue": "Review due",
+   "bookmarked": "Bookmarked",
+   "studyPlan": "Your study plan",
+   "accuracyByTopic": "Accuracy by topic",
+   "savePlan": "Save study plan",
+   "saved": "Saved ✓",
+   "heroKicker": "CHART-FIRST · SECTIONAL TRAINING · SINCE 26 OCT 2026",
+   "heroTitle": "Pass Part 107 by learning to read sectional charts.",
+   "heroBody": "Tap any airspace, airport or obstacle on the training chart and see its floor, ceiling and CTAF — then prove it on timed 60-question mocks weighted to the current PSI blueprint (Regulations 48 · Operations 25 · Airspace 20 · Weather 5 · Loading 2).",
+   "readyStart": "Take the 10-question diagnostic in Practice, or jump straight into a mock.",
+   "chartCardDesc": "15 chart questions: floors, ceilings, CTAF, MEF, obstructions, SUA, LAANC.",
+   "weakDesc": "Answer a few practice questions and your weakest topic appears here.",
+   "dueTitle": "Review due questions",
+   "dueNone": "Nothing due yet. Missed questions come back tomorrow automatically.",
+   "freeHead": "Free: 100 questions, diagnostic, chart trainer. Pro: everything.",
+   "proHead": "Full bank + timed 60-question mocks unlocked",
+   "lockPro": "Lock Pro (preview free tier)",
+   "previewNote": "In this space the unlock is a preview toggle — no payment is taken. In the store app this is a one-time in-app purchase, restorable on every platform.",
+   "planDesc": "Most learners need 15–25 hours over 2–3 weeks. Set your test date and daily goal.",
+   "testDate": "Test date",
+   "experience": "Aviation experience",
+   "dailyGoal": "Daily goal",
+   "questionsWord": "questions",
+   "todayWord": "Today",
+   "notStarted": "not started",
+   "ofTest": "of test",
+   "weakKicker": "WEAK-AREA DRILL",
+   "srsKicker": "SPACED REPETITION",
+   "airspaceKicker": "AIRSPACE · 20% OF TEST",
+   "errSaveSession": "Could not save your session: {msg}",
+   "errBookmark": "Could not update bookmark: {msg}",
+   "errSettings": "Could not save settings: {msg}",
+   "errPro": "Could not update Pro: {msg}",
+   "dismiss": "Dismiss message",
+   "loading": "Loading your progress…",
+   "loadError": "Could not load saved progress.",
+   "retry": "Retry",
+   "nothingDue": "Nothing due for review yet — missed questions return tomorrow. Try a topic practice set meanwhile.",
+   "ifaceLang": "Interface language",
+   "mainNav": "Main",
+   "mainNavMobile": "Main mobile",
+   "topicPractice": "{topic} practice",
+   "diagnosticTitle": "Diagnostic — 10 questions",
+   "gauntletTitle": "Chart Gauntlet",
+   "mockSessionTitle": "Mock exam — 60 questions",
+   "dueSessionTitle": "Due for review",
+   "bookmarksTitle": "Bookmarked questions",
+   "flashcardsTitle": "Flashcards — recall first",
+   "heroStats": "~$175 at PSI · 73,914 tests in 2025, 82.96% passed",
+   "readinessAria": "Readiness {n} percent",
+   "lastMock": "Last mock: {c}/{t}. Ready when you score consistently over 80% on full timed mocks.",
+   "basedPractice": "Based on practice accuracy so far. Take a full mock for a true readiness score.",
+   "weakAt": "{topic} at {acc}% — drill it now.",
+   "dueOne": "1 question due today. Missed questions return tomorrow; correct ones stretch to 3, 7, 16, 35 days.",
+   "dueMany": "{n} questions due today. Missed questions return tomorrow; correct ones stretch to 3, 7, 16, 35 days.",
+   "freeProAria": "Free and Pro",
+   "priceLine": "launch $19.99 · $24.99 full · one-time",
+   "free": "Free",
+   "freeQ": "{n} questions across all topics",
+   "freeDiag": "10-question diagnostic + Chart Gauntlet sample",
+   "freeChart": "Chart Trainer, lessons, METAR decoder, flashcards",
+   "freeSrs": "Spaced repetition, bookmarks, progress",
+   "proLine": "Pro — one-time, no subscription",
+   "proAll": "All {n} questions",
+   "proMocks": "Timed 60-question / 2-hour mock exams",
+   "proSets": "Full topic sets, weak-area drills on the whole bank",
+   "proRetake": "Less than 1/5 of a ~$175 retake",
+   "daysToTest": "{n} days to test day.",
+   "datePassed": "That date has passed — pick a new one.",
+   "expNotSet": "Not set",
+   "expNone": "None — start with Learn",
+   "expSome": "Some drone / aviation",
+   "expPilot": "Licensed pilot",
+   "testDateAria": "Test date",
+   "expAria": "Aviation experience",
+   "dailyGoalAria": "Daily goal in questions",
+   "dailyGoalBar": "Daily goal {c} of {g}",
+   "bankNote": "Bank: {n} original cited questions ({chart} chart), weighted toward the current blueprint. {target}-question launch bank reached (see Strategy).",
+   "accuracyAria": "{topic} accuracy {n} percent",
+   "learnDesc": "Short lessons per ACS area. Teach first, then quiz — the opposite of the apps people complain about.",
+   "searchLessons": "Search lessons",
+   "searchLessonsPh": "Search lessons…",
+   "min": "MIN",
+   "traps": "Traps that cost points",
+   "noLessons": "No lessons match “{q}”.",
+   "chartDesc": "A labelled training schematic in sectional style (fictional excerpt, NOT FOR NAVIGATION). Tap any airspace, airport or obstacle to read its floor, ceiling and frequency — exactly the skill the post-26-Oct-2026 test now examines with unseen current-chart images. Sectional editions refresh every 56 days (edition effective 24 Dec 2026; next 18 Feb 2027, then 15 Apr 2027). Practise the same symbols on the FAA's current charts:",
+   "faaLink": "FAA sectional chart files — edition effective 24 Dec 2026 (free, public domain)",
+   "identify": "Identify: {title}",
+   "realChartTitle": "Real current chart — Chicago sectional excerpt",
+   "realChartDesc": "Cropped from the FAA Chicago VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027, then 15 Apr 2027). Public-domain FAA publication (17 U.S.C. § 105). Find Milwaukee Class C (47/SFC, 47/19), Chicago Class B shelves (100/36, 100/40), the Mode C veil and MEF 13/16. Tap the chart to zoom. For training only — NOT FOR NAVIGATION.",
+   "zoom": "Zoom real Chicago sectional excerpt",
+   "shrink": "Shrink real Chicago sectional excerpt",
+   "excerptAlt": "Excerpt of the FAA Chicago sectional chart, edition effective 24 December 2026 (next edition 18 February 2027), showing Milwaukee Class C, Chicago Class B shelves and Lake Michigan",
+   "sourceCaption": "Source: FAA AeroNav, Chicago Sectional PDF, edition effective 24 Dec 2026 — aeronav.faa.gov/visual/12-24-2026/PDFs/Chicago.pdf. Refresh this excerpt on each 56-day cycle (next edition 18 Feb 2027).",
+   "startGauntlet15": "Start Chart Gauntlet (15 questions)",
+   "pipelineNote": "Real-chart pipeline for the store app: cropped FAA raster excerpts (public domain), captioned with chart + edition, refreshed each 56-day cycle. See Strategy.",
+   "legendTitle": "Symbol legend",
+   "searchLegend": "Search symbol legend",
+   "searchLegendPh": "Search symbols — try “dashed” or “MEF”…",
+   "noSymbols": "No symbols match “{q}”.",
+   "chartAria": "Schematic sectional chart training excerpt with Class B, C, D and E airspace, airports, obstructions and special use airspace",
+   "notForNav": "TRAINING EXCERPT — NOT FOR NAVIGATION",
+   "practiceDesc": "Instant feedback with cited explanations. Every answer feeds spaced repetition and your weak-area diagnosis.",
+   "freeTierNote": " Free tier: practising from {pool} of {total} questions.",
+   "ofTestUpper": "OF TEST",
+   "questionsUpper": "QUESTIONS",
+   "accuracySeen": "{acc}% accuracy · {touched}/{bank} seen",
+   "notStartedYet": "Not started yet",
+   "nQuestions": "{n} questions",
+   "all": "All {n}",
+   "diagnosticKicker": "DIAGNOSTIC",
+   "diagnosticDesc": "Mixed topics with chart questions — instant readiness estimate.",
+   "startDiagnostic": "Start diagnostic",
+   "metarTitle": "METAR decoder — tap a token",
+   "metarDesc": "Weather is 5% of the test, but ceiling and wind-direction traps are free points once decoded.",
+   "metarAria": "METAR and TAF decoder",
+   "examplesAria": "Example METARs",
+   "example": "Example {n}",
+   "decode": "Decode {tok}",
+   "tapToken": "Tap any token to decode it.",
+   "mockKicker": "60 QUESTIONS · 3 CHOICES · 120 MINUTES",
+   "mockAim": "70% to pass. Aim for 85%+.",
+   "mockDesc": "Weighted to the current PSI blueprint: Regulations 29 · Operations 15 · Airspace 12 · Weather 3 · Loading 1. Question palette, Mark for Review, calm timer — like the real PSI centre, minus the $175.",
+   "startTimedMock": "Start timed mock",
+   "proGate": "Your first timed 60-question mock is free. Unlimited timed mocks are part of Pro ($19.99 launch, one-time). The free 10-question diagnostic is in Practice.",
+   "freeMockNote": "Your first full mock is free — no Pro needed.",
+   "exportBackup": "Export backup",
+   "restoreBackup": "Restore backup",
+   "backupNote": "Your progress, bookmarks and mocks as a file — never lost again.",
+   "backupSaved": "Backup saved — keep the file safe.",
+   "backupRestored": "Backup restored.",
+   "backupError": "That file is not a valid backup.",
+   "previewNoPay": "Preview unlock in this space — no payment is taken here.",
+   "mockHistory": "Your mock history",
+   "noMocks": "No mocks yet. Most candidates finish the real test in 60–90 minutes; flag hard questions and return to them instead of rushing.",
+   "pass": "PASS",
+   "fail": "FAIL",
+   "ready80": "Ready when you score consistently over 80% on full timed mocks. Failure on the day costs ~$175 and a 14-day wait.",
+   "noQuestions": "No questions in this session.",
+   "back": "Back",
+   "passSuffix": "— PASS",
+   "belowPass": "— below the 70% pass mark",
+   "score85": "Exam-ready territory. Keep the streak with due reviews and one more timed mock before test day.",
+   "score70": "Passing, but close. Drill the wrong topics below until mocks sit consistently over 80%.",
+   "scoreLow": "Not yet — and that's useful information, not failure. Review every miss below; they return tomorrow in spaced repetition.",
+   "reviewMisses": "Review your misses ({n})",
+   "yourAnswer": "Your answer:",
+   "correctLabel": "Correct:",
+   "markedLearning": "Marked 'still learning'",
+   "skipped": "Skipped",
+   "doneDashboard": "Done — back to dashboard",
+   "timeRemaining": "Time remaining",
+   "timeElapsed": "Time elapsed",
+   "answeredAria": "{c} of {t} answered",
+   "paletteAria": "Question palette",
+   "goQuestion": "Go to question {n}",
+   "answeredWord": ", answered",
+   "markedWord": ", marked for review",
+   "chartWord": "CHART",
+   "removeBookmark": "Remove bookmark",
+   "saveBookmark": "Bookmark this question",
+   "savedBookmark": "★ Saved",
+   "saveWord": "☆ Save",
+   "chartCaption": "Training excerpt in sectional style — NOT FOR NAVIGATION. Use the Chart Trainer to tap each symbol.",
+   "recallPrompt": "Recall the answer in your head first — then reveal and grade yourself honestly.",
+   "reveal": "Reveal answer",
+   "choicesAria": "Answer choices",
+   "choiceWord": "Choice {letter}: {choice}",
+   "gradeAria": "Grade yourself",
+   "knewIt": "✓ I knew it",
+   "stillLearning": "✗ Still learning",
+   "correctAnswerIs": "Correct answer is {letter}.",
+   "correctWord": "Correct.",
+   "notQuite": "Not quite — correct answer is {letter}.",
+   "sourceWord": "Source: {citation}",
+   "confirmSubmitAria": "Confirm submission",
+   "submitQ": "Submit your mock exam?",
+   "submitSummary": "Answered {c} of {t} · Unanswered {u} · Marked for review {m} · Time used {time} of 120:00.",
+   "yesSubmit": "Yes, submit",
+   "keepWorking": "Keep working",
+   "reportThanks": "Thanks — report saved for review.",
+   "reportWrong": "Report a wrong answer",
+   "whatWrong": "What looks wrong?",
+   "reportPh": "What looks wrong? Cite the rule if you can…",
+   "sendReport": "Send report",
+   "reportEmpty": "Write what looks wrong first.",
+   "correctSeen": "{c}/{t} correct · {touched}/{bank} questions seen",
+   "srs": "Spaced repetition",
+   "dueTodayDesc": "questions due for review today. Missed → tomorrow; correct streaks stretch to 3, 7, 16, 35 days.",
+   "sessionHistory": "Session history",
+   "noSessions": "No sessions yet — your history, streaks and readiness build from your first practice set.",
+   "bookmarksReports": "Bookmarks & reports",
+   "bookmarkedOne": "1 bookmarked question",
+   "bookmarkedMany": "{n} bookmarked questions",
+   "reportOne": "1 wrong-answer report saved.",
+   "reportMany": "{n} wrong-answer reports saved.",
+   "drillBookmarks": "Drill bookmarks",
+   "startAgain": "Start again",
+   "resetDesc": "Deletes all attempts and per-question progress. Settings and reports are kept.",
+   "resetFailed": "Reset failed: {msg}",
+   "resetBtn": "Reset progress…",
+   "yesDelete": "Yes, delete my progress",
+   "cancel": "Cancel",
+   "modePractice": "practice",
+   "modeDiagnostic": "diagnostic",
+   "modeChart": "chart gauntlet",
+   "modeMock": "mock",
+   "modeReview": "review",
+   "modeBookmarks": "bookmarks",
+   "modeFlashcards": "flashcards",
+   "stratKicker": "STRATEGY · SEO · MARKETING · PRICING · LEGAL",
+   "stratTitle": "Launch strategy inside the app",
+   "stratDesc": "Built from deep research dated 21 Dec 2026. Confirmed values carry their source; unverified items are flagged plainly. Launch plan: Apple iOS first; Android deferred until Apple sales are proven. Web needs no account.",
+   "examFacts": "Exam facts (verified)",
+   "payback": "Fee-payback calculator",
+   "paybackDesc": "One-time lifetime price. “Less than 1/5 of a $175 retake.”",
+   "priceAria": "Price",
+   "commissionAria": "Commission",
+   "comm15": "15% store (Small Business / Play)",
+   "comm30": "30% store standard",
+   "commWeb": "~3% web Stripe",
+   "netLine": "Net per sale {net} · {n} sales cover a $99 Apple year.",
+   "calcNote": "Arithmetic, not a forecast. EU VAT-inclusive pricing and exact commission bases to confirm in store consoles.",
+   "listing": "Store listing — copy-ready",
+   "appleName": "Apple name (24/30)",
+   "subtitleLabel": "Subtitle (30/30)",
+   "keywordLabel": "Keyword field (no spaces)",
+   "copyKeywords": "Copy keyword field",
+   "copySubtitle": "Copy subtitle",
+   "copied": "Copied {label}.",
+   "copiedKeywords": "keywords",
+   "copiedSubtitle": "subtitle",
+   "listingNote": "Count the keyword field in bytes at submission (100 max). Google Play: same phrases in natural sentences — no keyword field.",
+   "checklistTitle": "Launch checklist",
+   "check1": "Enrol in Apple Small Business Program (15% — not automatic)",
+   "check2": "Declare EU DSA trader status in App Store Connect",
+   "check3": "Android deferred until Apple sales proven — Play 12-tester closed test is NOT a launch blocker",
+   "check4": "Web: deploy to Cloudflare Pages free tier on *.pages.dev (no custom domain/paid plan; static/edge, sitemap, robots, OG metadata), test there, report the pages.dev URL — no Apple account needed",
+   "check5": "Privacy policy + Terms URLs live; Impressum + Datenschutzerklärung on the German website",
+   "check6": "RevenueCat: one “pro” entitlement, three SKUs ($19.99 launch / $24.99 full)",
+   "check7": "Screenshots: outcome → tap-the-chart → timed mock → proof → paywall contents",
+   "check8": "TestFlight external beta; message testers personally at launch for honest reviews",
+   "check9": "Reply to every store review within 48 hours",
+   "check10": "Refresh chart excerpts on each 56-day sectional cycle; re-verify questions on FAA/PSI bulletins",
+   "freshnessTitle": "Freshness check (daily)",
+   "freshnessDesc": "A daily schedule re-checks FAA Part 107 test changes and the current sectional edition. Sectionals refresh every 56 days: edition effective 24 Dec 2026, next 18 Feb 2027, then 15 Apr 2027.",
+   "lastChecked": "Last checked {when}.",
+   "lastAttemptFailed": " Last attempt failed: {msg}",
+   "notChecked": "Not checked yet in this space.",
+   "checking": "Checking…",
+   "checkNow": "Check FAA updates now",
+   "checkFailed": "Check failed: {msg}",
+   "sources": "Sources",
+   "disclaimer": "Independent study aid. Not affiliated with, endorsed by, or approved by the Federal Aviation Administration (FAA) or PSI. Passing practice tests does not guarantee passing the official exam. The tappable chart is a labelled training schematic; the Chicago excerpt in Chart Trainer is a real crop of the FAA Chicago sectional, edition effective 24 Dec 2026 (next 18 Feb 2027), a public-domain FAA publication (17 U.S.C. § 105). For training only — NOT FOR NAVIGATION. Always verify currency, NOTAMs and TFRs with official sources before flying."
+  },
+  "es": {
+   "home": "Inicio",
+   "learn": "Aprender",
+   "chart": "Carta seccional",
+   "fly": "¿Puedo volar aquí?",
+   "practice": "Practicar",
+   "mock": "Examen simulado",
+   "progress": "Progreso",
+   "strategy": "Estrategia",
+   "ready": "Preparación",
+   "startMock": "Iniciar examen de 60 preguntas",
+   "drillWeak": "Practicar mi tema débil",
+   "chartDrill": "Desafío de cartas",
+   "today": "Sesión de hoy",
+   "streak": "días seguidos",
+   "answered": "preguntas respondidas",
+   "accuracy": "precisión",
+   "passMark": "Aprobado: 70% · 42/60",
+   "examNote": "El examen FAA es solo en inglés (14 CFR 107.61); las preguntas se quedan en inglés. La interfaz sigue tu idioma.",
+   "search": "Buscar lecciones, símbolos, estrategia…",
+   "learnTitle": "Aprender — lenguaje claro, reglas citadas",
+   "chartTitle": "Carta seccional — toca la carta",
+   "practiceTitle": "Practicar por tema",
+   "mockTitle": "Examen simulado — fiel al real",
+   "progressTitle": "Progreso",
+   "next": "Siguiente →",
+   "previous": "← Anterior",
+   "finish": "Terminar y ver resultados",
+   "submitExam": "Entregar examen",
+   "exit": "Salir",
+   "markReview": "⚑ Marcar para revisar",
+   "marked": "⚑ Marcada",
+   "question": "Pregunta",
+   "of": "de",
+   "unlockPro": "Desbloquear Pro",
+   "proActive": "Pro desbloqueado",
+   "freeTier": "Nivel gratuito",
+   "diagnostic": "Diagnóstico de 10 preguntas",
+   "flashcards": "Tarjetas",
+   "reviewDue": "Repaso pendiente",
+   "bookmarked": "Guardadas",
+   "studyPlan": "Tu plan de estudio",
+   "accuracyByTopic": "Precisión por tema",
+   "savePlan": "Guardar plan",
+   "saved": "Guardado ✓",
+   "heroKicker": "CARTAS PRIMERO · ENTRENAMIENTO SECCIONAL · DESDE 26 OCT 2026",
+   "heroTitle": "Aprueba el Part 107 aprendiendo a leer cartas seccionales.",
+   "heroBody": "Toca cualquier espacio aéreo, aeropuerto u obstáculo en la carta de entrenamiento y ve su suelo, techo y CTAF; luego demuéstralo en exámenes de 60 preguntas con el temario PSI actual (Regulaciones 48 · Operaciones 25 · Espacio aéreo 20 · Meteorología 5 · Carga 2).",
+   "readyStart": "Haz el diagnóstico de 10 preguntas en Practicar, o entra directo a un examen simulado.",
+   "chartCardDesc": "15 preguntas de carta: suelos, techos, CTAF, MEF, obstáculos, SUA, LAANC.",
+   "weakDesc": "Responde algunas preguntas y tu tema más débil aparecerá aquí.",
+   "dueTitle": "Repasar preguntas pendientes",
+   "dueNone": "Nada pendiente aún. Las preguntas falladas vuelven mañana automáticamente.",
+   "freeHead": "Gratis: 100 preguntas, diagnóstico y carta. Pro: todo.",
+   "proHead": "Banco completo y exámenes de 60 preguntas desbloqueados",
+   "lockPro": "Bloquear Pro (ver nivel gratuito)",
+   "previewNote": "En este espacio el desbloqueo es una vista previa; no se cobra nada. En la app de la tienda es una compra única restaurable en todas las plataformas.",
+   "planDesc": "La mayoría necesita 15–25 horas en 2–3 semanas. Fija tu fecha de examen y meta diaria.",
+   "testDate": "Fecha de examen",
+   "experience": "Experiencia en aviación",
+   "dailyGoal": "Meta diaria",
+   "questionsWord": "preguntas",
+   "todayWord": "Hoy",
+   "notStarted": "sin empezar",
+   "ofTest": "del examen",
+   "weakKicker": "TEMA DÉBIL",
+   "srsKicker": "REPETICIÓN ESPACIADA",
+   "airspaceKicker": "ESPACIO AÉREO · 20% DEL EXAMEN",
+   "errSaveSession": "No se pudo guardar tu sesión: {msg}",
+   "errBookmark": "No se pudo actualizar el marcador: {msg}",
+   "errSettings": "No se pudieron guardar los ajustes: {msg}",
+   "errPro": "No se pudo actualizar Pro: {msg}",
+   "dismiss": "Cerrar mensaje",
+   "loading": "Cargando tu progreso…",
+   "loadError": "No se pudo cargar el progreso guardado.",
+   "retry": "Reintentar",
+   "nothingDue": "Aún no hay nada pendiente de repaso: las preguntas falladas vuelven mañana. Mientras tanto, prueba un set por tema.",
+   "ifaceLang": "Idioma de la interfaz",
+   "mainNav": "Principal",
+   "mainNavMobile": "Principal móvil",
+   "topicPractice": "Práctica de {topic}",
+   "diagnosticTitle": "Diagnóstico — 10 preguntas",
+   "gauntletTitle": "Desafío de cartas",
+   "mockSessionTitle": "Examen simulado — 60 preguntas",
+   "dueSessionTitle": "Repaso pendiente",
+   "bookmarksTitle": "Preguntas guardadas",
+   "flashcardsTitle": "Tarjetas — recuerda primero",
+   "heroStats": "~$175 en PSI · 73.914 exámenes en 2025, 82,96% aprobados",
+   "readinessAria": "Preparación {n} por ciento",
+   "lastMock": "Último simulado: {c}/{t}. Estarás listo cuando superes el 80% de forma constante en simulados completos cronometrados.",
+   "basedPractice": "Basado en tu precisión de práctica hasta ahora. Haz un simulado completo para una puntuación real de preparación.",
+   "weakAt": "{topic} al {acc}% — practícalo ahora.",
+   "dueOne": "1 pregunta pendiente hoy. Las falladas vuelven mañana; las acertadas se espacian a 3, 7, 16 y 35 días.",
+   "dueMany": "{n} preguntas pendientes hoy. Las falladas vuelven mañana; las acertadas se espacian a 3, 7, 16 y 35 días.",
+   "freeProAria": "Gratis y Pro",
+   "priceLine": "lanzamiento $19,99 · $24,99 completo · pago único",
+   "free": "Gratis",
+   "freeQ": "{n} preguntas de todos los temas",
+   "freeDiag": "Diagnóstico de 10 preguntas + muestra del Desafío de cartas",
+   "freeChart": "Entrenador de cartas, lecciones, decodificador METAR, tarjetas",
+   "freeSrs": "Repetición espaciada, marcadores, progreso",
+   "proLine": "Pro — pago único, sin suscripción",
+   "proAll": "Las {n} preguntas",
+   "proMocks": "Exámenes simulados cronometrados de 60 preguntas / 2 horas",
+   "proSets": "Sets completos por tema y práctica de temas débiles en todo el banco",
+   "proRetake": "Menos de 1/5 de repetir el examen (~$175)",
+   "daysToTest": "Faltan {n} días para el examen.",
+   "datePassed": "Esa fecha ya pasó: elige otra.",
+   "expNotSet": "Sin definir",
+   "expNone": "Ninguna — empieza con Aprender",
+   "expSome": "Algo de drones / aviación",
+   "expPilot": "Piloto con licencia",
+   "testDateAria": "Fecha de examen",
+   "expAria": "Experiencia en aviación",
+   "dailyGoalAria": "Meta diaria en preguntas",
+   "dailyGoalBar": "Meta diaria {c} de {g}",
+   "bankNote": "Banco: {n} preguntas originales citadas ({chart} de carta), ponderadas según el temario actual. Banco de lanzamiento de {target} preguntas alcanzado (ver Estrategia).",
+   "accuracyAria": "Precisión en {topic}: {n} por ciento",
+   "learnDesc": "Lecciones cortas por área ACS. Primero enseñar, luego preguntar: lo contrario de las apps de las que se queja la gente.",
+   "searchLessons": "Buscar lecciones",
+   "searchLessonsPh": "Buscar lecciones…",
+   "min": "MIN",
+   "traps": "Trampas que cuestan puntos",
+   "noLessons": "Ninguna lección coincide con «{q}».",
+   "chartDesc": "Un esquema de entrenamiento etiquetado en estilo de carta seccional (extracto ficticio, NO PARA NAVEGACIÓN). Toca cualquier espacio aéreo, aeropuerto u obstáculo para ver su suelo, techo y frecuencia: justo la habilidad que el examen posterior al 26-oct-2026 evalúa con imágenes de cartas actuales no vistas. Las ediciones seccionales se renuevan cada 56 días (edición vigente desde el 24-dic-2026; siguiente 18-feb-2027, luego 15-abr-2027). Practica los mismos símbolos en las cartas actuales de la FAA:",
+   "faaLink": "Archivos de cartas seccionales de la FAA — edición vigente desde el 24-dic-2026 (gratis, dominio público; edición vigente desde el 24-dic-2026)",
+   "identify": "Identificar: {title}",
+   "realChartTitle": "Carta real actual — extracto seccional de Chicago",
+   "realChartDesc": "Recortado de la carta seccional VFR de Chicago de la FAA, edición vigente desde el 24-dic-2026 (siguiente edición 18-feb-2027, luego 15-abr-2027). Publicación FAA de dominio público (17 U.S.C. § 105). Encuentra la Clase C de Milwaukee (47/SFC, 47/19), los escalones de Clase B de Chicago (100/36, 100/40), el velo Mode C y el MEF 13/16. Toca la carta para ampliar. Solo para entrenamiento — NO PARA NAVEGACIÓN.",
+   "zoom": "Ampliar extracto seccional real de Chicago",
+   "shrink": "Reducir extracto seccional real de Chicago",
+   "excerptAlt": "Extracto de la carta seccional de Chicago de la FAA, edición vigente desde el 24 de diciembre de 2026 (siguiente edición 18 de febrero de 2027), con la Clase C de Milwaukee, los escalones de Clase B de Chicago y el lago Michigan",
+   "sourceCaption": "Fuente: FAA AeroNav, PDF seccional de Chicago, edición vigente desde el 24-dic-2026 — aeronav.faa.gov/visual/12-24-2026/PDFs/Chicago.pdf. Renueva este extracto en cada ciclo de 56 días (siguiente edición 18-feb-2027).",
+   "startGauntlet15": "Iniciar Desafío de cartas (15 preguntas)",
+   "pipelineNote": "Proceso de cartas reales para la app de tienda: extractos ráster FAA recortados (dominio público), con carta y edición indicadas, renovados cada ciclo de 56 días. Ver Estrategia.",
+   "legendTitle": "Leyenda de símbolos",
+   "searchLegend": "Buscar en la leyenda de símbolos",
+   "searchLegendPh": "Buscar símbolos — prueba «discontinua» o «MEF»…",
+   "noSymbols": "Ningún símbolo coincide con «{q}».",
+   "chartAria": "Extracto esquemático de carta seccional de entrenamiento con espacio aéreo Clase B, C, D y E, aeropuertos, obstáculos y espacio aéreo de uso especial",
+   "notForNav": "EXTRACTO DE ENTRENAMIENTO — NO PARA NAVEGACIÓN",
+   "practiceDesc": "Corrección inmediata con explicaciones citadas. Cada respuesta alimenta la repetición espaciada y tu diagnóstico de temas débiles.",
+   "freeTierNote": " Nivel gratuito: practicas con {pool} de {total} preguntas.",
+   "ofTestUpper": "DEL EXAMEN",
+   "questionsUpper": "PREGUNTAS",
+   "accuracySeen": "{acc}% de precisión · {touched}/{bank} vistas",
+   "notStartedYet": "Aún sin empezar",
+   "nQuestions": "{n} preguntas",
+   "all": "Todas ({n})",
+   "diagnosticKicker": "DIAGNÓSTICO",
+   "diagnosticDesc": "Temas mixtos con preguntas de carta: estimación inmediata de preparación.",
+   "startDiagnostic": "Iniciar diagnóstico",
+   "metarTitle": "Decodificador METAR — toca un token",
+   "metarDesc": "La meteorología es el 5% del examen, pero las trampas de techo y dirección del viento son puntos gratis una vez decodificadas.",
+   "metarAria": "Decodificador METAR y TAF",
+   "examplesAria": "METAR de ejemplo",
+   "example": "Ejemplo {n}",
+   "decode": "Decodificar {tok}",
+   "tapToken": "Toca cualquier token para decodificarlo.",
+   "mockKicker": "60 PREGUNTAS · 3 OPCIONES · 120 MINUTOS",
+   "mockAim": "70% para aprobar. Apunta al 85%+.",
+   "mockDesc": "Ponderado según el temario PSI actual: Regulaciones 29 · Operaciones 15 · Espacio aéreo 12 · Meteorología 3 · Carga 1. Paleta de preguntas, marcar para revisar, temporizador tranquilo: como el centro PSI real, sin los $175.",
+   "startTimedMock": "Iniciar simulado cronometrado",
+   "proGate": "Tu primer simulado cronometrado de 60 preguntas es gratis. Los simulados ilimitados forman parte de Pro ($19,99 lanzamiento, pago único). El diagnóstico gratuito de 10 preguntas está en Practicar.",
+   "freeMockNote": "Tu primer simulado completo es gratis — sin Pro.",
+   "exportBackup": "Exportar copia de seguridad",
+   "restoreBackup": "Restaurar copia de seguridad",
+   "backupNote": "Tu progreso, marcadores y exámenes en un archivo — nunca más se pierden.",
+   "backupSaved": "Copia guardada — guarda el archivo.",
+   "backupRestored": "Copia restaurada.",
+   "backupError": "Ese archivo no es una copia válida.",
+   "previewNoPay": "Desbloqueo de vista previa en este espacio: aquí no se cobra nada.",
+   "mockHistory": "Tu historial de simulados",
+   "noMocks": "Aún no hay simulados. La mayoría termina el examen real en 60–90 minutos; marca las preguntas difíciles y vuelve a ellas en vez de correr.",
+   "pass": "APROBADO",
+   "fail": "SUSPENSO",
+   "ready80": "Estarás listo cuando superes el 80% de forma constante en simulados completos cronometrados. Suspender el día del examen cuesta ~$175 y 14 días de espera.",
+   "noQuestions": "No hay preguntas en esta sesión.",
+   "back": "Volver",
+   "passSuffix": "— APROBADO",
+   "belowPass": "— por debajo del 70% para aprobar",
+   "score85": "Territorio de listo para el examen. Mantén la racha con repasos pendientes y un simulado cronometrado más antes del día del examen.",
+   "score70": "Aprobado, pero justo. Practica los temas fallados abajo hasta que los simulados superen el 80% de forma constante.",
+   "scoreLow": "Aún no, y eso es información útil, no un fracaso. Revisa cada fallo abajo; volverán mañana en repetición espaciada.",
+   "reviewMisses": "Revisa tus fallos ({n})",
+   "yourAnswer": "Tu respuesta:",
+   "correctLabel": "Correcta:",
+   "markedLearning": "Marcada como «aún aprendiendo»",
+   "skipped": "Sin responder",
+   "doneDashboard": "Listo — volver al panel",
+   "timeRemaining": "Tiempo restante",
+   "timeElapsed": "Tiempo transcurrido",
+   "answeredAria": "{c} de {t} respondidas",
+   "paletteAria": "Paleta de preguntas",
+   "goQuestion": "Ir a la pregunta {n}",
+   "answeredWord": ", respondida",
+   "markedWord": ", marcada para revisar",
+   "chartWord": "CARTA",
+   "removeBookmark": "Quitar marcador",
+   "saveBookmark": "Guardar esta pregunta",
+   "savedBookmark": "★ Guardada",
+   "saveWord": "☆ Guardar",
+   "chartCaption": "Extracto de entrenamiento en estilo seccional — NO PARA NAVEGACIÓN. Usa el entrenador de cartas para tocar cada símbolo.",
+   "recallPrompt": "Recuerda la respuesta en tu cabeza primero; luego revélala y califícate con honestidad.",
+   "reveal": "Revelar respuesta",
+   "choicesAria": "Opciones de respuesta",
+   "choiceWord": "Opción {letter}: {choice}",
+   "gradeAria": "Califícate",
+   "knewIt": "✓ La sabía",
+   "stillLearning": "✗ Aún aprendiendo",
+   "correctAnswerIs": "La respuesta correcta es {letter}.",
+   "correctWord": "Correcto.",
+   "notQuite": "No exactamente: la respuesta correcta es {letter}.",
+   "sourceWord": "Fuente: {citation}",
+   "confirmSubmitAria": "Confirmar entrega",
+   "submitQ": "¿Entregar tu examen simulado?",
+   "submitSummary": "Respondidas {c} de {t} · Sin responder {u} · Marcadas para revisar {m} · Tiempo usado {time} de 120:00.",
+   "yesSubmit": "Sí, entregar",
+   "keepWorking": "Seguir trabajando",
+   "reportThanks": "Gracias: informe guardado para revisión.",
+   "reportWrong": "Informar de una respuesta errónea",
+   "whatWrong": "¿Qué parece mal?",
+   "reportPh": "¿Qué parece mal? Cita la regla si puedes…",
+   "sendReport": "Enviar informe",
+   "reportEmpty": "Escribe primero qué parece mal.",
+   "correctSeen": "{c}/{t} correctas · {touched}/{bank} preguntas vistas",
+   "srs": "Repetición espaciada",
+   "dueTodayDesc": "preguntas pendientes de repaso hoy. Falladas → mañana; las rachas correctas se espacian a 3, 7, 16 y 35 días.",
+   "sessionHistory": "Historial de sesiones",
+   "noSessions": "Aún no hay sesiones: tu historial, rachas y preparación se construyen desde tu primer set de práctica.",
+   "bookmarksReports": "Marcadores e informes",
+   "bookmarkedOne": "1 pregunta guardada",
+   "bookmarkedMany": "{n} preguntas guardadas",
+   "reportOne": "1 informe de respuesta errónea guardado.",
+   "reportMany": "{n} informes de respuestas erróneas guardados.",
+   "drillBookmarks": "Practicar guardadas",
+   "startAgain": "Empezar de nuevo",
+   "resetDesc": "Borra todos los intentos y el progreso por pregunta. Se conservan ajustes e informes.",
+   "resetFailed": "Error al reiniciar: {msg}",
+   "resetBtn": "Reiniciar progreso…",
+   "yesDelete": "Sí, borrar mi progreso",
+   "cancel": "Cancelar",
+   "modePractice": "práctica",
+   "modeDiagnostic": "diagnóstico",
+   "modeChart": "desafío de cartas",
+   "modeMock": "simulado",
+   "modeReview": "repaso",
+   "modeBookmarks": "guardadas",
+   "modeFlashcards": "tarjetas",
+   "stratKicker": "ESTRATEGIA · SEO · MARKETING · PRECIOS · LEGAL",
+   "stratTitle": "Estrategia de lanzamiento dentro de la app",
+   "stratDesc": "Basado en investigación profunda del 21-dic-2026. Los valores confirmados llevan su fuente; lo no verificado se marca claramente. Plan de lanzamiento: Apple iOS primero; Android aplazado hasta demostrar ventas en Apple. La web no necesita cuenta.",
+   "examFacts": "Datos del examen (verificados)",
+   "payback": "Calculadora de recuperación de la cuota",
+   "paybackDesc": "Precio único de por vida. «Menos de 1/5 de repetir el examen ($175)».",
+   "priceAria": "Precio",
+   "commissionAria": "Comisión",
+   "comm15": "15% tienda (Small Business / Play)",
+   "comm30": "30% tienda estándar",
+   "commWeb": "~3% web Stripe",
+   "netLine": "Neto por venta {net} · {n} ventas cubren un año Apple de $99.",
+   "calcNote": "Aritmética, no una previsión. Precios UE con IVA incluido y bases exactas de comisión por confirmar en las consolas de tienda.",
+   "listing": "Ficha de tienda — lista para copiar",
+   "appleName": "Nombre Apple (24/30)",
+   "subtitleLabel": "Subtítulo (30/30)",
+   "keywordLabel": "Campo de palabras clave (sin espacios)",
+   "copyKeywords": "Copiar campo de palabras clave",
+   "copySubtitle": "Copiar subtítulo",
+   "copied": "Copiado: {label}.",
+   "copiedKeywords": "palabras clave",
+   "copiedSubtitle": "subtítulo",
+   "listingNote": "Cuenta el campo de palabras clave en bytes al enviar (máx. 100). Google Play: las mismas frases en oraciones naturales, sin campo de palabras clave.",
+   "checklistTitle": "Lista de lanzamiento",
+   "check1": "Inscribirse en el Apple Small Business Program (15%, no automático)",
+   "check2": "Declarar el estatus de comerciante DSA de la UE en App Store Connect",
+   "check3": "Android aplazado hasta demostrar ventas en Apple: la prueba cerrada de Play con 12 testers NO bloquea el lanzamiento",
+   "check4": "Web: desplegar en Cloudflare Pages gratuito en *.pages.dev (sin dominio propio ni plan de pago; estático/edge, sitemap, robots, metadatos OG), probar allí y comunicar la URL pages.dev; no hace falta cuenta Apple",
+   "check5": "URLs de privacidad y términos activas; Impressum + Datenschutzerklärung en la web alemana",
+   "check6": "RevenueCat: un derecho «pro», tres SKU ($19,99 lanzamiento / $24,99 completo)",
+   "check7": "Capturas: resultado → tocar la carta → simulado cronometrado → prueba → contenido del muro de pago",
+   "check8": "Beta externa TestFlight; escribir personalmente a los testers al lanzar para reseñas honestas",
+   "check9": "Responder a cada reseña de tienda en 48 horas",
+   "check10": "Renovar extractos de carta en cada ciclo seccional de 56 días; reverificar preguntas con boletines FAA/PSI",
+   "freshnessTitle": "Comprobación de actualidad (diaria)",
+   "freshnessDesc": "Una tarea diaria vuelve a comprobar cambios del examen Part 107 de la FAA y la edición seccional actual. Las seccionales se renuevan cada 56 días: edición vigente desde el 24-dic-2026, siguiente 18-feb-2027, luego 15-abr-2027.",
+   "lastChecked": "Última comprobación: {when}.",
+   "lastAttemptFailed": " El último intento falló: {msg}",
+   "notChecked": "Aún no comprobado en este espacio.",
+   "checking": "Comprobando…",
+   "checkNow": "Comprobar novedades FAA ahora",
+   "checkFailed": "La comprobación falló: {msg}",
+   "sources": "Fuentes",
+   "disclaimer": "Ayuda de estudio independiente. Sin afiliación, respaldo ni aprobación de la Federal Aviation Administration (FAA) ni de PSI. Aprobar exámenes de práctica no garantiza aprobar el examen oficial. La carta táctil es un esquema de entrenamiento etiquetado; el extracto de Chicago en el entrenador de cartas es un recorte real de la seccional de Chicago de la FAA, edición vigente desde el 24-dic-2026 (siguiente 18-feb-2027), publicación FAA de dominio público (17 U.S.C. § 105). Solo para entrenamiento — NO PARA NAVEGACIÓN. Verifica siempre vigencia, NOTAM y TFR con fuentes oficiales antes de volar."
+  },
+  "de": {
+   "home": "Start",
+   "learn": "Lernen",
+   "chart": "Sectional-Trainer",
+   "fly": "Darf ich hier fliegen?",
+   "practice": "Üben",
+   "mock": "Probeprüfung",
+   "progress": "Fortschritt",
+   "strategy": "Strategie",
+   "ready": "Bereitschaft",
+   "startMock": "60-Fragen-Probeprüfung starten",
+   "drillWeak": "Schwächstes Thema üben",
+   "chartDrill": "Chart Gauntlet",
+   "today": "Heutige Sitzung",
+   "streak": "Tage in Folge",
+   "answered": "Fragen beantwortet",
+   "accuracy": "Trefferquote",
+   "passMark": "Bestehensgrenze 70% · 42/60",
+   "examNote": "Die FAA-Prüfung ist nur auf Englisch (14 CFR 107.61); Fragen bleiben englisch. Die Oberfläche folgt deiner Sprache.",
+   "search": "Lektionen, Symbole, Strategie suchen…",
+   "learnTitle": "Lernen — klare Sprache, zitierte Regeln",
+   "chartTitle": "Sectional-Trainer — Karte antippen",
+   "practiceTitle": "Üben nach Thema",
+   "mockTitle": "Probeprüfung — wie die echte",
+   "progressTitle": "Fortschritt",
+   "next": "Weiter →",
+   "previous": "← Zurück",
+   "finish": "Fertig — Ergebnisse sehen",
+   "submitExam": "Prüfung abgeben",
+   "exit": "Beenden",
+   "markReview": "⚑ Zur Prüfung markieren",
+   "marked": "⚑ Markiert",
+   "question": "Frage",
+   "of": "von",
+   "unlockPro": "Pro freischalten",
+   "proActive": "Pro freigeschaltet",
+   "freeTier": "Kostenlose Stufe",
+   "diagnostic": "10-Fragen-Diagnose",
+   "flashcards": "Lernkarten",
+   "reviewDue": "Wiederholung fällig",
+   "bookmarked": "Gespeichert",
+   "studyPlan": "Dein Lernplan",
+   "accuracyByTopic": "Trefferquote nach Thema",
+   "savePlan": "Plan speichern",
+   "saved": "Gespeichert ✓",
+   "heroKicker": "CHARTS ZUERST · SECTIONAL-TRAINING · SEIT 26. OKT. 2026",
+   "heroTitle": "Part 107 bestehen, indem du Sectional-Charts lesen lernst.",
+   "heroBody": "Tippe auf der Trainingskarte auf Luftraum, Flugplatz oder Hindernis und sieh Boden, Decke und CTAF — dann beweise es in 60-Fragen-Probeprüfungen nach dem aktuellen PSI-Blueprint (Regeln 48 · Betrieb 25 · Luftraum 20 · Wetter 5 · Beladung 2).",
+   "readyStart": "Mach die 10-Fragen-Diagnose unter Üben oder starte direkt eine Probeprüfung.",
+   "chartCardDesc": "15 Chart-Fragen: Böden, Decken, CTAF, MEF, Hindernisse, SUA, LAANC.",
+   "weakDesc": "Beantworte ein paar Übungsfragen, dann erscheint hier dein schwächstes Thema.",
+   "dueTitle": "Fällige Fragen wiederholen",
+   "dueNone": "Noch nichts fällig. Verpasste Fragen kommen morgen automatisch zurück.",
+   "freeHead": "Kostenlos: 100 Fragen, Diagnose, Chart-Trainer. Pro: alles.",
+   "proHead": "Gesamte Fragenbank + 60-Fragen-Probeprüfungen freigeschaltet",
+   "lockPro": "Pro sperren (kostenlose Stufe ansehen)",
+   "previewNote": "In diesem Space ist die Freischaltung eine Vorschau — es wird nichts bezahlt. In der Store-App ist es ein einmaliger In-App-Kauf, auf allen Plattformen wiederherstellbar.",
+   "planDesc": "Die meisten brauchen 15–25 Stunden in 2–3 Wochen. Setze Prüfungsdatum und Tagesziel.",
+   "testDate": "Prüfungsdatum",
+   "experience": "Luftfahrterfahrung",
+   "dailyGoal": "Tagesziel",
+   "questionsWord": "Fragen",
+   "todayWord": "Heute",
+   "notStarted": "nicht begonnen",
+   "ofTest": "der Prüfung",
+   "weakKicker": "SCHWACHSTELLEN-TRAINING",
+   "srsKicker": "WIEDERHOLUNG MIT ABSTAND",
+   "airspaceKicker": "LUFTRAUM · 20% DER PRÜFUNG",
+   "errSaveSession": "Sitzung konnte nicht gespeichert werden: {msg}",
+   "errBookmark": "Lesezeichen konnte nicht aktualisiert werden: {msg}",
+   "errSettings": "Einstellungen konnten nicht gespeichert werden: {msg}",
+   "errPro": "Pro konnte nicht aktualisiert werden: {msg}",
+   "dismiss": "Nachricht schließen",
+   "loading": "Dein Fortschritt wird geladen…",
+   "loadError": "Gespeicherter Fortschritt konnte nicht geladen werden.",
+   "retry": "Erneut versuchen",
+   "nothingDue": "Noch nichts zur Wiederholung fällig — verpasste Fragen kommen morgen zurück. Versuch derweil ein Themen-Übungsset.",
+   "ifaceLang": "Oberflächensprache",
+   "mainNav": "Hauptnavigation",
+   "mainNavMobile": "Hauptnavigation mobil",
+   "topicPractice": "{topic} üben",
+   "diagnosticTitle": "Diagnose — 10 Fragen",
+   "gauntletTitle": "Chart Gauntlet",
+   "mockSessionTitle": "Probeprüfung — 60 Fragen",
+   "dueSessionTitle": "Wiederholung fällig",
+   "bookmarksTitle": "Gespeicherte Fragen",
+   "flashcardsTitle": "Lernkarten — erst erinnern",
+   "heroStats": "~$175 bei PSI · 73.914 Prüfungen 2025, 82,96% bestanden",
+   "readinessAria": "Bereitschaft {n} Prozent",
+   "lastMock": "Letzte Probeprüfung: {c}/{t}. Bereit bist du, wenn du in vollen Probeprüfungen mit Zeitlimit konstant über 80% liegst.",
+   "basedPractice": "Basiert auf deiner bisherigen Übungs-Trefferquote. Mach eine volle Probeprüfung für einen echten Bereitschaftswert.",
+   "weakAt": "{topic} bei {acc}% — jetzt üben.",
+   "dueOne": "1 Frage heute fällig. Verpasste Fragen kommen morgen zurück; richtige strecken sich auf 3, 7, 16, 35 Tage.",
+   "dueMany": "{n} Fragen heute fällig. Verpasste Fragen kommen morgen zurück; richtige strecken sich auf 3, 7, 16, 35 Tage.",
+   "freeProAria": "Kostenlos und Pro",
+   "priceLine": "Start $19,99 · $24,99 voll · einmalig",
+   "free": "Kostenlos",
+   "freeQ": "{n} Fragen aus allen Themen",
+   "freeDiag": "10-Fragen-Diagnose + Chart-Gauntlet-Kostprobe",
+   "freeChart": "Sectional-Trainer, Lektionen, METAR-Decoder, Lernkarten",
+   "freeSrs": "Wiederholung mit Abstand, Lesezeichen, Fortschritt",
+   "proLine": "Pro — einmalig, kein Abo",
+   "proAll": "Alle {n} Fragen",
+   "proMocks": "Probeprüfungen mit Zeitlimit: 60 Fragen / 2 Stunden",
+   "proSets": "Volle Themensets, Schwachstellen-Training mit der ganzen Bank",
+   "proRetake": "Weniger als 1/5 einer Wiederholung (~$175)",
+   "daysToTest": "Noch {n} Tage bis zum Prüfungstag.",
+   "datePassed": "Dieses Datum ist vorbei — wähl ein neues.",
+   "expNotSet": "Nicht gesetzt",
+   "expNone": "Keine — fang mit Lernen an",
+   "expSome": "Etwas Drohne / Luftfahrt",
+   "expPilot": "Lizenzierter Pilot",
+   "testDateAria": "Prüfungsdatum",
+   "expAria": "Luftfahrterfahrung",
+   "dailyGoalAria": "Tagesziel in Fragen",
+   "dailyGoalBar": "Tagesziel {c} von {g}",
+   "bankNote": "Bank: {n} originale zitierte Fragen ({chart} Chart), gewichtet nach dem aktuellen Blueprint. Startbank mit {target} Fragen erreicht (siehe Strategie).",
+   "accuracyAria": "Trefferquote {topic}: {n} Prozent",
+   "learnDesc": "Kurze Lektionen je ACS-Bereich. Erst lehren, dann fragen — das Gegenteil der Apps, über die sich Leute beschweren.",
+   "searchLessons": "Lektionen suchen",
+   "searchLessonsPh": "Lektionen suchen…",
+   "min": "MIN.",
+   "traps": "Fallen, die Punkte kosten",
+   "noLessons": "Keine Lektionen passen zu „{q}“.",
+   "chartDesc": "Ein beschriftetes Trainingsschema im Sectional-Stil (fiktiver Ausschnitt, NICHT ZUR NAVIGATION). Tippe auf Luftraum, Flugplatz oder Hindernis und lies Boden, Decke und Frequenz — genau die Fähigkeit, die die Prüfung seit 26. Okt. 2026 mit ungesehenen Bildern aktueller Charts prüft. Sectional-Ausgaben erneuern sich alle 56 Tage (Ausgabe gültig ab 24. Dez. 2026; nächste 18. Feb. 2027, dann 15. Apr. 2027). Übe dieselben Symbole auf den aktuellen FAA-Charts:",
+   "faaLink": "FAA-Sectional-Dateien — Ausgabe gültig ab 24. Dez. 2026 (kostenlos, Public Domain)",
+   "identify": "Identifizieren: {title}",
+   "realChartTitle": "Echte aktuelle Karte — Chicago-Sectional-Ausschnitt",
+   "realChartDesc": "Ausgeschnitten aus dem FAA Chicago VFR Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027, dann 15. Apr. 2027). FAA-Publikation in Public Domain (17 U.S.C. § 105). Finde Milwaukee Class C (47/SFC, 47/19), Chicago-Class-B-Regale (100/36, 100/40), den Mode-C-Schleier und MEF 13/16. Tippe auf die Karte zum Zoomen. Nur zum Training — NICHT ZUR NAVIGATION.",
+   "zoom": "Echten Chicago-Sectional-Ausschnitt zoomen",
+   "shrink": "Echten Chicago-Sectional-Ausschnitt verkleinern",
+   "excerptAlt": "Ausschnitt des FAA Chicago Sectional, Ausgabe gültig ab 24. Dezember 2026 (nächste Ausgabe 18. Februar 2027), mit Milwaukee Class C, Chicago-Class-B-Regalen und Lake Michigan",
+   "sourceCaption": "Quelle: FAA AeroNav, Chicago-Sectional-PDF, Ausgabe gültig ab 24. Dez. 2026 — aeronav.faa.gov/visual/12-24-2026/PDFs/Chicago.pdf. Diesen Ausschnitt in jedem 56-Tage-Zyklus erneuern (nächste Ausgabe 18. Feb. 2027).",
+   "startGauntlet15": "Chart Gauntlet starten (15 Fragen)",
+   "pipelineNote": "Echtkarten-Pipeline für die Store-App: ausgeschnittene FAA-Rasterausschnitte (Public Domain), mit Chart + Ausgabe beschriftet, in jedem 56-Tage-Zyklus erneuert. Siehe Strategie.",
+   "legendTitle": "Symbollegende",
+   "searchLegend": "Symbollegende durchsuchen",
+   "searchLegendPh": "Symbole suchen — versuch „gestrichelt“ oder „MEF“…",
+   "noSymbols": "Keine Symbole passen zu „{q}“.",
+   "chartAria": "Schematischer Sectional-Trainingsausschnitt mit Luftraum der Klassen B, C, D und E, Flugplätzen, Hindernissen und Sonderluftraum",
+   "notForNav": "TRAININGSAUSSCHNITT — NICHT ZUR NAVIGATION",
+   "practiceDesc": "Sofortiges Feedback mit zitierten Erklärungen. Jede Antwort füttert die Wiederholung mit Abstand und deine Schwachstellen-Diagnose.",
+   "freeTierNote": " Kostenlose Stufe: Du übst mit {pool} von {total} Fragen.",
+   "ofTestUpper": "DER PRÜFUNG",
+   "questionsUpper": "FRAGEN",
+   "accuracySeen": "{acc}% Trefferquote · {touched}/{bank} gesehen",
+   "notStartedYet": "Noch nicht begonnen",
+   "nQuestions": "{n} Fragen",
+   "all": "Alle {n}",
+   "diagnosticKicker": "DIAGNOSE",
+   "diagnosticDesc": "Gemischte Themen mit Chart-Fragen — sofortige Bereitschaftsschätzung.",
+   "startDiagnostic": "Diagnose starten",
+   "metarTitle": "METAR-Decoder — Token antippen",
+   "metarDesc": "Wetter ist 5% der Prüfung, aber Decken- und Windrichtungsfallen sind Gratis-Punkte, sobald sie entschlüsselt sind.",
+   "metarAria": "METAR- und TAF-Decoder",
+   "examplesAria": "Beispiel-METARs",
+   "example": "Beispiel {n}",
+   "decode": "{tok} entschlüsseln",
+   "tapToken": "Tippe auf ein Token, um es zu entschlüsseln.",
+   "mockKicker": "60 FRAGEN · 3 ANTWORTEN · 120 MINUTEN",
+   "mockAim": "70% zum Bestehen. Ziel 85%+.",
+   "mockDesc": "Gewichtet nach dem aktuellen PSI-Blueprint: Regeln 29 · Betrieb 15 · Luftraum 12 · Wetter 3 · Beladung 1. Fragenpalette, Markieren zur Prüfung, ruhiger Timer — wie im echten PSI-Zentrum, minus $175.",
+   "startTimedMock": "Probeprüfung mit Zeitlimit starten",
+   "proGate": "Deine erste Probeprüfung mit 60 Fragen und Zeitlimit ist kostenlos. Unbegrenzte Probeprüfungen gehören zu Pro ($19,99 Start, einmalig). Die kostenlose 10-Fragen-Diagnose ist unter Üben.",
+   "freeMockNote": "Deine erste volle Probeprüfung ist kostenlos — ohne Pro.",
+   "exportBackup": "Sicherung exportieren",
+   "restoreBackup": "Sicherung wiederherstellen",
+   "backupNote": "Dein Fortschritt, Lesezeichen und Probeprüfungen als Datei – nie wieder verloren.",
+   "backupSaved": "Sicherung gespeichert – bewahre die Datei gut auf.",
+   "backupRestored": "Sicherung wiederhergestellt.",
+   "backupError": "Diese Datei ist keine gültige Sicherung.",
+   "previewNoPay": "Vorschau-Freischaltung in diesem Space — hier wird nichts bezahlt.",
+   "mockHistory": "Dein Probeprüfungs-Verlauf",
+   "noMocks": "Noch keine Probeprüfungen. Die meisten schaffen die echte Prüfung in 60–90 Minuten; markiere schwere Fragen und komm zu ihnen zurück, statt zu hetzen.",
+   "pass": "BESTANDEN",
+   "fail": "NICHT BESTANDEN",
+   "ready80": "Bereit bist du, wenn du in vollen Probeprüfungen mit Zeitlimit konstant über 80% liegst. Durchfallen am Prüfungstag kostet ~$175 und 14 Tage Wartezeit.",
+   "noQuestions": "Keine Fragen in dieser Sitzung.",
+   "back": "Zurück",
+   "passSuffix": "— BESTANDEN",
+   "belowPass": "— unter der 70%-Bestehensgrenze",
+   "score85": "Prüfungsreifes Gebiet. Halte die Serie mit fälligen Wiederholungen und einer weiteren Probeprüfung vor dem Prüfungstag.",
+   "score70": "Bestanden, aber knapp. Übe die falschen Themen unten, bis Probeprüfungen konstant über 80% liegen.",
+   "scoreLow": "Noch nicht — und das ist nützliche Information, kein Scheitern. Sieh dir jeden Fehler unten an; sie kommen morgen in der Wiederholung zurück.",
+   "reviewMisses": "Deine Fehler ansehen ({n})",
+   "yourAnswer": "Deine Antwort:",
+   "correctLabel": "Richtig:",
+   "markedLearning": "Als „noch am Lernen“ markiert",
+   "skipped": "Übersprungen",
+   "doneDashboard": "Fertig — zurück zum Dashboard",
+   "timeRemaining": "Verbleibende Zeit",
+   "timeElapsed": "Vergangene Zeit",
+   "answeredAria": "{c} von {t} beantwortet",
+   "paletteAria": "Fragenpalette",
+   "goQuestion": "Zu Frage {n} gehen",
+   "answeredWord": ", beantwortet",
+   "markedWord": ", zur Prüfung markiert",
+   "chartWord": "CHART",
+   "removeBookmark": "Lesezeichen entfernen",
+   "saveBookmark": "Diese Frage speichern",
+   "savedBookmark": "★ Gespeichert",
+   "saveWord": "☆ Speichern",
+   "chartCaption": "Trainingsausschnitt im Sectional-Stil — NICHT ZUR NAVIGATION. Nutze den Sectional-Trainer, um jedes Symbol anzutippen.",
+   "recallPrompt": "Erinnere dich erst im Kopf an die Antwort — dann aufdecken und ehrlich selbst bewerten.",
+   "reveal": "Antwort aufdecken",
+   "choicesAria": "Antwortmöglichkeiten",
+   "choiceWord": "Antwort {letter}: {choice}",
+   "gradeAria": "Selbst bewerten",
+   "knewIt": "✓ Wusste ich",
+   "stillLearning": "✗ Noch am Lernen",
+   "correctAnswerIs": "Richtige Antwort ist {letter}.",
+   "correctWord": "Richtig.",
+   "notQuite": "Nicht ganz — richtige Antwort ist {letter}.",
+   "sourceWord": "Quelle: {citation}",
+   "confirmSubmitAria": "Abgabe bestätigen",
+   "submitQ": "Probeprüfung abgeben?",
+   "submitSummary": "Beantwortet {c} von {t} · Unbeantwortet {u} · Zur Prüfung markiert {m} · Zeit verbraucht {time} von 120:00.",
+   "yesSubmit": "Ja, abgeben",
+   "keepWorking": "Weiterarbeiten",
+   "reportThanks": "Danke — Meldung zur Prüfung gespeichert.",
+   "reportWrong": "Falsche Antwort melden",
+   "whatWrong": "Was sieht falsch aus?",
+   "reportPh": "Was sieht falsch aus? Zitiere die Regel, wenn du kannst…",
+   "sendReport": "Meldung senden",
+   "reportEmpty": "Schreib erst, was falsch aussieht.",
+   "correctSeen": "{c}/{t} richtig · {touched}/{bank} Fragen gesehen",
+   "srs": "Wiederholung mit Abstand",
+   "dueTodayDesc": "Fragen heute zur Wiederholung fällig. Verpasst → morgen; richtige Serien strecken sich auf 3, 7, 16, 35 Tage.",
+   "sessionHistory": "Sitzungsverlauf",
+   "noSessions": "Noch keine Sitzungen — Verlauf, Serien und Bereitschaft bauen sich ab deinem ersten Übungsset auf.",
+   "bookmarksReports": "Lesezeichen & Meldungen",
+   "bookmarkedOne": "1 gespeicherte Frage",
+   "bookmarkedMany": "{n} gespeicherte Fragen",
+   "reportOne": "1 Meldung einer falschen Antwort gespeichert.",
+   "reportMany": "{n} Meldungen falscher Antworten gespeichert.",
+   "drillBookmarks": "Gespeicherte üben",
+   "startAgain": "Neu anfangen",
+   "resetDesc": "Löscht alle Versuche und den Fortschritt je Frage. Einstellungen und Meldungen bleiben.",
+   "resetFailed": "Zurücksetzen fehlgeschlagen: {msg}",
+   "resetBtn": "Fortschritt zurücksetzen…",
+   "yesDelete": "Ja, meinen Fortschritt löschen",
+   "cancel": "Abbrechen",
+   "modePractice": "Üben",
+   "modeDiagnostic": "Diagnose",
+   "modeChart": "Chart Gauntlet",
+   "modeMock": "Probeprüfung",
+   "modeReview": "Wiederholung",
+   "modeBookmarks": "Gespeicherte",
+   "modeFlashcards": "Lernkarten",
+   "stratKicker": "STRATEGIE · SEO · MARKETING · PREISE · RECHT",
+   "stratTitle": "Launch-Strategie in der App",
+   "stratDesc": "Aus Deep Research vom 21. Dez. 2026 gebaut. Bestätigte Werte tragen ihre Quelle; Unverifiziertes ist klar markiert. Launch-Plan: Apple iOS zuerst; Android zurückgestellt, bis Apple-Verkäufe bewiesen sind. Web braucht kein Konto.",
+   "examFacts": "Prüfungsfakten (verifiziert)",
+   "payback": "Gebühren-Rückzahl-Rechner",
+   "paybackDesc": "Einmaliger Lifetime-Preis. „Weniger als 1/5 einer $175-Wiederholung.“",
+   "priceAria": "Preis",
+   "commissionAria": "Provision",
+   "comm15": "15% Store (Small Business / Play)",
+   "comm30": "30% Store Standard",
+   "commWeb": "~3% Web Stripe",
+   "netLine": "Netto je Verkauf {net} · {n} Verkäufe decken ein $99-Apple-Jahr.",
+   "calcNote": "Arithmetik, keine Prognose. EU-Preise inkl. MwSt. und genaue Provisionsbasen in den Store-Konsolen bestätigen.",
+   "listing": "Store-Eintrag — kopierfertig",
+   "appleName": "Apple-Name (24/30)",
+   "subtitleLabel": "Untertitel (30/30)",
+   "keywordLabel": "Keyword-Feld (ohne Leerzeichen)",
+   "copyKeywords": "Keyword-Feld kopieren",
+   "copySubtitle": "Untertitel kopieren",
+   "copied": "Kopiert: {label}.",
+   "copiedKeywords": "Keywords",
+   "copiedSubtitle": "Untertitel",
+   "listingNote": "Keyword-Feld bei Einreichung in Bytes zählen (max. 100). Google Play: dieselben Phrasen in natürlichen Sätzen — kein Keyword-Feld.",
+   "checklistTitle": "Launch-Checkliste",
+   "check1": "Beim Apple Small Business Program anmelden (15% — nicht automatisch)",
+   "check2": "EU-DSA-Händlerstatus in App Store Connect deklarieren",
+   "check3": "Android zurückgestellt, bis Apple-Verkäufe bewiesen sind — Plays geschlossener Test mit 12 Testern ist KEIN Launch-Blocker",
+   "check4": "Web: auf Cloudflare Pages Free-Tier unter *.pages.dev deployen (keine eigene Domain/kein Bezahlplan; statisch/Edge, Sitemap, Robots, OG-Metadaten), dort testen, pages.dev-URL melden — kein Apple-Konto nötig",
+   "check5": "Datenschutz- + AGB-URLs live; Impressum + Datenschutzerklärung auf der deutschen Website",
+   "check6": "RevenueCat: ein „pro“-Entitlement, drei SKUs ($19,99 Start / $24,99 voll)",
+   "check7": "Screenshots: Ergebnis → Chart antippen → Probeprüfung → Beweis → Paywall-Inhalte",
+   "check8": "TestFlight-Externe-Beta; Tester beim Launch persönlich für ehrliche Bewertungen anschreiben",
+   "check9": "Jede Store-Bewertung binnen 48 Stunden beantworten",
+   "check10": "Chart-Ausschnitte in jedem 56-Tage-Sectional-Zyklus erneuern; Fragen bei FAA/PSI-Bulletins reverifizieren",
+   "freshnessTitle": "Aktualitätsprüfung (täglich)",
+   "freshnessDesc": "Ein täglicher Zeitplan prüft FAA-Part-107-Prüfungsänderungen und die aktuelle Sectional-Ausgabe erneut. Sectionals erneuern sich alle 56 Tage: Ausgabe gültig ab 24. Dez. 2026, nächste 18. Feb. 2027, dann 15. Apr. 2027.",
+   "lastChecked": "Zuletzt geprüft: {when}.",
+   "lastAttemptFailed": " Letzter Versuch fehlgeschlagen: {msg}",
+   "notChecked": "In diesem Space noch nicht geprüft.",
+   "checking": "Prüfe…",
+   "checkNow": "FAA-Updates jetzt prüfen",
+   "checkFailed": "Prüfung fehlgeschlagen: {msg}",
+   "sources": "Quellen",
+   "disclaimer": "Unabhängige Lernhilfe. Nicht mit der Federal Aviation Administration (FAA) oder PSI verbunden, von ihnen befürwortet oder genehmigt. Bestandene Übungstests garantieren kein Bestehen der offiziellen Prüfung. Die antippbare Karte ist ein beschriftetes Trainingsschema; der Chicago-Ausschnitt im Sectional-Trainer ist ein echter Ausschnitt des FAA Chicago Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste 18. Feb. 2027), eine FAA-Publikation in Public Domain (17 U.S.C. § 105). Nur zum Training — NICHT ZUR NAVIGATION. Vor jedem Flug Gültigkeit, NOTAMs und TFRs immer mit offiziellen Quellen prüfen."
+  }
+ },
+ "langs": [
+  {
+   "code": "en",
+   "label": "English"
+  },
+  {
+   "code": "es",
+   "label": "Español"
+  },
+  {
+   "code": "de",
+   "label": "Deutsch"
+  }
+ ],
+ "topics": [
+  "Regulations",
+  "Operations",
+  "Airspace",
+  "Weather",
+  "Loading"
+ ],
+ "topicWeight": {
+  "Regulations": 48,
+  "Operations": 25,
+  "Airspace": 20,
+  "Weather": 5,
+  "Loading": 2
+ },
+ "mockCounts": {
+  "Regulations": 29,
+  "Operations": 15,
+  "Airspace": 12,
+  "Weather": 3,
+  "Loading": 1
+ },
+ "lessons": {
+  "en": [
+   {
+    "id": "l-airspace",
+    "topic": "Airspace",
+    "title": "Read any sectional, cold",
+    "minutes": 12,
+    "body": [
+     "Since 26 Oct 2026 the FAA puts image-based questions from current sectional charts — not in the testing supplement — into the UAG test. Memorising supplement figures no longer covers you; you must read any chart cold.",
+     "Colour code: solid blue = Class B, solid magenta = Class C, dashed blue = Class D, dashed magenta = Class E to the surface. Faded magenta vignette = Class E from 700 ft AGL; faded blue vignette = Class E from 1,200 ft AGL. No marking below those floors = Class G.",
+     "Authorisation (§107.41) is required in Class B, C, D and surface Class E. It is not required in Class G, or in Class E above its floor if you stay below that floor.",
+     "Numbers: Class B/C figures are ceiling over floor in hundreds of feet MSL (100/45 = 4,500–10,000 ft MSL). A Class D box [28] = ceiling 2,800 ft MSL. Obstructions print MSL over AGL: 758 (408). The big quadrant number (MEF) is the highest terrain/obstacle in hundreds of feet MSL."
+    ],
+    "traps": [
+     "Magenta airport = non-towered only; it says nothing about airspace class.",
+     "A magenta airport with no dashed line/vignette at 300 ft AGL is Class G — 91% of learners miss this.",
+     "Victor airways belong to Class E.",
+     "Mode C veil is the 30 NM magenta ring, not 10 NM.",
+     "When a Class D tower closes it may become Class E surface, not automatically Class G — check the Chart Supplement."
+    ]
+   },
+   {
+    "id": "l-regs",
+    "topic": "Regulations",
+    "title": "The rules that carry 48% of the test",
+    "minutes": 14,
+    "body": [
+     "Regulations is now 48% of the test (~29 of 60 questions) under the PSI blueprint effective 29 Sep 2025 — the printed ACS weightings are obsolete. Operations 25%, Airspace 20%, Weather 5%, Loading 2%.",
+     "Core limits: under 55 lb, 400 ft AGL (plus 400 ft above a structure within 400 ft of it), 87 kt / 100 mph, 3 SM visibility, 500 ft below and 2,000 ft from clouds, VLOS unaided, yield to all manned aircraft.",
+     "Night flight needs anti-collision lights visible 3 SM and the updated test/recurrent training. Remote ID has been required since 16 Sep 2023. Accident reporting: 10 calendar days for serious injury or >$500 property damage.",
+     "The certificate never expires; recurrent training (free ALC-677) every 24 calendar months keeps privileges current. Fail the test and you wait 14 calendar days to retest."
+    ],
+    "traps": [
+     "Remote PIC is final authority (§107.19), even if someone else holds the controls.",
+     "Waivers exist only for rules listed in §107.205.",
+     "Binoculars never satisfy VLOS."
+    ]
+   },
+   {
+    "id": "l-overpeople",
+    "topic": "Regulations",
+    "title": "Operations over people & the Declaration of Compliance",
+    "minutes": 10,
+    "body": [
+     "This is the FAA's single most-missed topic: code UA.I.E.K13 was missed by 76–79% of test-takers across four straight quarters. Learn it properly and you gain points most candidates lose.",
+     "Categories: 1 = ≤0.55 lb, no exposed rotating parts that could lacerate. 2 = ≤11 ft-lb impact energy, no lacerating parts, DoC required. 3 = ≤25 ft-lb, DoC required, no sustained flight over open-air assemblies. 4 = airworthiness certificate.",
+     "The Declaration of Compliance is submitted by the manufacturer (or the person who modified the aircraft), not by the pilot. It declares the aircraft meets the category's safety requirements and is accepted by the FAA before the aircraft is listed as eligible."
+    ],
+    "traps": [
+     "Who submits the DoC? The manufacturer/modifier — not you, not before each flight.",
+     "Category 3 may not sustain flight over an open-air assembly; Categories 1, 2 and 4 may (with Remote ID)."
+    ]
+   },
+   {
+    "id": "l-weather",
+    "topic": "Weather",
+    "title": "METAR & TAF without the traps",
+    "minutes": 9,
+    "body": [
+     "Weather is only 5% of the test but punches above its weight because the traps are mechanical. Decode token by token with the decoder in Practice.",
+     "Ceiling = lowest BKN, OVC or VV layer only. FEW and SCT are never a ceiling. Cloud heights are hundreds of feet AGL. Wind is FROM, in degrees true — runways are magnetic.",
+     "TAF change groups: TEMPO = temporary fluctuations under one hour; BECMG = gradual change; FM = abrupt change from a stated time. Temperature/dewpoint spread of 3°C or less warns of fog."
+    ],
+    "traps": [
+     "SCT015 is not a ceiling.",
+     "27012KT blows FROM the west.",
+     "Thunderstorm dissipating stage = downdrafts dominate."
+    ]
+   },
+   {
+    "id": "l-ops",
+    "topic": "Operations",
+    "title": "Airport operations & frequencies",
+    "minutes": 10,
+    "body": [
+     "In an airport data block: CT = tower frequency (star = part-time), ATIS/AWOS/ASOS next, then field elevation (MSL), L = lighting, longest runway, UNICOM, and the frequency with a circled C is CTAF. RP = right-hand traffic.",
+     "Traffic patterns run about 1,000 ft AGL. Stay well clear, monitor CTAF if you can, and never interfere with manned traffic. TFRs are issued by FDC NOTAM and are not printed on the chart — check before every flight.",
+     "LAANC gives near-real-time authorisation at or below UAS Facility Map grid altitudes (feet AGL). A 0-grid means no LAANC approval there; go through FAA DroneZone."
+    ],
+    "traps": [
+     "CTAF vs ASOS vs UNICOM vs Flight Service 122.2 — the circled C decides.",
+     "Stadium TFR: 3 NM up to 3,000 ft AGL.",
+     "Above-grid LAANC needs further coordination; the structure exception does not waive authorisation."
+    ]
+   },
+   {
+    "id": "l-loading",
+    "topic": "Loading",
+    "title": "Loading & performance in 10 minutes",
+    "minutes": 8,
+    "body": [
+     "Loading is 2% (~1 question), but it feels like physics homework. Moment = weight × arm; CG = total moment ÷ total weight.",
+     "Load factor at 60° bank = 2G and stall speed rises ~41%. Weight and load factor raise stall speed; wind does not. High density altitude (hot, humid, high, low pressure) thins the air and cuts lift, thrust and climb."
+    ],
+    "traps": [
+     "60° bank = 2G.",
+     "Aft CG = unstable.",
+     "Density altitude is pressure altitude corrected for temperature."
+    ]
+   },
+   {
+    "id": "l-laanc",
+    "topic": "Airspace",
+    "title": "LAANC & airspace authorisation, step by step",
+    "minutes": 8,
+    "body": [
+     "Authorisation (§107.41) is required before flying in Class B, C, D or surface Class E. LAANC gives near-real-time approval through FAA-approved apps at or below the UAS Facility Map grid altitude for your exact location (feet AGL).",
+     "A grid value of 0 means no LAANC approval there. Needing more altitude than the grid allows means further coordination via FAA DroneZone — plan days ahead, not minutes.",
+     "LAANC does not waive anything else: TFRs, night rules, over-people categories and the 400 ft limit still apply. The structure exception (400 ft above a building) does not waive authorisation."
+    ],
+    "traps": [
+     "Grid numbers are AGL, not MSL.",
+     "0-grid ≠ 'fly low anyway' — it means no LAANC approval.",
+     "Authorisation ≠ waiver: different tools, different rules."
+    ]
+   },
+   {
+    "id": "l-adm",
+    "topic": "Operations",
+    "title": "Aeronautical decision-making & hazardous attitudes",
+    "minutes": 9,
+    "body": [
+     "Operations is 25% of the test, and much of it is judgement: ADM, CRM, risk management. The PAVE checklist (Pilot, Aircraft, enVironment, External pressures) structures your preflight risk check; IMSAFE checks you (Illness, Medication, Stress, Alcohol, Fatigue, Emotion).",
+     "Five hazardous attitudes, each with an antidote: anti-authority ('follow the rules — they are usually right'), impulsivity ('not so fast, think first'), invulnerability ('it could happen to me'), macho ('taking chances is foolish'), resignation ('I'm not helpless — I can make a difference').",
+     "Set personal minimums and abort criteria on the ground, before client or schedule pressure exists. Brief your crew on roles, communication and emergency actions every time."
+    ],
+    "traps": [
+     "Client pressure is an external pressure in PAVE — name it before it decides for you.",
+     "A VO is optional, but if you use one, communication must be effective."
+    ]
+   }
+  ],
+  "es": [
+   {
+    "id": "l-airspace",
+    "topic": "Airspace",
+    "title": "Lee cualquier carta seccional, sin preparación",
+    "minutes": 12,
+    "body": [
+     "Desde el 26-oct-2026 la FAA incluye en el examen UAG preguntas con imágenes de cartas seccionales actuales, no presentes en el suplemento de examen. Memorizar las figuras del suplemento ya no basta; debes leer cualquier carta sin preparación.",
+     "Código de colores: azul continuo = Clase B, magenta continuo = Clase C, azul discontinuo = Clase D, magenta discontinuo = Clase E hasta la superficie. Velo magenta desvanecido = Clase E desde 700 ft AGL; velo azul desvanecido = Clase E desde 1.200 ft AGL. Sin marcas bajo esos suelos = Clase G.",
+     "Se requiere autorización (§107.41) en Clase B, C, D y Clase E de superficie. No se requiere en Clase G, ni en Clase E por encima de su suelo si te mantienes bajo ese suelo.",
+     "Números: las cifras de Clase B/C son techo sobre suelo en cientos de pies MSL (100/45 = 4.500–10.000 ft MSL). Una caja de Clase D [28] = techo 2.800 ft MSL. Los obstáculos imprimen MSL sobre AGL: 758 (408). El número grande del cuadrante (MEF) es el terreno/obstáculo más alto en cientos de pies MSL."
+    ],
+    "traps": [
+     "Aeropuerto magenta = solo sin torre; no dice nada sobre la clase de espacio aéreo.",
+     "Un aeropuerto magenta sin línea discontinua ni velo a 300 ft AGL es Clase G: el 91% de los alumnos falla esto.",
+     "Las aerovías Victor pertenecen a la Clase E.",
+     "El velo Mode C es el anillo magenta de 30 NM, no 10 NM.",
+     "Cuando cierra una torre de Clase D puede pasar a Clase E de superficie, no automáticamente a Clase G: consulta el Chart Supplement."
+    ]
+   },
+   {
+    "id": "l-regs",
+    "topic": "Regulations",
+    "title": "Las reglas que valen el 48% del examen",
+    "minutes": 14,
+    "body": [
+     "Regulaciones es ahora el 48% del examen (~29 de 60 preguntas) según el temario PSI vigente desde el 29-sep-2025; las ponderaciones impresas del ACS están obsoletas. Operaciones 25%, Espacio aéreo 20%, Meteorología 5%, Carga 2%.",
+     "Límites clave: menos de 55 lb, 400 ft AGL (más 400 ft sobre una estructura dentro de 400 ft de ella), 87 kt / 100 mph, visibilidad 3 SM, 500 ft bajo las nubes y 2.000 ft de ellas, VLOS sin ayuda, ceder el paso a toda aeronave tripulada.",
+     "El vuelo nocturno necesita luces anticolisión visibles a 3 SM y el examen/formación recurrente actualizados. Remote ID es obligatorio desde el 16-sep-2023. Informe de accidentes: 10 días naturales por lesión grave o >$500 de daños materiales.",
+     "El certificado nunca caduca; la formación recurrente (ALC-677 gratuita) cada 24 meses naturales mantiene los privilegios. Si suspendes, esperas 14 días naturales para repetir."
+    ],
+    "traps": [
+     "El Remote PIC es la autoridad final (§107.19), aunque otra persona lleve los controles.",
+     "Solo hay exenciones (waivers) para reglas listadas en §107.205.",
+     "Los prismáticos nunca satisfacen el VLOS."
+    ]
+   },
+   {
+    "id": "l-overpeople",
+    "topic": "Regulations",
+    "title": "Operaciones sobre personas y la Declaración de Conformidad",
+    "minutes": 10,
+    "body": [
+     "Es el tema más fallado de la FAA: el código UA.I.E.K13 lo falló el 76–79% de los examinados durante cuatro trimestres seguidos. Apréndelo bien y ganarás puntos que la mayoría pierde.",
+     "Categorías: 1 = ≤0,55 lb, sin partes giratorias expuestas que puedan lacerar. 2 = ≤11 ft-lb de energía de impacto, sin partes lacerantes, DoC requerida. 3 = ≤25 ft-lb, DoC requerida, sin vuelo sostenido sobre reuniones al aire libre. 4 = certificado de aeronavegabilidad.",
+     "La Declaración de Conformidad la presenta el fabricante (o quien modificó la aeronave), no el piloto. Declara que la aeronave cumple los requisitos de seguridad de la categoría y la FAA la acepta antes de listar la aeronave como elegible."
+    ],
+    "traps": [
+     "¿Quién presenta la DoC? El fabricante/modificador, no tú, ni antes de cada vuelo.",
+     "La Categoría 3 no puede mantener vuelo sobre una reunión al aire libre; las Categorías 1, 2 y 4 sí (con Remote ID)."
+    ]
+   },
+   {
+    "id": "l-weather",
+    "topic": "Weather",
+    "title": "METAR y TAF sin las trampas",
+    "minutes": 9,
+    "body": [
+     "La meteorología es solo el 5% del examen, pero rinde más porque las trampas son mecánicas. Decodifica token a token con el decodificador en Practicar.",
+     "Techo = solo la capa BKN, OVC o VV más baja. FEW y SCT nunca son techo. Las alturas de nubes van en cientos de pies AGL. El viento es DESDE, en grados verdaderos; las pistas son magnéticas.",
+     "Grupos de cambio TAF: TEMPO = fluctuaciones temporales de menos de una hora; BECMG = cambio gradual; FM = cambio brusco desde una hora indicada. Una diferencia temperatura/punto de rocío de 3°C o menos avisa de niebla."
+    ],
+    "traps": [
+     "SCT015 no es un techo.",
+     "27012KT sopla DESDE el oeste.",
+     "En la etapa de disipación de una tormenta dominan las corrientes descendentes."
+    ]
+   },
+   {
+    "id": "l-ops",
+    "topic": "Operations",
+    "title": "Operaciones aeroportuarias y frecuencias",
+    "minutes": 10,
+    "body": [
+     "En el bloque de datos del aeropuerto: CT = frecuencia de torre (estrella = parcial), luego ATIS/AWOS/ASOS, elevación del campo (MSL), L = iluminación, pista más larga, UNICOM, y la frecuencia con C en círculo es CTAF. RP = circuito a derechas.",
+     "Los circuitos de tráfico van a unos 1.000 ft AGL. Mantente bien alejado, escucha CTAF si puedes y nunca interfieras con tráfico tripulado. Las TFR se emiten por NOTAM FDC y no se imprimen en la carta: compruébalas antes de cada vuelo.",
+     "LAANC da autorización casi en tiempo real hasta las altitudes de cuadrícula del UAS Facility Map (pies AGL). Una cuadrícula 0 significa sin aprobación LAANC allí; usa FAA DroneZone."
+    ],
+    "traps": [
+     "CTAF vs ASOS vs UNICOM vs Flight Service 122.2: decide la C en círculo.",
+     "TFR de estadio: 3 NM hasta 3.000 ft AGL.",
+     "LAANC por encima de la cuadrícula necesita coordinación adicional; la excepción de estructuras no exime de autorización."
+    ]
+   },
+   {
+    "id": "l-loading",
+    "topic": "Loading",
+    "title": "Carga y rendimiento en 10 minutos",
+    "minutes": 8,
+    "body": [
+     "Carga es el 2% (~1 pregunta), pero parece tarea de física. Momento = peso × brazo; CG = momento total ÷ peso total.",
+     "Factor de carga a 60° de alabeo = 2G y la velocidad de pérdida sube ~41%. El peso y el factor de carga suben la velocidad de pérdida; el viento no. La altitud de densidad alta (calor, humedad, altura, baja presión) adelgaza el aire y reduce sustentación, empuje y ascenso."
+    ],
+    "traps": [
+     "60° de alabeo = 2G.",
+     "CG trasero = inestable.",
+     "La altitud de densidad es la altitud de presión corregida por temperatura."
+    ]
+   },
+   {
+    "id": "l-laanc",
+    "topic": "Airspace",
+    "title": "LAANC y autorización de espacio aéreo, paso a paso",
+    "minutes": 8,
+    "body": [
+     "Se requiere autorización (§107.41) antes de volar en Clase B, C, D o Clase E de superficie. LAANC da aprobación casi en tiempo real mediante apps aprobadas por la FAA hasta la altitud de cuadrícula del UAS Facility Map de tu ubicación exacta (pies AGL).",
+     "Un valor de cuadrícula 0 significa sin aprobación LAANC allí. Necesitar más altitud que la cuadrícula implica coordinación adicional vía FAA DroneZone: planifica con días, no minutos.",
+     "LAANC no exime de nada más: TFR, reglas nocturnas, categorías sobre personas y el límite de 400 ft siguen aplicando. La excepción de estructuras (400 ft sobre un edificio) no exime de autorización."
+    ],
+    "traps": [
+     "Los números de cuadrícula son AGL, no MSL.",
+     "Cuadrícula 0 ≠ «vuela bajo igualmente»: significa sin aprobación LAANC.",
+     "Autorización ≠ exención: herramientas distintas, reglas distintas."
+    ]
+   },
+   {
+    "id": "l-adm",
+    "topic": "Operations",
+    "title": "Decisión aeronáutica y actitudes peligrosas",
+    "minutes": 9,
+    "body": [
+     "Operaciones es el 25% del examen y mucho es criterio: ADM, CRM, gestión de riesgos. La lista PAVE (Piloto, Aeronave, entorno, presiones externas) estructura tu comprobación previa; IMSAFE te comprueba a ti (Enfermedad, Medicación, Estrés, Alcohol, Fatiga, Emoción).",
+     "Cinco actitudes peligrosas, cada una con antídoto: antiautoridad («sigue las reglas, suelen tener razón»), impulsividad («no tan rápido, piensa primero»), invulnerabilidad («podría pasarme a mí»), macho («arriesgarse es de tontos»), resignación («no estoy indefenso: puedo marcar la diferencia»).",
+     "Fija mínimos personales y criterios de aborto en tierra, antes de que existan presión del cliente o del horario. Informa a tu equipo de roles, comunicación y acciones de emergencia cada vez."
+    ],
+    "traps": [
+     "La presión del cliente es una presión externa en PAVE: nómbrala antes de que decida por ti.",
+     "El observador visual es opcional, pero si lo usas, la comunicación debe ser eficaz."
+    ]
+   }
+  ],
+  "de": [
+   {
+    "id": "l-airspace",
+    "topic": "Airspace",
+    "title": "Jeden Sectional kalt lesen",
+    "minutes": 12,
+    "body": [
+     "Seit 26. Okt. 2026 stellt die FAA bildbasierte Fragen aus aktuellen Sectional-Charts — nicht im Testing Supplement — in die UAG-Prüfung. Supplement-Figuren auswendig zu lernen reicht nicht mehr; du musst jeden Chart kalt lesen.",
+     "Farbcode: durchgehend blau = Class B, durchgehend magenta = Class C, gestrichelt blau = Class D, gestrichelt magenta = Class E bis zur Oberfläche. Verblasster Magenta-Schleier = Class E ab 700 ft AGL; verblasster Blau-Schleier = Class E ab 1.200 ft AGL. Keine Markierung unter diesen Böden = Class G.",
+     "Genehmigung (§107.41) ist in Class B, C, D und Oberflächen-Class-E erforderlich. Nicht erforderlich in Class G oder in Class E über ihrem Boden, wenn du unter diesem Boden bleibst.",
+     "Zahlen: Class-B/C-Angaben sind Decke über Boden in Hunderten Fuß MSL (100/45 = 4.500–10.000 ft MSL). Eine Class-D-Box [28] = Decke 2.800 ft MSL. Hindernisse drucken MSL über AGL: 758 (408). Die große Quadrantenzahl (MEF) ist das höchste Gelände/Hindernis in Hunderten Fuß MSL."
+    ],
+    "traps": [
+     "Magenta-Flugplatz = nur ohne Tower; sagt nichts über die Luftraumklasse.",
+     "Ein Magenta-Flugplatz ohne gestrichelte Linie/Schleier bei 300 ft AGL ist Class G — 91% der Lernenden verfehlen das.",
+     "Victor Airways gehören zu Class E.",
+     "Der Mode-C-Schleier ist der 30-NM-Magenta-Ring, nicht 10 NM.",
+     "Schließt ein Class-D-Tower, kann er zu Oberflächen-Class-E werden, nicht automatisch Class G — Chart Supplement prüfen."
+    ]
+   },
+   {
+    "id": "l-regs",
+    "topic": "Regulations",
+    "title": "Die Regeln, die 48% der Prüfung tragen",
+    "minutes": 14,
+    "body": [
+     "Regeln sind jetzt 48% der Prüfung (~29 von 60 Fragen) nach dem PSI-Blueprint gültig ab 29. Sep. 2025 — die gedruckten ACS-Gewichtungen sind veraltet. Betrieb 25%, Luftraum 20%, Wetter 5%, Beladung 2%.",
+     "Kernlimits: unter 55 lb, 400 ft AGL (plus 400 ft über einem Bauwerk innerhalb von 400 ft davon), 87 kt / 100 mph, 3 SM Sicht, 500 ft unter und 2.000 ft von Wolken, VLOS ohne Hilfsmittel, jedem bemannten Flugzeug ausweichen.",
+     "Nachtflug braucht Anti-Kollisionslichter sichtbar auf 3 SM und die aktualisierte Prüfung/Wiederholungsschulung. Remote ID ist seit 16. Sep. 2023 Pflicht. Unfallmeldung: 10 Kalendertage bei schwerer Verletzung oder >$500 Sachschaden.",
+     "Das Zertifikat läuft nie ab; Wiederholungsschulung (kostenlos ALC-677) alle 24 Kalendermonate hält die Privilegien aktuell. Fällst du durch, wartest du 14 Kalendertage bis zur Wiederholung."
+    ],
+    "traps": [
+     "Der Remote PIC ist die letzte Autorität (§107.19), auch wenn jemand anderes steuert.",
+     "Waiver gibt es nur für Regeln in §107.205.",
+     "Ferngläser erfüllen VLOS nie."
+    ]
+   },
+   {
+    "id": "l-overpeople",
+    "topic": "Regulations",
+    "title": "Betrieb über Menschen & die Declaration of Compliance",
+    "minutes": 10,
+    "body": [
+     "Das ist das am häufigsten verfehlte Thema der FAA: Code UA.I.E.K13 wurde vier Quartale in Folge von 76–79% der Prüflinge verfehlt. Lerne es richtig und du gewinnst Punkte, die die meisten verlieren.",
+     "Kategorien: 1 = ≤0,55 lb, keine freiliegenden rotierenden Teile, die Schnittverletzungen verursachen könnten. 2 = ≤11 ft-lb Aufprallenergie, keine schneidenden Teile, DoC erforderlich. 3 = ≤25 ft-lb, DoC erforderlich, kein anhaltender Flug über Open-Air-Versammlungen. 4 = Lufttüchtigkeitszeugnis.",
+     "Die Declaration of Compliance reicht der Hersteller ein (oder wer das Flugzeug modifiziert hat), nicht der Pilot. Sie erklärt, dass das Flugzeug die Sicherheitsanforderungen der Kategorie erfüllt, und wird von der FAA akzeptiert, bevor das Flugzeug als geeignet gelistet wird."
+    ],
+    "traps": [
+     "Wer reicht die DoC ein? Hersteller/Modifizierer — nicht du, nicht vor jedem Flug.",
+     "Kategorie 3 darf nicht anhaltend über einer Open-Air-Versammlung fliegen; Kategorien 1, 2 und 4 dürfen es (mit Remote ID)."
+    ]
+   },
+   {
+    "id": "l-weather",
+    "topic": "Weather",
+    "title": "METAR & TAF ohne die Fallen",
+    "minutes": 9,
+    "body": [
+     "Wetter ist nur 5% der Prüfung, wirkt aber stärker, weil die Fallen mechanisch sind. Entschlüssele Token für Token mit dem Decoder unter Üben.",
+     "Decke = nur die niedrigste BKN-, OVC- oder VV-Schicht. FEW und SCT sind nie eine Decke. Wolkenhöhen sind Hunderte Fuß AGL. Wind ist VON, in Grad rechtweisend — Pisten sind magnetisch.",
+     "TAF-Änderungsgruppen: TEMPO = vorübergehende Schwankungen unter einer Stunde; BECMG = allmähliche Änderung; FM = abrupte Änderung ab genannter Zeit. Temperatur/Taupunkt-Spanne von 3°C oder weniger warnt vor Nebel."
+    ],
+    "traps": [
+     "SCT015 ist keine Decke.",
+     "27012KT weht VON Westen.",
+     "In der Auflösungsphase eines Gewitters dominieren Abwinde."
+    ]
+   },
+   {
+    "id": "l-ops",
+    "topic": "Operations",
+    "title": "Flugplatzbetrieb & Frequenzen",
+    "minutes": 10,
+    "body": [
+     "Im Flugplatz-Datenblock: CT = Towerfrequenz (Stern = Teilzeit), dann ATIS/AWOS/ASOS, Platzhöhe (MSL), L = Befeuerung, längste Piste, UNICOM, und die Frequenz mit eingekreistem C ist CTAF. RP = Rechtsverkehr.",
+     "Platzrunden laufen bei etwa 1.000 ft AGL. Bleib weit weg, hör CTAF mit, wenn du kannst, und störe nie bemannten Verkehr. TFRs werden per FDC-NOTAM erlassen und stehen nicht auf dem Chart — vor jedem Flug prüfen.",
+     "LAANC gibt nahezu Echtzeit-Genehmigung bis zu den UAS-Facility-Map-Gitterhöhen (Fuß AGL). Ein 0-Gitter heißt keine LAANC-Genehmigung dort; geh über FAA DroneZone."
+    ],
+    "traps": [
+     "CTAF vs. ASOS vs. UNICOM vs. Flight Service 122.2 — das eingekreiste C entscheidet.",
+     "Stadion-TFR: 3 NM bis 3.000 ft AGL.",
+     "LAANC über dem Gitter braucht weitere Koordination; die Bauwerksausnahme hebt die Genehmigung nicht auf."
+    ]
+   },
+   {
+    "id": "l-loading",
+    "topic": "Loading",
+    "title": "Beladung & Leistung in 10 Minuten",
+    "minutes": 8,
+    "body": [
+     "Beladung ist 2% (~1 Frage), fühlt sich aber wie Physik-Hausaufgabe an. Moment = Gewicht × Hebelarm; CG = Gesamtmoment ÷ Gesamtgewicht.",
+     "Lastvielfaches bei 60° Querneigung = 2G und die Überziehgeschwindigkeit steigt ~41%. Gewicht und Lastvielfaches erhöhen die Überziehgeschwindigkeit; Wind nicht. Hohe Dichtehöhe (heiß, feucht, hoch, niedriger Druck) verdünnt die Luft und senkt Auftrieb, Schub und Steigen."
+    ],
+    "traps": [
+     "60° Querneigung = 2G.",
+     "Hinterer CG = instabil.",
+     "Dichtehöhe ist Druckhöhe korrigiert um Temperatur."
+    ]
+   },
+   {
+    "id": "l-laanc",
+    "topic": "Airspace",
+    "title": "LAANC & Luftraumgenehmigung, Schritt für Schritt",
+    "minutes": 8,
+    "body": [
+     "Genehmigung (§107.41) ist vor Flügen in Class B, C, D oder Oberflächen-Class-E erforderlich. LAANC gibt nahezu Echtzeit-Genehmigung über FAA-zugelassene Apps bis zur UAS-Facility-Map-Gitterhöhe deines genauen Standorts (Fuß AGL).",
+     "Ein Gitterwert von 0 heißt keine LAANC-Genehmigung dort. Mehr Höhe als das Gitter erlaubt heißt weitere Koordination über FAA DroneZone — plane Tage voraus, nicht Minuten.",
+     "LAANC hebt sonst nichts auf: TFRs, Nachtregeln, Über-Menschen-Kategorien und das 400-ft-Limit gelten weiter. Die Bauwerksausnahme (400 ft über einem Gebäude) hebt die Genehmigung nicht auf."
+    ],
+    "traps": [
+     "Gitterzahlen sind AGL, nicht MSL.",
+     "0-Gitter ≠ „flieg halt tief“ — es heißt keine LAANC-Genehmigung.",
+     "Genehmigung ≠ Waiver: verschiedene Werkzeuge, verschiedene Regeln."
+    ]
+   },
+   {
+    "id": "l-adm",
+    "topic": "Operations",
+    "title": "Entscheidungsfindung & gefährliche Einstellungen",
+    "minutes": 9,
+    "body": [
+     "Betrieb ist 25% der Prüfung, und viel davon ist Urteil: ADM, CRM, Risikomanagement. Die PAVE-Checkliste (Pilot, Aircraft, enVironment, External pressures) strukturiert deine Vorflug-Risikoprüfung; IMSAFE prüft dich (Illness, Medication, Stress, Alcohol, Fatigue, Emotion).",
+     "Fünf gefährliche Einstellungen, jede mit Gegenmittel: Anti-Autorität („folg den Regeln — sie haben meist recht“), Impulsivität („nicht so schnell, erst denken“), Unverwundbarkeit („es könnte mir passieren“), Macho („Risiken einzugehen ist dumm“), Resignation („ich bin nicht hilflos — ich kann etwas bewirken“).",
+     "Setze persönliche Mindestwerte und Abbruchkriterien am Boden, bevor Kunden- oder Termindruck existiert. Brief deine Crew jedes Mal zu Rollen, Kommunikation und Notfallhandlungen."
+    ],
+    "traps": [
+     "Kundendruck ist ein externer Druck in PAVE — benenn ihn, bevor er für dich entscheidet.",
+     "Ein VO ist optional, aber wenn du einen nutzt, muss die Kommunikation wirksam sein."
+    ]
+   }
+  ]
+ },
+ "chartSpots": {
+  "en": [
+   {
+    "id": "classb",
+    "x": 30,
+    "y": 30,
+    "label": "B",
+    "title": "Class B shelf — 100/45",
+    "detail": "Solid blue lines. Sector floor 4,500 ft MSL, ceiling 10,000 ft MSL. Below 4,500 ft MSL you are not in this shelf.",
+    "rule": "Authorisation (§107.41) required inside Class B. Figures are MSL, never AGL."
+   },
+   {
+    "id": "classd",
+    "x": 62,
+    "y": 38,
+    "label": "D",
+    "title": "Class D — dashed blue, [28]",
+    "detail": "Ceiling 2,800 ft MSL. Towered airport (blue symbol), CT 118.3 part-time (star). When the tower closes it may revert to Class E surface — check the Chart Supplement.",
+    "rule": "Authorisation required. [28] is MSL, not AGL."
+   },
+   {
+    "id": "classe-sfc",
+    "x": 82,
+    "y": 68,
+    "label": "E",
+    "title": "Class E surface — dashed magenta",
+    "detail": "Class E extends to the surface around this airport. Magenta symbol = non-towered, but the airspace still reaches the ground.",
+    "rule": "Authorisation required, exactly like Class D."
+   },
+   {
+    "id": "vignette-mag",
+    "x": 45,
+    "y": 72,
+    "label": "700",
+    "title": "Faded magenta vignette",
+    "detail": "Class E begins at 700 ft AGL inside the shaded band. Below 700 ft AGL is Class G.",
+    "rule": "No authorisation needed below the 700 ft floor."
+   },
+   {
+    "id": "vignette-blue",
+    "x": 15,
+    "y": 78,
+    "label": "1200",
+    "title": "Faded blue vignette",
+    "detail": "Class E begins at 1,200 ft AGL. This is also the default Class E floor across most of the US.",
+    "rule": "Magenta vignette = 700, blue vignette = 1,200. Do not swap them."
+   },
+   {
+    "id": "airport-g",
+    "x": 70,
+    "y": 85,
+    "label": "✈",
+    "title": "Magenta airport, no markings",
+    "detail": "Non-towered airport, no dashed line, no vignette. At 300 ft AGL you are in Class G.",
+    "rule": "No §107.41 authorisation required. 91% of learners get this wrong."
+   },
+   {
+    "id": "obstruction",
+    "x": 52,
+    "y": 55,
+    "label": "758",
+    "title": "Obstruction 758 (408)",
+    "detail": "Top of the obstruction is 758 ft MSL and 408 ft AGL. Ground here is about 350 ft MSL.",
+    "rule": "MSL on top, AGL in parentheses."
+   },
+   {
+    "id": "mef",
+    "x": 88,
+    "y": 18,
+    "label": "12",
+    "title": "MEF 12",
+    "detail": "Maximum Elevation Figure: the highest terrain or obstacle in this quadrant is at or below 1,200 ft MSL.",
+    "rule": "Big digit thousands, small digit hundreds, feet MSL."
+   },
+   {
+    "id": "moa",
+    "x": 20,
+    "y": 52,
+    "label": "MOA",
+    "title": "Military Operations Area",
+    "detail": "Magenta boundary with name and altitudes. Fast military traffic may operate here.",
+    "rule": "Not prohibited, but extreme caution. R- areas need permission; P- areas are prohibited."
+   },
+   {
+    "id": "victor",
+    "x": 40,
+    "y": 15,
+    "label": "V-16",
+    "title": "Victor airway V-16",
+    "detail": "Light blue airway line. Victor airways are in Class E airspace (about 1,200 ft AGL to 17,999 ft MSL).",
+    "rule": "The single most-missed chart question: Victor airway = Class E."
+   },
+   {
+    "id": "modec",
+    "x": 8,
+    "y": 35,
+    "label": "30NM",
+    "title": "Mode C veil",
+    "detail": "Thin magenta circle, 30 NM radius around the Class B primary airport.",
+    "rule": "30 NM, not 10 NM. The veil itself is not controlled airspace for drones."
+   },
+   {
+    "id": "ctaf",
+    "x": 66,
+    "y": 48,
+    "label": "122.8Ⓒ",
+    "title": "CTAF 122.8",
+    "detail": "The circled C marks the Common Traffic Advisory Frequency. UNICOM and ASOS frequencies sit nearby in the data block — do not confuse them.",
+    "rule": "Circled C = CTAF. Star after CT = part-time tower."
+   }
+  ],
+  "es": [
+   {
+    "id": "classb",
+    "x": 30,
+    "y": 30,
+    "label": "B",
+    "title": "Escalón Clase B — 100/45",
+    "detail": "Líneas azules continuas. Suelo del sector 4.500 ft MSL, techo 10.000 ft MSL. Bajo 4.500 ft MSL no estás en este escalón.",
+    "rule": "Autorización (§107.41) requerida dentro de Clase B. Las cifras son MSL, nunca AGL."
+   },
+   {
+    "id": "classd",
+    "x": 62,
+    "y": 38,
+    "label": "D",
+    "title": "Clase D — azul discontinuo, [28]",
+    "detail": "Techo 2.800 ft MSL. Aeropuerto con torre (símbolo azul), CT 118.3 parcial (estrella). Al cerrar la torre puede revertir a Clase E de superficie: consulta el Chart Supplement.",
+    "rule": "Autorización requerida. [28] es MSL, no AGL."
+   },
+   {
+    "id": "classe-sfc",
+    "x": 82,
+    "y": 68,
+    "label": "E",
+    "title": "Clase E de superficie — magenta discontinuo",
+    "detail": "La Clase E llega hasta la superficie alrededor de este aeropuerto. Símbolo magenta = sin torre, pero el espacio aéreo aún llega al suelo.",
+    "rule": "Autorización requerida, igual que Clase D."
+   },
+   {
+    "id": "vignette-mag",
+    "x": 45,
+    "y": 72,
+    "label": "700",
+    "title": "Velo magenta desvanecido",
+    "detail": "La Clase E empieza a 700 ft AGL dentro de la banda sombreada. Bajo 700 ft AGL es Clase G.",
+    "rule": "No hace falta autorización bajo el suelo de 700 ft."
+   },
+   {
+    "id": "vignette-blue",
+    "x": 15,
+    "y": 78,
+    "label": "1200",
+    "title": "Velo azul desvanecido",
+    "detail": "La Clase E empieza a 1.200 ft AGL. Es también el suelo por defecto de Clase E en la mayor parte de EE. UU.",
+    "rule": "Velo magenta = 700, velo azul = 1.200. No los intercambies."
+   },
+   {
+    "id": "airport-g",
+    "x": 70,
+    "y": 85,
+    "label": "✈",
+    "title": "Aeropuerto magenta, sin marcas",
+    "detail": "Aeropuerto sin torre, sin línea discontinua ni velo. A 300 ft AGL estás en Clase G.",
+    "rule": "No se requiere autorización §107.41. El 91% de los alumnos falla esto."
+   },
+   {
+    "id": "obstruction",
+    "x": 52,
+    "y": 55,
+    "label": "758",
+    "title": "Obstáculo 758 (408)",
+    "detail": "La cima del obstáculo está a 758 ft MSL y 408 ft AGL. El suelo aquí está a unos 350 ft MSL.",
+    "rule": "MSL arriba, AGL entre paréntesis."
+   },
+   {
+    "id": "mef",
+    "x": 88,
+    "y": 18,
+    "label": "12",
+    "title": "MEF 12",
+    "detail": "Maximum Elevation Figure: el terreno u obstáculo más alto de este cuadrante está a 1.200 ft MSL o menos.",
+    "rule": "Dígito grande miles, pequeño cientos, pies MSL."
+   },
+   {
+    "id": "moa",
+    "x": 20,
+    "y": 52,
+    "label": "MOA",
+    "title": "Área de Operaciones Militares",
+    "detail": "Límite magenta con nombre y altitudes. Puede operar tráfico militar rápido.",
+    "rule": "No prohibido, pero extrema precaución. Las áreas R necesitan permiso; las P están prohibidas."
+   },
+   {
+    "id": "victor",
+    "x": 40,
+    "y": 15,
+    "label": "V-16",
+    "title": "Aerovía Victor V-16",
+    "detail": "Línea de aerovía azul claro. Las aerovías Victor están en espacio aéreo Clase E (unos 1.200 ft AGL a 17.999 ft MSL).",
+    "rule": "La pregunta de carta más fallada: aerovía Victor = Clase E."
+   },
+   {
+    "id": "modec",
+    "x": 8,
+    "y": 35,
+    "label": "30NM",
+    "title": "Velo Mode C",
+    "detail": "Círculo magenta fino, radio 30 NM alrededor del aeropuerto principal Clase B.",
+    "rule": "30 NM, no 10 NM. El velo en sí no es espacio aéreo controlado para drones."
+   },
+   {
+    "id": "ctaf",
+    "x": 66,
+    "y": 48,
+    "label": "122.8Ⓒ",
+    "title": "CTAF 122.8",
+    "detail": "La C en círculo marca la Common Traffic Advisory Frequency. Las frecuencias UNICOM y ASOS están cerca en el bloque de datos: no las confundas.",
+    "rule": "C en círculo = CTAF. Estrella tras CT = torre parcial."
+   }
+  ],
+  "de": [
+   {
+    "id": "classb",
+    "x": 30,
+    "y": 30,
+    "label": "B",
+    "title": "Class-B-Regal — 100/45",
+    "detail": "Durchgehende blaue Linien. Sektor-Boden 4.500 ft MSL, Decke 10.000 ft MSL. Unter 4.500 ft MSL bist du nicht in diesem Regal.",
+    "rule": "Genehmigung (§107.41) innerhalb von Class B erforderlich. Angaben sind MSL, nie AGL."
+   },
+   {
+    "id": "classd",
+    "x": 62,
+    "y": 38,
+    "label": "D",
+    "title": "Class D — gestrichelt blau, [28]",
+    "detail": "Decke 2.800 ft MSL. Flugplatz mit Tower (blaues Symbol), CT 118.3 Teilzeit (Stern). Schließt der Tower, kann es zu Oberflächen-Class-E zurückfallen — Chart Supplement prüfen.",
+    "rule": "Genehmigung erforderlich. [28] ist MSL, nicht AGL."
+   },
+   {
+    "id": "classe-sfc",
+    "x": 82,
+    "y": 68,
+    "label": "E",
+    "title": "Oberflächen-Class-E — gestrichelt magenta",
+    "detail": "Class E reicht um diesen Flugplatz bis zur Oberfläche. Magenta-Symbol = ohne Tower, aber der Luftraum reicht trotzdem bis zum Boden.",
+    "rule": "Genehmigung erforderlich, genau wie Class D."
+   },
+   {
+    "id": "vignette-mag",
+    "x": 45,
+    "y": 72,
+    "label": "700",
+    "title": "Verblasster Magenta-Schleier",
+    "detail": "Class E beginnt bei 700 ft AGL innerhalb des schattierten Bands. Unter 700 ft AGL ist Class G.",
+    "rule": "Keine Genehmigung unter dem 700-ft-Boden nötig."
+   },
+   {
+    "id": "vignette-blue",
+    "x": 15,
+    "y": 78,
+    "label": "1200",
+    "title": "Verblasster Blau-Schleier",
+    "detail": "Class E beginnt bei 1.200 ft AGL. Das ist auch der Standard-Class-E-Boden in den meisten Teilen der USA.",
+    "rule": "Magenta-Schleier = 700, Blau-Schleier = 1.200. Nicht vertauschen."
+   },
+   {
+    "id": "airport-g",
+    "x": 70,
+    "y": 85,
+    "label": "✈",
+    "title": "Magenta-Flugplatz, keine Markierungen",
+    "detail": "Flugplatz ohne Tower, keine gestrichelte Linie, kein Schleier. Bei 300 ft AGL bist du in Class G.",
+    "rule": "Keine §107.41-Genehmigung erforderlich. 91% der Lernenden verfehlen das."
+   },
+   {
+    "id": "obstruction",
+    "x": 52,
+    "y": 55,
+    "label": "758",
+    "title": "Hindernis 758 (408)",
+    "detail": "Die Hindernisspitze liegt bei 758 ft MSL und 408 ft AGL. Der Boden hier liegt bei etwa 350 ft MSL.",
+    "rule": "MSL oben, AGL in Klammern."
+   },
+   {
+    "id": "mef",
+    "x": 88,
+    "y": 18,
+    "label": "12",
+    "title": "MEF 12",
+    "detail": "Maximum Elevation Figure: Das höchste Gelände oder Hindernis in diesem Quadranten liegt bei höchstens 1.200 ft MSL.",
+    "rule": "Große Ziffer Tausender, kleine Hunderter, Fuß MSL."
+   },
+   {
+    "id": "moa",
+    "x": 20,
+    "y": 52,
+    "label": "MOA",
+    "title": "Military Operations Area",
+    "detail": "Magenta-Grenze mit Name und Höhen. Schneller Militärverkehr kann hier operieren.",
+    "rule": "Nicht verboten, aber äußerste Vorsicht. R-Gebiete brauchen Erlaubnis; P-Gebiete sind verboten."
+   },
+   {
+    "id": "victor",
+    "x": 40,
+    "y": 15,
+    "label": "V-16",
+    "title": "Victor Airway V-16",
+    "detail": "Hellblaue Airway-Linie. Victor Airways liegen in Class-E-Luftraum (etwa 1.200 ft AGL bis 17.999 ft MSL).",
+    "rule": "Die am häufigsten verfehlte Chart-Frage: Victor Airway = Class E."
+   },
+   {
+    "id": "modec",
+    "x": 8,
+    "y": 35,
+    "label": "30NM",
+    "title": "Mode-C-Schleier",
+    "detail": "Dünner Magenta-Kreis, 30 NM Radius um den Class-B-Hauptflugplatz.",
+    "rule": "30 NM, nicht 10 NM. Der Schleier selbst ist für Drohnen kein kontrollierter Luftraum."
+   },
+   {
+    "id": "ctaf",
+    "x": 66,
+    "y": 48,
+    "label": "122.8Ⓒ",
+    "title": "CTAF 122.8",
+    "detail": "Das eingekreiste C markiert die Common Traffic Advisory Frequency. UNICOM- und ASOS-Frequenzen stehen daneben im Datenblock — nicht verwechseln.",
+    "rule": "Eingekreistes C = CTAF. Stern nach CT = Teilzeit-Tower."
+   }
+  ]
+ },
+ "legend": {
+  "en": [
+   {
+    "symbol": "Solid blue line",
+    "name": "Class B",
+    "meaning": "Ceiling/floor figures in blue, hundreds of ft MSL (100/SFC)."
+   },
+   {
+    "symbol": "Solid magenta line",
+    "name": "Class C",
+    "meaning": "Figures like 42/SFC — surface to 4,200 ft MSL."
+   },
+   {
+    "symbol": "Dashed blue line",
+    "name": "Class D",
+    "meaning": "Ceiling in dashed blue box [25] = 2,500 ft MSL."
+   },
+   {
+    "symbol": "Dashed magenta line",
+    "name": "Class E surface",
+    "meaning": "Class E to the surface; authorisation required."
+   },
+   {
+    "symbol": "Faded magenta band",
+    "name": "Class E 700 ft",
+    "meaning": "Class E floor 700 ft AGL; Class G below."
+   },
+   {
+    "symbol": "Faded blue band",
+    "name": "Class E 1,200 ft",
+    "meaning": "Class E floor 1,200 ft AGL; Class G below."
+   },
+   {
+    "symbol": "Blue airport",
+    "name": "Towered airport",
+    "meaning": "Control tower present (star on CT = part-time)."
+   },
+   {
+    "symbol": "Magenta airport",
+    "name": "Non-towered airport",
+    "meaning": "No tower; use CTAF (circled C)."
+   },
+   {
+    "symbol": "758 (408)",
+    "name": "Obstruction",
+    "meaning": "Top MSL, height AGL in parentheses."
+   },
+   {
+    "symbol": "Big '12'",
+    "name": "MEF",
+    "meaning": "Highest point in quadrant ≤1,200 ft MSL."
+   },
+   {
+    "symbol": "R-4401",
+    "name": "Restricted area",
+    "meaning": "Permission from controlling agency when active."
+   },
+   {
+    "symbol": "P-56",
+    "name": "Prohibited area",
+    "meaning": "Flight prohibited (e.g. over the White House)."
+   },
+   {
+    "symbol": "W-105",
+    "name": "Warning area",
+    "meaning": "Hazardous activity from 3 NM off the coast."
+   },
+   {
+    "symbol": "A-211",
+    "name": "Alert area",
+    "meaning": "Heavy training activity; fly with vigilance."
+   },
+   {
+    "symbol": "Broken magenta",
+    "name": "National Security Area",
+    "meaning": "Voluntary avoidance requested."
+   },
+   {
+    "symbol": "IR / VR route",
+    "name": "Military Training Route",
+    "meaning": "Instrument/Visual Route; 4-digit ≤1,500 ft AGL."
+   },
+   {
+    "symbol": "Blue flag",
+    "name": "VFR checkpoint",
+    "meaning": "Reporting point for manned pilots."
+   },
+   {
+    "symbol": "Boxed name",
+    "name": "Part 93 airport",
+    "meaning": "Special air traffic rules apply."
+   }
+  ],
+  "es": [
+   {
+    "symbol": "Línea azul continua",
+    "name": "Clase B",
+    "meaning": "Cifras techo/suelo en azul, cientos de ft MSL (100/SFC)."
+   },
+   {
+    "symbol": "Línea magenta continua",
+    "name": "Clase C",
+    "meaning": "Cifras como 42/SFC: superficie a 4.200 ft MSL."
+   },
+   {
+    "symbol": "Línea azul discontinua",
+    "name": "Clase D",
+    "meaning": "Techo en caja azul discontinua [25] = 2.500 ft MSL."
+   },
+   {
+    "symbol": "Línea magenta discontinua",
+    "name": "Clase E de superficie",
+    "meaning": "Clase E hasta la superficie; autorización requerida."
+   },
+   {
+    "symbol": "Banda magenta desvanecida",
+    "name": "Clase E 700 ft",
+    "meaning": "Suelo Clase E 700 ft AGL; Clase G debajo."
+   },
+   {
+    "symbol": "Banda azul desvanecida",
+    "name": "Clase E 1.200 ft",
+    "meaning": "Suelo Clase E 1.200 ft AGL; Clase G debajo."
+   },
+   {
+    "symbol": "Aeropuerto azul",
+    "name": "Aeropuerto con torre",
+    "meaning": "Torre de control presente (estrella en CT = parcial)."
+   },
+   {
+    "symbol": "Aeropuerto magenta",
+    "name": "Aeropuerto sin torre",
+    "meaning": "Sin torre; usa CTAF (C en círculo)."
+   },
+   {
+    "symbol": "758 (408)",
+    "name": "Obstáculo",
+    "meaning": "Cima MSL, altura AGL entre paréntesis."
+   },
+   {
+    "symbol": "«12» grande",
+    "name": "MEF",
+    "meaning": "Punto más alto del cuadrante ≤1.200 ft MSL."
+   },
+   {
+    "symbol": "R-4401",
+    "name": "Área restringida",
+    "meaning": "Permiso de la agencia de control cuando está activa."
+   },
+   {
+    "symbol": "P-56",
+    "name": "Área prohibida",
+    "meaning": "Vuelo prohibido (p. ej. sobre la Casa Blanca)."
+   },
+   {
+    "symbol": "W-105",
+    "name": "Área de aviso",
+    "meaning": "Actividad peligrosa desde 3 NM de la costa."
+   },
+   {
+    "symbol": "A-211",
+    "name": "Área de alerta",
+    "meaning": "Mucha actividad de entrenamiento; vuela vigilante."
+   },
+   {
+    "symbol": "Magenta quebrado",
+    "name": "Área de Seguridad Nacional",
+    "meaning": "Se pide evitación voluntaria."
+   },
+   {
+    "symbol": "Ruta IR / VR",
+    "name": "Ruta de Entrenamiento Militar",
+    "meaning": "Ruta Instrumental/Visual; 4 dígitos ≤1.500 ft AGL."
+   },
+   {
+    "symbol": "Bandera azul",
+    "name": "Punto de control VFR",
+    "meaning": "Punto de notificación para pilotos tripulados."
+   },
+   {
+    "symbol": "Nombre en caja",
+    "name": "Aeropuerto Part 93",
+    "meaning": "Aplican reglas especiales de tránsito aéreo."
+   }
+  ],
+  "de": [
+   {
+    "symbol": "Durchgehende blaue Linie",
+    "name": "Class B",
+    "meaning": "Decken-/Bodenangaben in Blau, Hunderte ft MSL (100/SFC)."
+   },
+   {
+    "symbol": "Durchgehende Magenta-Linie",
+    "name": "Class C",
+    "meaning": "Angaben wie 42/SFC — Oberfläche bis 4.200 ft MSL."
+   },
+   {
+    "symbol": "Gestrichelte blaue Linie",
+    "name": "Class D",
+    "meaning": "Decke in gestrichelter blauer Box [25] = 2.500 ft MSL."
+   },
+   {
+    "symbol": "Gestrichelte Magenta-Linie",
+    "name": "Oberflächen-Class-E",
+    "meaning": "Class E bis zur Oberfläche; Genehmigung erforderlich."
+   },
+   {
+    "symbol": "Verblasstes Magenta-Band",
+    "name": "Class E 700 ft",
+    "meaning": "Class-E-Boden 700 ft AGL; darunter Class G."
+   },
+   {
+    "symbol": "Verblasstes Blau-Band",
+    "name": "Class E 1.200 ft",
+    "meaning": "Class-E-Boden 1.200 ft AGL; darunter Class G."
+   },
+   {
+    "symbol": "Blauer Flugplatz",
+    "name": "Flugplatz mit Tower",
+    "meaning": "Kontrollturm vorhanden (Stern bei CT = Teilzeit)."
+   },
+   {
+    "symbol": "Magenta-Flugplatz",
+    "name": "Flugplatz ohne Tower",
+    "meaning": "Kein Tower; CTAF nutzen (eingekreistes C)."
+   },
+   {
+    "symbol": "758 (408)",
+    "name": "Hindernis",
+    "meaning": "Spitze MSL, Höhe AGL in Klammern."
+   },
+   {
+    "symbol": "Große „12“",
+    "name": "MEF",
+    "meaning": "Höchster Punkt im Quadranten ≤1.200 ft MSL."
+   },
+   {
+    "symbol": "R-4401",
+    "name": "Beschränktes Gebiet",
+    "meaning": "Erlaubnis der kontrollierenden Stelle, wenn aktiv."
+   },
+   {
+    "symbol": "P-56",
+    "name": "Verbotsgebiet",
+    "meaning": "Flug verboten (z. B. über dem Weißen Haus)."
+   },
+   {
+    "symbol": "W-105",
+    "name": "Warngebiet",
+    "meaning": "Gefährliche Aktivität ab 3 NM vor der Küste."
+   },
+   {
+    "symbol": "A-211",
+    "name": "Alert Area",
+    "meaning": "Starke Trainingsaktivität; wachsam fliegen."
+   },
+   {
+    "symbol": "Gebrochenes Magenta",
+    "name": "National Security Area",
+    "meaning": "Freiwilliges Meiden erbeten."
+   },
+   {
+    "symbol": "IR-/VR-Route",
+    "name": "Military Training Route",
+    "meaning": "Instrument/Visual Route; 4-stellig ≤1.500 ft AGL."
+   },
+   {
+    "symbol": "Blaue Flagge",
+    "name": "VFR-Checkpoint",
+    "meaning": "Meldepunkt für bemannte Piloten."
+   },
+   {
+    "symbol": "Name in Box",
+    "name": "Part-93-Flugplatz",
+    "meaning": "Besondere Luftverkehrsregeln gelten."
+   }
+  ]
+ },
+ "metars": {
+  "en": [
+   {
+    "raw": "KORD 121853Z 27012KT 10SM FEW045 SCT250 18/07 A2992",
+    "tokens": [
+     [
+      "KORD",
+      "Chicago O'Hare"
+     ],
+     [
+      "121853Z",
+      "Day 12, 18:53 UTC"
+     ],
+     [
+      "27012KT",
+      "Wind FROM 270° true at 12 kt"
+     ],
+     [
+      "10SM",
+      "Visibility 10 statute miles"
+     ],
+     [
+      "FEW045",
+      "Few clouds at 4,500 ft AGL — not a ceiling"
+     ],
+     [
+      "SCT250",
+      "Scattered at 25,000 ft AGL — not a ceiling"
+     ],
+     [
+      "18/07",
+      "Temp 18°C, dewpoint 7°C (spread 11° — low fog risk)"
+     ],
+     [
+      "A2992",
+      "Altimeter 29.92 inHg"
+     ]
+    ],
+    "verdict": "No ceiling. Flyable weather for Part 107 if airspace and wind limits allow."
+   },
+   {
+    "raw": "KDEN 030925Z 18006KT 2SM BR BKN008 OVC015 09/08 A3010",
+    "tokens": [
+     [
+      "KDEN",
+      "Denver"
+     ],
+     [
+      "030925Z",
+      "Day 3, 09:25 UTC"
+     ],
+     [
+      "18006KT",
+      "Wind from 180° at 6 kt"
+     ],
+     [
+      "2SM",
+      "Visibility 2 SM — below the 3 SM Part 107 minimum"
+     ],
+     [
+      "BR",
+      "Mist"
+     ],
+     [
+      "BKN008",
+      "Broken at 800 ft AGL — this IS the ceiling"
+     ],
+     [
+      "OVC015",
+      "Overcast at 1,500 ft AGL"
+     ],
+     [
+      "09/08",
+      "Temp/dewpoint spread 1°C — fog risk high"
+     ],
+     [
+      "A3010",
+      "Altimeter 30.10 inHg"
+     ]
+    ],
+    "verdict": "No-go: visibility below 3 SM and a low ceiling with fog forming."
+   },
+   {
+    "raw": "KMIA 201640Z VRB03KT 10SM TSRA SCT020CB BKN035 29/24 A3005",
+    "tokens": [
+     [
+      "KMIA",
+      "Miami"
+     ],
+     [
+      "201640Z",
+      "Day 20, 16:40 UTC"
+     ],
+     [
+      "VRB03KT",
+      "Variable wind at 3 kt"
+     ],
+     [
+      "10SM",
+      "Visibility 10 SM"
+     ],
+     [
+      "TSRA",
+      "Thunderstorm with rain"
+     ],
+     [
+      "SCT020CB",
+      "Scattered cumulonimbus at 2,000 ft AGL"
+     ],
+     [
+      "BKN035",
+      "Broken at 3,500 ft AGL — ceiling"
+     ],
+     [
+      "29/24",
+      "Temp 29°C, dewpoint 24°C"
+     ],
+     [
+      "A3005",
+      "Altimeter 30.05 inHg"
+     ]
+    ],
+    "verdict": "No-go: thunderstorm in progress. Wait it out — downdrafts and lightning kill drones and pilots."
+   }
+  ],
+  "es": [
+   {
+    "raw": "KORD 121853Z 27012KT 10SM FEW045 SCT250 18/07 A2992",
+    "tokens": [
+     [
+      "KORD",
+      "Chicago O'Hare"
+     ],
+     [
+      "121853Z",
+      "Día 12, 18:53 UTC"
+     ],
+     [
+      "27012KT",
+      "Viento DESDE 270° verdadero a 12 kt"
+     ],
+     [
+      "10SM",
+      "Visibilidad 10 millas terrestres"
+     ],
+     [
+      "FEW045",
+      "Pocas nubes a 4.500 ft AGL: no es techo"
+     ],
+     [
+      "SCT250",
+      "Dispersas a 25.000 ft AGL: no es techo"
+     ],
+     [
+      "18/07",
+      "Temperatura 18°C, rocío 7°C (diferencia 11°: bajo riesgo de niebla)"
+     ],
+     [
+      "A2992",
+      "Altímetro 29,92 inHg"
+     ]
+    ],
+    "verdict": "Sin techo. Tiempo volable para Part 107 si el espacio aéreo y los límites de viento lo permiten."
+   },
+   {
+    "raw": "KDEN 030925Z 18006KT 2SM BR BKN008 OVC015 09/08 A3010",
+    "tokens": [
+     [
+      "KDEN",
+      "Denver"
+     ],
+     [
+      "030925Z",
+      "Día 3, 09:25 UTC"
+     ],
+     [
+      "18006KT",
+      "Viento desde 180° a 6 kt"
+     ],
+     [
+      "2SM",
+      "Visibilidad 2 SM: bajo el mínimo Part 107 de 3 SM"
+     ],
+     [
+      "BR",
+      "Neblina"
+     ],
+     [
+      "BKN008",
+      "Fragmentadas a 800 ft AGL: ESTE es el techo"
+     ],
+     [
+      "OVC015",
+      "Cubierto a 1.500 ft AGL"
+     ],
+     [
+      "09/08",
+      "Diferencia temperatura/rocío 1°C: riesgo de niebla alto"
+     ],
+     [
+      "A3010",
+      "Altímetro 30,10 inHg"
+     ]
+    ],
+    "verdict": "No volar: visibilidad bajo 3 SM y techo bajo con niebla formándose."
+   },
+   {
+    "raw": "KMIA 201640Z VRB03KT 10SM TSRA SCT020CB BKN035 29/24 A3005",
+    "tokens": [
+     [
+      "KMIA",
+      "Miami"
+     ],
+     [
+      "201640Z",
+      "Día 20, 16:40 UTC"
+     ],
+     [
+      "VRB03KT",
+      "Viento variable a 3 kt"
+     ],
+     [
+      "10SM",
+      "Visibilidad 10 SM"
+     ],
+     [
+      "TSRA",
+      "Tormenta con lluvia"
+     ],
+     [
+      "SCT020CB",
+      "Cumulonimbos dispersos a 2.000 ft AGL"
+     ],
+     [
+      "BKN035",
+      "Fragmentadas a 3.500 ft AGL: techo"
+     ],
+     [
+      "29/24",
+      "Temperatura 29°C, rocío 24°C"
+     ],
+     [
+      "A3005",
+      "Altímetro 30,05 inHg"
+     ]
+    ],
+    "verdict": "No volar: tormenta en curso. Espera a que pase: las corrientes descendentes y los rayos matan drones y pilotos."
+   }
+  ],
+  "de": [
+   {
+    "raw": "KORD 121853Z 27012KT 10SM FEW045 SCT250 18/07 A2992",
+    "tokens": [
+     [
+      "KORD",
+      "Chicago O'Hare"
+     ],
+     [
+      "121853Z",
+      "Tag 12, 18:53 UTC"
+     ],
+     [
+      "27012KT",
+      "Wind VON 270° rechtweisend mit 12 kt"
+     ],
+     [
+      "10SM",
+      "Sicht 10 Statute Miles"
+     ],
+     [
+      "FEW045",
+      "Wenige Wolken auf 4.500 ft AGL — keine Decke"
+     ],
+     [
+      "SCT250",
+      "Aufgelockert auf 25.000 ft AGL — keine Decke"
+     ],
+     [
+      "18/07",
+      "Temp. 18°C, Taupunkt 7°C (Spanne 11° — geringes Nebelrisiko)"
+     ],
+     [
+      "A2992",
+      "Höhenmesser 29,92 inHg"
+     ]
+    ],
+    "verdict": "Keine Decke. Flugwetter für Part 107, wenn Luftraum und Windlimits es erlauben."
+   },
+   {
+    "raw": "KDEN 030925Z 18006KT 2SM BR BKN008 OVC015 09/08 A3010",
+    "tokens": [
+     [
+      "KDEN",
+      "Denver"
+     ],
+     [
+      "030925Z",
+      "Tag 3, 09:25 UTC"
+     ],
+     [
+      "18006KT",
+      "Wind von 180° mit 6 kt"
+     ],
+     [
+      "2SM",
+      "Sicht 2 SM — unter dem Part-107-Minimum von 3 SM"
+     ],
+     [
+      "BR",
+      "Dunst"
+     ],
+     [
+      "BKN008",
+      "Stark bewölkt auf 800 ft AGL — DAS ist die Decke"
+     ],
+     [
+      "OVC015",
+      "Bedeckt auf 1.500 ft AGL"
+     ],
+     [
+      "09/08",
+      "Temp./Taupunkt-Spanne 1°C — Nebelrisiko hoch"
+     ],
+     [
+      "A3010",
+      "Höhenmesser 30,10 inHg"
+     ]
+    ],
+    "verdict": "Nicht fliegen: Sicht unter 3 SM und niedrige Decke mit Nebelbildung."
+   },
+   {
+    "raw": "KMIA 201640Z VRB03KT 10SM TSRA SCT020CB BKN035 29/24 A3005",
+    "tokens": [
+     [
+      "KMIA",
+      "Miami"
+     ],
+     [
+      "201640Z",
+      "Tag 20, 16:40 UTC"
+     ],
+     [
+      "VRB03KT",
+      "Variabler Wind mit 3 kt"
+     ],
+     [
+      "10SM",
+      "Sicht 10 SM"
+     ],
+     [
+      "TSRA",
+      "Gewitter mit Regen"
+     ],
+     [
+      "SCT020CB",
+      "Aufgelockerte Cumulonimben auf 2.000 ft AGL"
+     ],
+     [
+      "BKN035",
+      "Stark bewölkt auf 3.500 ft AGL — Decke"
+     ],
+     [
+      "29/24",
+      "Temp. 29°C, Taupunkt 24°C"
+     ],
+     [
+      "A3005",
+      "Höhenmesser 30,05 inHg"
+     ]
+    ],
+    "verdict": "Nicht fliegen: Gewitter im Gange. Warte es ab — Abwinde und Blitze töten Drohnen und Piloten."
+   }
+  ]
+ },
+ "examFacts": {
+  "en": [
+   [
+    "Test",
+    "Unmanned Aircraft General – Small (UAG), Remote Pilot Certificate under 14 CFR Part 107"
+   ],
+   [
+    "2025 volume",
+    "73,914 tests, 82.96% pass, average 79.31% — about 12,600 people failed and will retake. Most-taken FAA knowledge test of 2025 (next: Private Pilot Airplane, 44,657). Source: FAA CY2025 statistics via secondary reporting (examcleared.com, thedroneu.com) — high-confidence, not primary-verified."
+   ],
+   [
+    "Trend",
+    "2022: 57,049 / 85.68% → 2023: 63,935 / 87.07% → 2024: 67,576 / 84.20% → 2025: 73,914 / 82.96%. Volume +30%, pass rate falling as the test gets harder."
+   ],
+   [
+    "Format",
+    "60 scored multiple-choice questions (3 options), +5 unscored validation questions, 120 minutes, 70% (42/60) to pass, about $175 per attempt at a PSI centre. In person only, photo ID. Age 14 to test, 16 to be issued."
+   ],
+   [
+    "Blueprint (current)",
+    "PSI blueprint effective 29 Sep 2025: Regulations 48% (~29), Operations 25% (~15), Airspace 20% (~12), Weather 5% (~3), Loading & Performance 2% (~1). Printed ACS weightings are obsolete — build to 48/25/20/5/2."
+   ],
+   [
+    "26 Oct 2026 change",
+    "FAA added image-based questions from current sectional charts not in the testing supplement (FAA-CT-8080-2H still provided at centres; removal date not set). First reports: 3–10 chart questions per test, unseen crops, CTAF vs ASOS vs UNICOM, Class E surface vs Class G."
+   ],
+   [
+    "Retake / recurrent",
+    "Wait 14 calendar days after failure, pay again. Certificate never expires; free recurrent training ALC-677 every 24 calendar months."
+   ],
+   [
+    "Re-verified 21 Dec 2026",
+    "Blueprint 48/25/20/5/2 (PSI bulletin eff. 29 Sep 2025), 60 scored + 5 unscored, 120 min, 70%, image-based chart questions since 26 Oct 2026, sectional edition eff. 24 Dec 2026 → next 18 Feb 2027 (FAA VFR raster charts), Remote ID since 16 Sep 2023, Categories 1–4 / DoC, recurrent ALC-677 every 24 calendar months — each checked against FAA/eCFR sources listed below. Every question carries a citation; wrong-answer reports are built in."
+   ],
+   [
+    "Study time",
+    "Typically 15–25 hours over 2–3 weeks with no aviation background; most finish the 2-hour test in 60–90 minutes. Aim for 85%+ on timed mocks before booking — failure costs $175 + 14 days."
+   ]
+  ],
+  "es": [
+   [
+    "Examen",
+    "Unmanned Aircraft General – Small (UAG), Remote Pilot Certificate según 14 CFR Part 107"
+   ],
+   [
+    "Volumen 2025",
+    "73.914 exámenes, 82,96% aprobados, media 79,31%: unas 12.600 personas suspendieron y repetirán. Examen de conocimientos FAA más realizado de 2025 (siguiente: Private Pilot Airplane, 44.657). Fuente: estadísticas FAA CY2025 vía información secundaria (examcleared.com, thedroneu.com): alta confianza, no verificado en fuente primaria."
+   ],
+   [
+    "Tendencia",
+    "2022: 57.049 / 85,68% → 2023: 63.935 / 87,07% → 2024: 67.576 / 84,20% → 2025: 73.914 / 82,96%. Volumen +30%, aprobados bajando a medida que el examen se endurece."
+   ],
+   [
+    "Formato",
+    "60 preguntas de opción múltiple puntuadas (3 opciones), +5 de validación sin puntuar, 120 minutos, 70% (42/60) para aprobar, unos $175 por intento en un centro PSI. Solo presencial, con foto ID. 14 años para examinarse, 16 para la emisión."
+   ],
+   [
+    "Temario (actual)",
+    "Temario PSI vigente desde el 29-sep-2025: Regulaciones 48% (~29), Operaciones 25% (~15), Espacio aéreo 20% (~12), Meteorología 5% (~3), Carga y rendimiento 2% (~1). Las ponderaciones impresas del ACS están obsoletas: construye según 48/25/20/5/2."
+   ],
+   [
+    "Cambio 26-oct-2026",
+    "La FAA añadió preguntas con imágenes de cartas seccionales actuales no presentes en el suplemento de examen (FAA-CT-8080-2H aún se entrega en los centros; fecha de retirada no fijada). Primeros informes: 3–10 preguntas de carta por examen, recortes no vistos, CTAF vs ASOS vs UNICOM, Clase E de superficie vs Clase G."
+   ],
+   [
+    "Repetición / recurrente",
+    "Espera 14 días naturales tras suspender y paga de nuevo. El certificado nunca caduca; formación recurrente gratuita ALC-677 cada 24 meses naturales."
+   ],
+   [
+    "Reverificado 21-dic-2026",
+    "Temario 48/25/20/5/2 (boletín PSI vigente desde 29-sep-2025), 60 puntuadas + 5 sin puntuar, 120 min, 70%, preguntas de carta con imágenes desde 26-oct-2026, edición seccional vigente desde 24-dic-2026 → siguiente 18-feb-2027 (cartas ráster VFR FAA), Remote ID desde 16-sep-2023, Categorías 1–4 / DoC, recurrente ALC-677 cada 24 meses naturales: cada dato comprobado contra fuentes FAA/eCFR listadas abajo. Cada pregunta lleva cita; los informes de respuesta errónea están integrados."
+   ],
+   [
+    "Tiempo de estudio",
+    "Normalmente 15–25 horas en 2–3 semanas sin experiencia aeronáutica; la mayoría termina el examen de 2 horas en 60–90 minutos. Apunta a 85%+ en simulados cronometrados antes de reservar: suspender cuesta $175 + 14 días."
+   ]
+  ],
+  "de": [
+   [
+    "Prüfung",
+    "Unmanned Aircraft General – Small (UAG), Remote Pilot Certificate nach 14 CFR Part 107"
+   ],
+   [
+    "Volumen 2025",
+    "73.914 Prüfungen, 82,96% bestanden, Schnitt 79,31% — etwa 12.600 Menschen fielen durch und wiederholen. Meistabsolvierte FAA-Wissensprüfung 2025 (nächste: Private Pilot Airplane, 44.657). Quelle: FAA-CY2025-Statistik über Sekundärberichte (examcleared.com, thedroneu.com) — hohe Sicherheit, nicht primär verifiziert."
+   ],
+   [
+    "Trend",
+    "2022: 57.049 / 85,68% → 2023: 63.935 / 87,07% → 2024: 67.576 / 84,20% → 2025: 73.914 / 82,96%. Volumen +30%, Bestehensquote sinkt, während die Prüfung schwerer wird."
+   ],
+   [
+    "Format",
+    "60 gewertete Multiple-Choice-Fragen (3 Antworten), +5 ungewertete Validierungsfragen, 120 Minuten, 70% (42/60) zum Bestehen, etwa $175 je Versuch in einem PSI-Zentrum. Nur vor Ort, mit Foto-ID. 14 Jahre zum Prüfen, 16 zur Ausstellung."
+   ],
+   [
+    "Blueprint (aktuell)",
+    "PSI-Blueprint gültig ab 29. Sep. 2025: Regeln 48% (~29), Betrieb 25% (~15), Luftraum 20% (~12), Wetter 5% (~3), Beladung & Leistung 2% (~1). Gedruckte ACS-Gewichtungen sind veraltet — baue nach 48/25/20/5/2."
+   ],
+   [
+    "Änderung 26. Okt. 2026",
+    "FAA fügte bildbasierte Fragen aus aktuellen Sectional-Charts hinzu, die nicht im Testing Supplement stehen (FAA-CT-8080-2H wird in Zentren noch bereitgestellt; Entfernungsdatum nicht gesetzt). Erste Berichte: 3–10 Chart-Fragen je Prüfung, ungesehene Ausschnitte, CTAF vs. ASOS vs. UNICOM, Oberflächen-Class-E vs. Class G."
+   ],
+   [
+    "Wiederholung / Recurrent",
+    "14 Kalendertage nach Durchfallen warten, erneut zahlen. Zertifikat läuft nie ab; kostenlose Wiederholungsschulung ALC-677 alle 24 Kalendermonate."
+   ],
+   [
+    "Reverifiziert 21. Dez. 2026",
+    "Blueprint 48/25/20/5/2 (PSI-Bulletin gültig ab 29. Sep. 2025), 60 gewertet + 5 ungewertet, 120 Min., 70%, bildbasierte Chart-Fragen seit 26. Okt. 2026, Sectional-Ausgabe gültig ab 24. Dez. 2026 → nächste 18. Feb. 2027 (FAA VFR Raster Charts), Remote ID seit 16. Sep. 2023, Kategorien 1–4 / DoC, Recurrent ALC-677 alle 24 Kalendermonate — jeweils gegen unten gelistete FAA/eCFR-Quellen geprüft. Jede Frage trägt ein Zitat; Falschantwort-Meldungen sind eingebaut."
+   ],
+   [
+    "Lernzeit",
+    "Typisch 15–25 Stunden über 2–3 Wochen ohne Luftfahrt-Hintergrund; die meisten schaffen die 2-Stunden-Prüfung in 60–90 Minuten. Ziel 85%+ in Probeprüfungen mit Zeitlimit vor Buchung — Durchfallen kostet $175 + 14 Tage."
+   ]
+  ]
+ },
+ "strategy": {
+  "en": [
+   {
+    "id": "wedge",
+    "title": "The wedge — why this app can win",
+    "intro": "Build a chart-first trainer that teaches people to read any current sectional chart, cold — not a quiz bank that memorises the old supplement figures. That is the opening created on 26 Oct 2026.",
+    "bullets": [
+     "Listing line: “Pass Part 107 by learning to read real, current sectional charts — tap any airspace, airport or obstacle and see its floor, ceiling and CTAF, then prove it on timed 60-question mocks.”",
+     "Teach, don't just quiz: plain-language lessons + every explanation cited to the exact regulation / ACS code. Top complaint about incumbents: apps “don't fully TEACH you — you just stumble around answering questions.”",
+     "One-time lifetime, no subscription trap: the most resented pattern is EASY PASS switching from one-time Pro to $9.99/week. $29.99 launch / $39.99 full is the established lifetime anchor.",
+     "iOS + Android + Web, one purchase, synced progress: the two highest-rated incumbents (Aeroapps, 107 Pilot School) are effectively iOS-only. Android is served mainly by weaker free apps.",
+     "Do NOT build: a generic 500-question quiz with tiny supplement figures, a subscription, or a copy of live FAA/PSI questions. All three are owned, resented, or illegal to copy."
+    ]
+   },
+   {
+    "id": "demand",
+    "title": "What people are asking for",
+    "intro": "Search phrasing evidence (no verified search-volume numbers were found — do not quote volumes as fact): “part 107 practice test”, “how hard is the part 107 test”, “how to read sectional charts for part 107”, “METAR TAF”, “part 107 test changes October 2026”.",
+    "bullets": [
+     "#1 confusion, by far: sectional charts & airspace. Learner data (5,724 answers, 54 learners): Airspace 40% of learner-question pairs had a wrong answer vs Regulations 18%. 17 of the 25 most-missed questions are Airspace.",
+     "Most-missed traps drilled in this app: AGL vs MSL, magenta airport = non-towered, magenta vignette 700 vs blue 1,200, dashed magenta vs dashed blue, Class B shelves 100/45, Victor airway = Class E (91% missed), Mode C veil 30 NM, IR = Instrument Route, Class D tower-closed reversion, CTAF in the data block, MEF, SUA types, LAANC 0-grids.",
+     "#2 Weather/METAR: only BKN/OVC/VV is a ceiling; wind is FROM, in degrees true; TEMPO/BECMG/FM; temp-dewpoint spread ≤3°C = fog.",
+     "#4 Regulations trap: Declaration of Compliance (UA.I.E.K13) is the FAA's only code missed >70% — 76.34% to 78.58% across four quarters. This app has a dedicated DoC lesson and drill.",
+     "Failure story pattern: 80%+ on easy online practice tests, then 57% on the real exam. Exam-faithful mocks (60Q, 3 choices, 2h, current weights) are the antidote."
+    ]
+   },
+   {
+    "id": "incumbents",
+    "title": "Incumbents (App Store snapshot, 21 Dec 2026)",
+    "intro": "Ratings are index snapshots, not live screenshots. The chart-first entrants of Nov–Dec 2026 are the direct threat — speed matters.",
+    "bullets": [
+     "Complaints to exploit: outdated/incomplete coverage, wrong answers, chart images missing or tiny/unreadable, subscription/billing anger, repeated questions in mocks, lost progress/crashes, jargon-heavy explanations, stale “Current for 2025” branding.",
+     "Openings: current-chart practice, teaching not quizzing, one-time pricing, cross-platform sync, reliability basics, exam-faithful mocks, a dated “current to [sectional edition]” label no top app uses. Do not promise a pass guarantee a solo developer cannot fund."
+    ],
+    "table": {
+     "head": [
+      "App",
+      "Price",
+      "Rating"
+     ],
+     "rows": [
+      [
+       "EASY PASS Part 107 Practice Test",
+       "Free; sub $9.99/wk–$69.99/yr",
+       "4.8★ (~2,000)"
+      ],
+      [
+       "Aeroapps Remote Pilot Test Prep",
+       "$49.99 paid; $89.99 course",
+       "4.8★ (793)"
+      ],
+      [
+       "Part 107 – FAA Practice Test (Alekseev)",
+       "Free; subs $2.99/wk–$49.99/yr",
+       "4.6★ (1,077)"
+      ],
+      [
+       "107 Pilot School",
+       "$4.99; $39.99 video course",
+       "4.7★ (~327)"
+      ],
+      [
+       "Prepware Remote Pilot UAS (ASA)",
+       "$4.99, no IAP",
+       "4.2★ (102)"
+      ],
+      [
+       "Sporty's Study Buddy",
+       "$19.99, no IAP",
+       "4.5★"
+      ],
+      [
+       "Chart107 (new, chart-first)",
+       "$14.99 once",
+       "No ratings yet"
+      ],
+      [
+       "Part 107 Trainer: Drone Test (new)",
+       "$19.99 once, iOS+Android+web",
+       "New Dec 2026"
+      ],
+      [
+       "Sourced 107 (coming soon)",
+       "$29.99 once",
+       "—"
+      ],
+      [
+       "Courses: King / Gold Seal / Pilot Institute",
+       "$129 / $199 / $159 lifetime",
+       "—"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "benchmark",
+    "title": "Competitor benchmark — where we beat them",
+    "intro": "Snapshot from research dated 21 Dec 2026 (ratings/prices are index snapshots, re-check at submission). Target: clearer teaching, readable charts, correct cited answers, no subscription trap, no lost progress, no crashes.",
+    "bullets": [
+     "EASY PASS (4.8★ ~2,000, $9.99/wk sub): beats us on ratings volume; we beat it on pricing honesty (one-time $29.99/$39.99, no weekly subscription), chart-first teaching and cited explanations.",
+     "Aeroapps ($49.99 paid, 4.8★ 793, iOS-centric): beats us on incumbency; we beat it on price, cross-platform (iOS+Android+web, one purchase), current-chart drills and free 100-question tier.",
+     "Chart107 ($14.99, new, chart-first): closest wedge rival; we beat it on depth — 600 cited questions, timed 60Q mocks weighted 48/25/20/5/2, METAR decoder, SRS, weak-area drills, lessons and progress/readiness in one app.",
+     "Part 107 Trainer ($19.99, iOS+Android+web, new Dec 2026): matches cross-platform; we beat it on teaching (plain-language lessons + trap lists), tap-the-chart trainer with legend, flashcards with self-grading, bookmarks, wrong-answer reporting and a dated freshness check.",
+     "Reliability bar for all of them: progress saved server-side per question (SRS intervals 1/3/7/16/35 days), sessions resumable by topic, errors surfaced in-page, offline-capable bank in the store build, and a daily FAA/sectional freshness check with the edition date shown."
+    ]
+   },
+   {
+    "id": "pricing",
+    "title": "Pricing verdict",
+    "intro": "$29.99 launch / $39.99 full lifetime, one-time, no subscription. Pitch: “less than 1/5 of a $175 retake.”",
+    "bullets": [
+     "Sits above $14.99–$24.99 lifetime rivals and below the $49.99 paid app and $69–$159 courses; matches the $29.99 anchors (Sourced 107, Part 107 Pass, Part 107 Ace). Launch discount 25% with a stated end date is standard practice.",
+     "Free tier (implemented in this space): 100 questions + 10-question diagnostic + chart trainer sample + lessons/METAR/flashcards/SRS. Pro unlocks all 600 questions and timed 60-question mocks. No industry standard or conversion benchmark was found — optimal size is UNVERIFIED.",
+     "Fee payback (your Apple and Google Play accounts already exist): at 15% commission, net ≈ $25.49 at $29.99 (4 sales cover a $99 Apple year) and ≈ $33.99 at $39.99 (3 sales). Web via Stripe ≈ $28.82 net on $29.99, no store commission.",
+     "Honest context: arithmetic, not a forecast. Median subscription app ≈ $72/month a year after launch; 17.3% reach $1,000/month within 2 years (RevenueCat 2026). A 0-rating app rarely ranks on day 1."
+    ]
+   },
+   {
+    "id": "aso",
+    "title": "App Store & Google Play ASO",
+    "intro": "Free channels only: store search + Google web SEO + answering questions in communities. No paid ads, no cold outreach.",
+    "bullets": [
+     "Apple name (24/30): Part 107 Drone Test Prep. Subtitle (30/30): Sectional Charts & Mock Exams.",
+     "Apple keyword field (100 bytes, no spaces, no repeats of name/subtitle words): part107,faa,drone,test,remote,pilot,sectional,chart,airspace,uas,metar,taf,laanc,mock,exam,practice — count exactly at submission.",
+     "Google Play has no keyword field: name 30 chars, short description 80, full description 4,000 with key phrases in natural sentences (1–3× each). Keyword stuffing can get the app suspended.",
+     "Screenshots: first 3 are the whole fight. Order: outcome (“Pass first try”) → tap-the-chart → timed mock → depth/proof (questions, cited answers) → paywall contents. Never price in screenshots. 5–7 portrait shots, 3–7-word captions.",
+     "Ratings: native prompt only, after a win (passing a mock), max 3 per user per 365 days. Never gate, pay or incentivise. TestFlight users cannot leave App Store reviews — message them at launch. Reply to every review within ~48h."
+    ]
+   },
+   {
+    "id": "seo",
+    "title": "Web SEO — the web version is the engine",
+    "intro": "Apps cannot be indexed; the web version can. Target: “free part 107 practice test”, “part 107 sectional chart practice”, “how to pass part 107”, “remote pilot practice exam”.",
+    "bullets": [
+     "Winning pattern: a free, no-signup practice test on the page itself + exam-format explainer (60Q / 2h / 70% / $175) + topic breakdown + FAQ + original cited questions + disclaimer.",
+     "Funnel: Google search → free web test → full bank/offline mocks → web Stripe checkout (0% store fee, most profitable) or store download → IAP.",
+     "Pages: / (landing + free test), /practice-test, /sectional-chart-practice, /pricing, /blog/* topic guides, /faq, /privacy, /terms, /impressum. Real HTML with per-page metadata — do not use Flutter Web for the public site (canvas UI, no indexable text).",
+     "Hosting (authorised 21 Dec 2026): Cloudflare Pages FREE tier on a *.pages.dev subdomain (no custom domain, no paid plan) + Cloudflare CDN. Static/edge-friendly build (SSG pages, hashed assets, long-cache immutable files, HTML revalidated), sitemap.xml + robots.txt, per-page title/description/Open Graph, FAQ schema, fast first paint on mobile. No Apple account needed for web; deploy and test the web version independently of the iOS launch."
+    ]
+   },
+   {
+    "id": "marketing",
+    "title": "Free marketing channels",
+    "intro": "Contribute first, disclose you made it, answer people who ask — that is the highest-odds free route.",
+    "bullets": [
+     "Reddit: r/Part107 and r/drones have daily Part 107 threads. Promo rules were NOT verified — check each subreddit's sidebar before posting. Answering “which app?” questions with genuine help + disclosure beats link-dropping; spam policy tightened 30 Oct 2026.",
+     "Forums/groups: UAV Coach Forum, DroneU, Pilot Institute Community, DJI Forum, Facebook drone groups. Which groups allow app links is UNVERIFIED — read rules first.",
+     "YouTube/TikTok: chart-reading walkthroughs, “60 questions in 60 seconds”, regulation traps, 3–5×/week. No Part 107-specific conversion data found.",
+     "TestFlight: up to 100 internal / 10,000 external testers, builds valid 90 days. Beta testers are the warmest launch-review source.",
+     "Android is DEFERRED (launch plan, 21 Dec 2026): Apple iOS first, prove sales, then Android. Personal Play accounts created after 13 Nov 2023 need a closed test with ≥12 testers for 14 continuous days before production — that gate is exactly why Android waits. It must not block the Apple launch."
+    ]
+   },
+   {
+    "id": "platforms",
+    "title": "Cross-platform build spec (iOS + Android + Web)",
+    "intro": "LAUNCH PLAN (21 Dec 2026): Apple iOS first. Build and test the full app for Apple; Android/Google Play is deferred until Apple sales prove people are buying — do not block on the Android 12-tester closed test. The shared codebase still allows Android later. Web needs no account and can run alongside as the SEO engine. When the app is complete and tested, Nisha provides her Apple account to deploy.",
+    "bullets": [
+     "Recommended: monorepo — Next.js web (SSG/edge for SEO, deployed to Cloudflare Pages free tier (*.pages.dev, no custom domain) behind Cloudflare CDN) + Expo/React Native mobile for iOS first (EAS cloud builds; Android later from the same codebase) + shared TypeScript packages for question bank, scoring, spaced repetition and paywall logic.",
+     "Rejected: Flutter (web paints to canvas — SEO is very poor); Capacitor-wrapped PWA (Apple Guideline 4.2 rejects repackaged websites without native features).",
+     "Payments: digital unlocks inside the app must use Apple IAP / Google Play Billing. Web uses Stripe/Paddle with no store commission. Use RevenueCat as the single entitlement source of truth (free until $2,500/month tracked revenue, then 1%) so one purchase unlocks all three platforms.",
+     "Same lifetime product, three SKUs ($29.99 launch / $39.99 full) mapped to one “pro” entitlement. An account/ID layer is required for cross-platform restore — the one architectural cost of going cross-platform.",
+     "Fees: Apple 15% Small Business (enrol — not automatic) / 30% standard; Google Play 15% total (10% + 5%) on first $1M. US/EU link-out rules are court-dependent — re-check at launch, do not build the business on link-out."
+    ]
+   },
+   {
+    "id": "legal",
+    "title": "Legal — no certificate needed",
+    "intro": "No FAA certificate, flight-instructor licence or UK registration is needed to build and publish this app. Selling via the App Store to UK/US users needs no UK company — Apple is seller of record and handles UK VAT.",
+    "bullets": [
+     "Disclaimer (app + listing + website): “Independent study aid. Not affiliated with, endorsed by, or approved by the Federal Aviation Administration (FAA) or PSI. Passing practice tests does not guarantee passing the official exam.” Chart screens add: “Charts are public-domain FAA publications (17 U.S.C. § 105). For training only — NOT FOR NAVIGATION.”",
+     "FAA charts/publications are US Government works, public domain in the US including commercial use. Never reproduce Jeppesen/commercial charts or competitor questions. Write original questions to the ACS; name chart + edition date on every excerpt; refresh excerpts each 56-day cycle.",
+     "EU DSA trader status: as a German-registered seller charging for the app you are a trader; declare it in App Store Connect — name/address/phone/email are published in EU storefronts. Apps without it were removed from EU stores from 17 Feb 2025.",
+     "German website needs an Impressum (§5 DDG, real postal address — P.O. box does not qualify) and Datenschutzerklärung (GDPR Art. 13). Missing Impressum risks fines/Abmahnung.",
+     "App Review watch-outs: 5.2 IP/no FAA affiliation implied, 2.3.7 metadata, 4.1 copycats, 5.1 privacy policy, 3.1.1 IAP for digital unlocks, no rating manipulation."
+    ]
+   },
+   {
+    "id": "roadmap",
+    "title": "Build order & risks",
+    "intro": "Chart-first entrants are already here (Chart107 $14.99, Part 107 Trainer $19.99, Nov–Dec 2026). Ship the chart trainer in v1, not v2.",
+    "bullets": [
+     "Week 1: shared bank schema + 150 questions (Regulations + Airspace) + chart excerpts + web landing/free test. Week 2: chart trainer + 150 questions + METAR decoder + timed mock. Week 3: remaining questions + lessons + spaced repetition + paywall + offline. Week 4: TestFlight + App Store listing + launch discount + community answering. Android/Play closed test only after Apple sales are proven.",
+     "Question bank: 600 original, weighted 48/25/20/5/2 (Regulations 288 · Operations 150 · Airspace 120 · Weather 30 · Loading 12), weighted 48/25/20/5/2, at least 50 of 80 Airspace questions chart-image based, 36+ on dated current sectional excerpts. This space now ships 300 original cited questions (Regulations 120 · Operations 60 · Airspace 80, of which 90 chart questions bank-wide · Weather 20 · Loading 20) in that structure — 100 free, full bank + timed mocks in Pro; pipeline expansion reached 600 questions (Regulations 288 · Operations 150 · Airspace 120 · Weather 30 · Loading 12).",
+     "Risks: price pressure above new $14.99–$19.99 anchors (test $29.99 permanent if conversion is weak); one wrong answer in a $39.99 app = 1-star review (verify every question with citations); link-out rules shifting; EU VAT-inclusive pricing. Android closed-test gate is deferred by plan, not a launch risk.",
+     "Open questions (plainly): no verified keyword volumes, download or revenue figures; Reddit/Facebook promo rules unverified; free-tier conversion unknown; Spanish-language demand unverified — the exam is English-only, so v1 is English questions with localised interface."
+    ]
+   }
+  ],
+  "es": [
+   {
+    "id": "wedge",
+    "title": "La cuña: por qué esta app puede ganar",
+    "intro": "Construye un entrenador centrado en cartas que enseñe a leer cualquier carta seccional actual, sin preparación, no un banco de preguntas que memoriza las figuras viejas del suplemento. Esa es la apertura creada el 26-oct-2026.",
+    "bullets": [
+     "Frase de ficha: «Aprueba el Part 107 aprendiendo a leer cartas seccionales reales y actuales: toca cualquier espacio aéreo, aeropuerto u obstáculo y ve su suelo, techo y CTAF; luego demuéstralo en simulados cronometrados de 60 preguntas».",
+     "Enseñar, no solo preguntar: lecciones en lenguaje claro + cada explicación citada a la regla / código ACS exacto. Queja principal sobre los incumbentes: las apps «no te ENSEÑAN de verdad: solo tropiezas respondiendo preguntas».",
+     "Pago único de por vida, sin trampa de suscripción: el patrón más resentido es EASY PASS pasando de Pro único a $9,99/semana. $29,99 lanzamiento / $39,99 completo es el ancla de por vida establecida.",
+     "iOS + Android + Web, una compra, progreso sincronizado: los dos incumbentes mejor valorados (Aeroapps, 107 Pilot School) son en la práctica solo iOS. Android lo sirven sobre todo apps gratuitas más débiles.",
+     "NO construyas: un quiz genérico de 500 preguntas con figuras diminutas del suplemento, una suscripción, ni una copia de preguntas vivas FAA/PSI. Los tres están ocupados, resentidos o son ilegales de copiar."
+    ]
+   },
+   {
+    "id": "demand",
+    "title": "Qué pide la gente",
+    "intro": "Evidencia de frases de búsqueda (no se encontraron volúmenes de búsqueda verificados: no cites volúmenes como hechos): «part 107 practice test», «how hard is the part 107 test», «how to read sectional charts for part 107», «METAR TAF», «part 107 test changes October 2026».",
+    "bullets": [
+     "Confusión n.º 1, de lejos: cartas seccionales y espacio aéreo. Datos de alumnos (5.724 respuestas, 54 alumnos): Espacio aéreo 40% de pares alumno-pregunta con respuesta errónea frente a Regulaciones 18%. 17 de las 25 preguntas más falladas son de Espacio aéreo.",
+     "Trampas más falladas practicadas en esta app: AGL vs MSL, aeropuerto magenta = sin torre, velo magenta 700 vs azul 1.200, magenta discontinuo vs azul discontinuo, escalones Clase B 100/45, aerovía Victor = Clase E (91% fallada), velo Mode C 30 NM, IR = Instrument Route, reversión al cerrar torre Clase D, CTAF en el bloque de datos, MEF, tipos SUA, cuadrículas LAANC 0.",
+     "N.º 2 Meteorología/METAR: solo BKN/OVC/VV es techo; el viento es DESDE, en grados verdaderos; TEMPO/BECMG/FM; diferencia temperatura-rocío ≤3°C = niebla.",
+     "Trampa n.º 4 de Regulaciones: la Declaración de Conformidad (UA.I.E.K13) es el único código FAA fallado >70%: 76,34% a 78,58% en cuatro trimestres. Esta app tiene lección y práctica DoC dedicadas.",
+     "Patrón de fracaso: 80%+ en tests de práctica online fáciles y luego 57% en el examen real. Los simulados fieles al examen (60Q, 3 opciones, 2h, pesos actuales) son el antídoto."
+    ]
+   },
+   {
+    "id": "incumbents",
+    "title": "Incumbentes (foto App Store, 21-dic-2026)",
+    "intro": "Las valoraciones son fotos de índice, no capturas en vivo. Los entrantes centrados en cartas de nov–dic 2026 son la amenaza directa: la velocidad importa.",
+    "bullets": [
+     "Quejas a explotar: cobertura obsoleta/incompleta, respuestas erróneas, imágenes de carta ausentes o diminutas/ilegibles, enfado por suscripción/facturación, preguntas repetidas en simulados, progreso perdido/cierres, explicaciones llenas de jerga, marca obsoleta «Current for 2025».",
+     "Aperturas: práctica con cartas actuales, enseñar no preguntar, precio único, sincronización multiplataforma, fiabilidad básica, simulados fieles al examen, etiqueta fechada «actualizado a [edición seccional]» que ninguna app líder usa. No prometas garantía de aprobado que un desarrollador solo no puede financiar."
+    ],
+    "table": {
+     "head": [
+      "App",
+      "Precio",
+      "Valoración"
+     ],
+     "rows": [
+      [
+       "EASY PASS Part 107 Practice Test",
+       "Gratis; sub. $9,99/sem–$69,99/año",
+       "4,8★ (~2.000)"
+      ],
+      [
+       "Aeroapps Remote Pilot Test Prep",
+       "$49,99 pago; curso $89,99",
+       "4,8★ (793)"
+      ],
+      [
+       "Part 107 – FAA Practice Test (Alekseev)",
+       "Gratis; subs. $2,99/sem–$49,99/año",
+       "4,6★ (1.077)"
+      ],
+      [
+       "107 Pilot School",
+       "$4,99; curso vídeo $39,99",
+       "4,7★ (~327)"
+      ],
+      [
+       "Prepware Remote Pilot UAS (ASA)",
+       "$4,99, sin IAP",
+       "4,2★ (102)"
+      ],
+      [
+       "Sporty's Study Buddy",
+       "$19,99, sin IAP",
+       "4,5★"
+      ],
+      [
+       "Chart107 (nueva, centrada en cartas)",
+       "$14,99 único",
+       "Aún sin valoraciones"
+      ],
+      [
+       "Part 107 Trainer: Drone Test (nueva)",
+       "$19,99 único, iOS+Android+web",
+       "Nueva dic-2026"
+      ],
+      [
+       "Sourced 107 (próximamente)",
+       "$29,99 único",
+       "—"
+      ],
+      [
+       "Cursos: King / Gold Seal / Pilot Institute",
+       "$129 / $199 / $159 de por vida",
+       "—"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "benchmark",
+    "title": "Comparativa con competidores: dónde ganamos",
+    "intro": "Foto de investigación del 21-dic-2026 (valoraciones/precios son fotos de índice, reverificar al enviar). Objetivo: enseñanza más clara, cartas legibles, respuestas correctas citadas, sin trampa de suscripción, sin progreso perdido, sin cierres.",
+    "bullets": [
+     "EASY PASS (4,8★ ~2.000, sub. $9,99/sem): nos gana en volumen de valoraciones; le ganamos en honestidad de precio (único $29,99/$39,99, sin suscripción semanal), enseñanza centrada en cartas y explicaciones citadas.",
+     "Aeroapps ($49,99 pago, 4,8★ 793, centrado en iOS): nos gana en incumbencia; le ganamos en precio, multiplataforma (iOS+Android+web, una compra), práctica con cartas actuales y nivel gratuito de 100 preguntas.",
+     "Chart107 ($14,99, nueva, centrada en cartas): rival de cuña más cercano; le ganamos en profundidad: 600 preguntas citadas, simulados cronometrados de 60Q ponderados 48/25/20/5/2, decodificador METAR, repetición espaciada, práctica de temas débiles, lecciones y progreso/preparación en una app.",
+     "Part 107 Trainer ($19,99, iOS+Android+web, nueva dic-2026): iguala multiplataforma; le ganamos en enseñanza (lecciones en lenguaje claro + listas de trampas), entrenador de tocar la carta con leyenda, tarjetas con autocalificación, marcadores, informe de respuestas erróneas y comprobación de actualidad fechada.",
+     "Listón de fiabilidad para todos: progreso guardado en servidor por pregunta (intervalos SRS 1/3/7/16/35 días), sesiones reanudables por tema, errores mostrados en página, banco sin conexión en la versión de tienda y comprobación diaria FAA/seccional con fecha de edición mostrada."
+    ]
+   },
+   {
+    "id": "pricing",
+    "title": "Veredicto de precios",
+    "intro": "$29,99 lanzamiento / $39,99 completo de por vida, pago único, sin suscripción. Argumento: «menos de 1/5 de repetir el examen ($175)».",
+    "bullets": [
+     "Queda sobre rivales de por vida de $14,99–$24,99 y bajo la app de pago de $49,99 y cursos de $69–$159; iguala las anclas de $29,99 (Sourced 107, Part 107 Pass, Part 107 Ace). Descuento de lanzamiento del 25% con fecha de fin declarada es práctica estándar.",
+     "Nivel gratuito (implementado en este espacio): 100 preguntas + diagnóstico de 10 preguntas + muestra del entrenador de cartas + lecciones/METAR/tarjetas/SRS. Pro desbloquea las 600 preguntas y simulados cronometrados de 60 preguntas. No se encontró estándar del sector ni referencia de conversión: el tamaño óptimo NO ESTÁ VERIFICADO.",
+     "Recuperación de cuota (tus cuentas Apple y Google Play ya existen): al 15% de comisión, neto ≈ $25,49 a $29,99 (4 ventas cubren un año Apple de $99) y ≈ $33,99 a $39,99 (3 ventas). Web vía Stripe ≈ $28,82 neto sobre $29,99, sin comisión de tienda.",
+     "Contexto honesto: aritmética, no previsión. App de suscripción mediana ≈ $72/mes un año tras lanzar; 17,3% llega a $1.000/mes en 2 años (RevenueCat 2026). Una app con 0 valoraciones rara vez posiciona el día 1."
+    ]
+   },
+   {
+    "id": "aso",
+    "title": "ASO App Store y Google Play",
+    "intro": "Solo canales gratuitos: búsqueda en tiendas + SEO web en Google + responder preguntas en comunidades. Sin anuncios de pago ni contacto en frío.",
+    "bullets": [
+     "Nombre Apple (24/30): Part 107 Drone Test Prep. Subtítulo (30/30): Sectional Charts & Mock Exams.",
+     "Campo de palabras clave Apple (100 bytes, sin espacios, sin repetir palabras de nombre/subtítulo): part107,faa,drone,test,remote,pilot,sectional,chart,airspace,uas,metar,taf,laanc,mock,exam,practice — contar exactamente al enviar.",
+     "Google Play no tiene campo de palabras clave: nombre 30 caracteres, descripción corta 80, descripción completa 4.000 con frases clave en oraciones naturales (1–3× cada una). Rellenar palabras clave puede suspender la app.",
+     "Capturas: las 3 primeras son toda la batalla. Orden: resultado («Aprueba a la primera») → tocar la carta → simulado cronometrado → profundidad/prueba (preguntas, respuestas citadas) → contenido del muro de pago. Nunca precio en capturas. 5–7 capturas verticales, textos de 3–7 palabras.",
+     "Valoraciones: solo aviso nativo, tras una victoria (aprobar un simulado), máx. 3 por usuario cada 365 días. Nunca bloquear, pagar ni incentivar. Los usuarios TestFlight no pueden dejar reseñas App Store: escríbeles al lanzar. Responde a cada reseña en ~48h."
+    ]
+   },
+   {
+    "id": "seo",
+    "title": "SEO web: la versión web es el motor",
+    "intro": "Las apps no se indexan; la versión web sí. Objetivo: «free part 107 practice test», «part 107 sectional chart practice», «how to pass part 107», «remote pilot practice exam».",
+    "bullets": [
+     "Patrón ganador: test de práctica gratuito sin registro en la propia página + explicación del formato (60Q / 2h / 70% / $175) + desglose por temas + FAQ + preguntas originales citadas + aviso legal.",
+     "Embudo: búsqueda Google → test web gratuito → banco completo/simulados sin conexión → pago web Stripe (0% comisión tienda, lo más rentable) o descarga de tienda → IAP.",
+     "Páginas: / (landing + test gratuito), /practice-test, /sectional-chart-practice, /pricing, /blog/* guías por tema, /faq, /privacy, /terms, /impressum. HTML real con metadatos por página: no uses Flutter Web para el sitio público (UI en canvas, sin texto indexable).",
+     "Alojamiento (autorizado 21-dic-2026): Cloudflare Pages nivel GRATUITO en subdominio *.pages.dev (sin dominio propio, sin plan de pago) + CDN Cloudflare. Build estático/edge (páginas SSG, assets con hash, caché larga inmutable, HTML revalidado), sitemap.xml + robots.txt, título/descripción/Open Graph por página, esquema FAQ, primera pintura rápida en móvil. Sin cuenta Apple para web; despliega y prueba la versión web independientemente del lanzamiento iOS."
+    ]
+   },
+   {
+    "id": "marketing",
+    "title": "Canales de marketing gratuitos",
+    "intro": "Contribuye primero, declara que lo hiciste, responde a quien pregunta: es la ruta gratuita con más probabilidades.",
+    "bullets": [
+     "Reddit: r/Part107 y r/drones tienen hilos diarios de Part 107. Las reglas de promoción NO se verificaron: comprueba la barra lateral de cada subreddit antes de publicar. Responder preguntas «¿qué app?» con ayuda genuina + declaración gana a soltar enlaces; la política antispam se endureció el 30-oct-2026.",
+     "Foros/grupos: UAV Coach Forum, DroneU, Pilot Institute Community, DJI Forum, grupos Facebook de drones. Qué grupos permiten enlaces de apps NO ESTÁ VERIFICADO: lee las reglas primero.",
+     "YouTube/TikTok: recorridos de lectura de cartas, «60 preguntas en 60 segundos», trampas de regulación, 3–5×/semana. Sin datos de conversión específicos de Part 107.",
+     "TestFlight: hasta 100 testers internos / 10.000 externos, builds válidas 90 días. Los beta testers son la fuente más cálida de reseñas de lanzamiento.",
+     "Android está APLAZADO (plan de lanzamiento, 21-dic-2026): Apple iOS primero, demostrar ventas, luego Android. Las cuentas personales Play creadas tras el 13-nov-2023 necesitan prueba cerrada con ≥12 testers durante 14 días continuos antes de producción: esa puerta es justo por qué Android espera. No debe bloquear el lanzamiento Apple."
+    ]
+   },
+   {
+    "id": "platforms",
+    "title": "Especificación multiplataforma (iOS + Android + Web)",
+    "intro": "PLAN DE LANZAMIENTO (21-dic-2026): Apple iOS primero. Construye y prueba la app completa para Apple; Android/Google Play se aplaza hasta que las ventas Apple demuestren que la gente compra: no bloquees con la prueba cerrada Android de 12 testers. El código compartido aún permite Android después. La web no necesita cuenta y puede ir en paralelo como motor SEO. Cuando la app esté completa y probada, Nisha proporciona su cuenta Apple para desplegar.",
+    "bullets": [
+     "Recomendado: monorepo — web Next.js (SSG/edge para SEO, desplegada en Cloudflare Pages gratuito (*.pages.dev, sin dominio propio) tras CDN Cloudflare) + móvil Expo/React Native para iOS primero (builds en nube EAS; Android después desde el mismo código) + paquetes TypeScript compartidos para banco de preguntas, puntuación, repetición espaciada y lógica de muro de pago.",
+     "Rechazado: Flutter (la web pinta en canvas: SEO muy pobre); PWA envuelta en Capacitor (la Directriz 4.2 de Apple rechaza webs reempaquetadas sin funciones nativas).",
+     "Pagos: los desbloqueos digitales dentro de la app deben usar Apple IAP / Google Play Billing. La web usa Stripe/Paddle sin comisión de tienda. Usa RevenueCat como única fuente de verdad de derechos (gratis hasta $2.500/mes de ingresos rastreados, luego 1%) para que una compra desbloquee las tres plataformas.",
+     "Mismo producto de por vida, tres SKU ($29,99 lanzamiento / $39,99 completo) mapeados a un derecho «pro». Hace falta capa de cuenta/ID para restauración multiplataforma: el único coste arquitectónico de ir multiplataforma.",
+     "Comisiones: Apple 15% Small Business (inscribirse, no automático) / 30% estándar; Google Play 15% total (10% + 5%) en el primer $1M. Las reglas de enlace externo EE. UU./UE dependen de tribunales: reverificar al lanzar, no construir el negocio sobre enlaces externos."
+    ]
+   },
+   {
+    "id": "legal",
+    "title": "Legal: no hace falta certificado",
+    "intro": "No hace falta certificado FAA, licencia de instructor de vuelo ni registro en Reino Unido para construir y publicar esta app. Vender vía App Store a usuarios de Reino Unido/EE. UU. no necesita empresa británica: Apple es vendedor registrado y gestiona el IVA británico.",
+    "bullets": [
+     "Aviso legal (app + ficha + web): «Ayuda de estudio independiente. Sin afiliación, respaldo ni aprobación de la Federal Aviation Administration (FAA) ni de PSI. Aprobar exámenes de práctica no garantiza aprobar el examen oficial». Las pantallas de carta añaden: «Las cartas son publicaciones FAA de dominio público (17 U.S.C. § 105). Solo para entrenamiento — NO PARA NAVEGACIÓN».",
+     "Las cartas/publicaciones FAA son obras del Gobierno de EE. UU., dominio público en EE. UU. incluido uso comercial. Nunca reproduzcas cartas Jeppesen/comerciales ni preguntas de competidores. Escribe preguntas originales según el ACS; nombra carta + fecha de edición en cada extracto; renueva extractos cada ciclo de 56 días.",
+     "Estatus de comerciante DSA UE: como vendedora registrada en Alemania que cobra por la app eres comerciante; decláralo en App Store Connect: nombre/dirección/teléfono/email se publican en tiendas UE. Las apps sin él se retiraron de tiendas UE desde el 17-feb-2025.",
+     "La web alemana necesita Impressum (§5 DDG, dirección postal real: apartado no vale) y Datenschutzerklärung (RGPD art. 13). Sin Impressum hay riesgo de multas/Abmahnung.",
+     "Vigilancia App Review: 5.2 PI/sin afiliación FAA implícita, 2.3.7 metadatos, 4.1 copias, 5.1 política de privacidad, 3.1.1 IAP para desbloqueos digitales, sin manipulación de valoraciones."
+    ]
+   },
+   {
+    "id": "roadmap",
+    "title": "Orden de construcción y riesgos",
+    "intro": "Los entrantes centrados en cartas ya están aquí (Chart107 $14,99, Part 107 Trainer $19,99, nov–dic 2026). Envía el entrenador de cartas en v1, no en v2.",
+    "bullets": [
+     "Semana 1: esquema de banco compartido + 150 preguntas (Regulaciones + Espacio aéreo) + extractos de carta + landing/test gratuito web. Semana 2: entrenador de cartas + 150 preguntas + decodificador METAR + simulado cronometrado. Semana 3: preguntas restantes + lecciones + repetición espaciada + muro de pago + sin conexión. Semana 4: TestFlight + ficha App Store + descuento de lanzamiento + responder en comunidades. Prueba cerrada Android/Play solo tras demostrar ventas Apple.",
+     "Banco: 600 originales, ponderadas 48/25/20/5/2 (Regulaciones 288 · Operaciones 150 · Luftraum 120 · Meteorología 30 · Carga 12), ponderadas 48/25/20/5/2, al menos 50 de 80 preguntas de Espacio aéreo con imagen de carta, 36+ sobre extractos seccionales actuales fechados. Este espacio envía ahora 300 preguntas originales citadas (Regulaciones 120 · Operaciones 60 · Espacio aéreo 80, de las que 90 son de carta en todo el banco · Meteorología 20 · Carga 20) en esa estructura: 100 gratis, banco completo + simulados cronometrados en Pro; la expansión del pipeline llegó a 600 preguntas (Regulaciones 288 · Operaciones 150 · Espacio aéreo 120 · Meteorología 30 · Carga 12).",
+     "Riesgos: presión de precio sobre anclas nuevas de $14,99–$19,99 (probar $29,99 permanente si la conversión es débil); una respuesta errónea en una app de $39,99 = reseña de 1 estrella (verifica cada pregunta con citas); reglas de enlace externo cambiantes; precios UE con IVA incluido. La puerta de prueba cerrada Android está aplazada por plan, no es riesgo de lanzamiento.",
+     "Preguntas abiertas (claramente): sin volúmenes de palabras clave, descargas ni ingresos verificados; reglas de promoción Reddit/Facebook sin verificar; conversión del nivel gratuito desconocida; demanda en español sin verificar: el examen es solo en inglés, así que v1 es preguntas en inglés con interfaz localizada."
+    ]
+   }
+  ],
+  "de": [
+   {
+    "id": "wedge",
+    "title": "Der Keil — warum diese App gewinnen kann",
+    "intro": "Baue einen chart-first Trainer, der Menschen lehrt, jeden aktuellen Sectional-Chart kalt zu lesen — kein Quiz-Bank, die alte Supplement-Figuren auswendig lernt. Das ist die Öffnung vom 26. Okt. 2026.",
+    "bullets": [
+     "Listing-Zeile: „Part 107 bestehen, indem du echte, aktuelle Sectional-Charts lesen lernst — tippe auf Luftraum, Flugplatz oder Hindernis und sieh Boden, Decke und CTAF, dann beweise es in Probeprüfungen mit 60 Fragen und Zeitlimit.“",
+     "Lehren, nicht nur quizzieren: Lektionen in klarer Sprache + jede Erklärung zur genauen Regel / zum ACS-Code zitiert. Top-Beschwerde über Incumbents: Apps „LEHREN dich nicht richtig — du stolperst nur durch Fragen“.",
+     "Einmalige Lifetime, keine Abo-Falle: Das meistgehasste Muster ist EASY PASS' Wechsel von einmaligem Pro zu $9,99/Woche. $29,99 Start / $39,99 voll ist der etablierte Lifetime-Anker.",
+     "iOS + Android + Web, ein Kauf, synchronisierter Fortschritt: Die zwei bestbewerteten Incumbents (Aeroapps, 107 Pilot School) sind effektiv iOS-only. Android wird meist von schwächeren Gratis-Apps bedient.",
+     "Baue NICHT: ein generisches 500-Fragen-Quiz mit winzigen Supplement-Figuren, ein Abo oder eine Kopie lebender FAA/PSI-Fragen. Alle drei sind besetzt, gehasst oder illegal zu kopieren."
+    ]
+   },
+   {
+    "id": "demand",
+    "title": "Wonach Menschen fragen",
+    "intro": "Suchphrasen-Evidenz (keine verifizierten Suchvolumina gefunden — Volumina nicht als Fakten zitieren): „part 107 practice test“, „how hard is the part 107 test“, „how to read sectional charts for part 107“, „METAR TAF“, „part 107 test changes October 2026“.",
+    "bullets": [
+     "Verwirrung Nr. 1, bei weitem: Sectional-Charts & Luftraum. Lernerdaten (5.724 Antworten, 54 Lerner): Luftraum 40% der Lerner-Fragen-Paare mit falscher Antwort vs. Regeln 18%. 17 der 25 am häufigsten verfehlten Fragen sind Luftraum.",
+     "Am häufigsten verfehlte Fallen, in dieser App trainiert: AGL vs. MSL, Magenta-Flugplatz = ohne Tower, Magenta-Schleier 700 vs. Blau 1.200, gestrichelt Magenta vs. gestrichelt Blau, Class-B-Regale 100/45, Victor Airway = Class E (91% verfehlt), Mode-C-Schleier 30 NM, IR = Instrument Route, Class-D-Tower-Schließungs-Umkehr, CTAF im Datenblock, MEF, SUA-Typen, LAANC-0-Gitter.",
+     "Nr. 2 Wetter/METAR: Nur BKN/OVC/VV ist eine Decke; Wind ist VON, in Grad rechtweisend; TEMPO/BECMG/FM; Temp.-Taupunkt-Spanne ≤3°C = Nebel.",
+     "Regeln-Falle Nr. 4: Declaration of Compliance (UA.I.E.K13) ist der einzige FAA-Code mit >70% Verfehlung — 76,34% bis 78,58% über vier Quartale. Diese App hat dedizierte DoC-Lektion und -Training.",
+     "Durchfall-Muster: 80%+ in leichten Online-Übungstests, dann 57% in der echten Prüfung. Prüfungsgetreue Probeprüfungen (60Q, 3 Antworten, 2h, aktuelle Gewichte) sind das Gegenmittel."
+    ]
+   },
+   {
+    "id": "incumbents",
+    "title": "Incumbents (App-Store-Snapshot, 21. Dez. 2026)",
+    "intro": "Bewertungen sind Index-Snapshots, keine Live-Screenshots. Die chart-first Entrants von Nov.–Dez. 2026 sind die direkte Bedrohung — Geschwindigkeit zählt.",
+    "bullets": [
+     "Ausnutzbare Beschwerden: veraltete/unvollständige Abdeckung, falsche Antworten, Chart-Bilder fehlend oder winzig/unlesbar, Abo-/Abrechnungsärger, wiederholte Fragen in Probeprüfungen, verlorener Fortschritt/Abstürze, jargonlastige Erklärungen, veraltetes „Current for 2025“-Branding.",
+     "Öffnungen: Üben mit aktuellen Charts, Lehren statt Quizzieren, einmalige Preise, plattformübergreifende Synchronisierung, Zuverlässigkeits-Basics, prüfungsgetreue Probeprüfungen, datiertes „aktuell zur [Sectional-Ausgabe]“-Label, das keine Top-App nutzt. Versprich keine Bestehensgarantie, die ein Solo-Entwickler nicht finanzieren kann."
+    ],
+    "table": {
+     "head": [
+      "App",
+      "Preis",
+      "Bewertung"
+     ],
+     "rows": [
+      [
+       "EASY PASS Part 107 Practice Test",
+       "Kostenlos; Abo $9,99/Wo.–$69,99/Jahr",
+       "4,8★ (~2.000)"
+      ],
+      [
+       "Aeroapps Remote Pilot Test Prep",
+       "$49,99 bezahlt; $89,99 Kurs",
+       "4,8★ (793)"
+      ],
+      [
+       "Part 107 – FAA Practice Test (Alekseev)",
+       "Kostenlos; Abos $2,99/Wo.–$49,99/Jahr",
+       "4,6★ (1.077)"
+      ],
+      [
+       "107 Pilot School",
+       "$4,99; $39,99 Videokurs",
+       "4,7★ (~327)"
+      ],
+      [
+       "Prepware Remote Pilot UAS (ASA)",
+       "$4,99, kein IAP",
+       "4,2★ (102)"
+      ],
+      [
+       "Sporty's Study Buddy",
+       "$19,99, kein IAP",
+       "4,5★"
+      ],
+      [
+       "Chart107 (neu, chart-first)",
+       "$14,99 einmalig",
+       "Noch keine Bewertungen"
+      ],
+      [
+       "Part 107 Trainer: Drone Test (neu)",
+       "$19,99 einmalig, iOS+Android+Web",
+       "Neu Dez. 2026"
+      ],
+      [
+       "Sourced 107 (bald)",
+       "$29,99 einmalig",
+       "—"
+      ],
+      [
+       "Kurse: King / Gold Seal / Pilot Institute",
+       "$129 / $199 / $159 Lifetime",
+       "—"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "benchmark",
+    "title": "Wettbewerber-Benchmark — wo wir sie schlagen",
+    "intro": "Snapshot aus Forschung vom 21. Dez. 2026 (Bewertungen/Preise sind Index-Snapshots, bei Einreichung erneut prüfen). Ziel: klareres Lehren, lesbare Charts, korrekte zitierte Antworten, keine Abo-Falle, kein verlorener Fortschritt, keine Abstürze.",
+    "bullets": [
+     "EASY PASS (4,8★ ~2.000, $9,99/Wo. Abo): schlägt uns bei Bewertungsvolumen; wir schlagen es bei Preis-Ehrlichkeit (einmalig $29,99/$39,99, kein Wochenabo), chart-first Lehren und zitierten Erklärungen.",
+     "Aeroapps ($49,99 bezahlt, 4,8★ 793, iOS-zentriert): schlägt uns bei Incumbency; wir schlagen es bei Preis, plattformübergreifend (iOS+Android+Web, ein Kauf), Aktuell-Chart-Training und kostenloser 100-Fragen-Stufe.",
+     "Chart107 ($14,99, neu, chart-first): nächster Keil-Rivale; wir schlagen es bei Tiefe — 600 zitierte Fragen, Probeprüfungen mit 60Q und Zeitlimit gewichtet 48/25/20/5/2, METAR-Decoder, SRS, Schwachstellen-Training, Lektionen und Fortschritt/Bereitschaft in einer App.",
+     "Part 107 Trainer ($19,99, iOS+Android+Web, neu Dez. 2026): gleicht plattformübergreifend; wir schlagen es beim Lehren (Lektionen in klarer Sprache + Fallenlisten), Chart-Antipp-Trainer mit Legende, Lernkarten mit Selbstbewertung, Lesezeichen, Falschantwort-Meldung und datierter Aktualitätsprüfung.",
+     "Zuverlässigkeitslatte für alle: Fortschritt serverseitig je Frage gespeichert (SRS-Intervalle 1/3/7/16/35 Tage), Sitzungen je Thema fortsetzbar, Fehler auf der Seite gezeigt, offline-fähige Bank im Store-Build und tägliche FAA/Sectional-Aktualitätsprüfung mit gezeigtem Ausgabedatum."
+    ]
+   },
+   {
+    "id": "pricing",
+    "title": "Preis-Urteil",
+    "intro": "$29,99 Start / $39,99 volle Lifetime, einmalig, kein Abo. Pitch: „weniger als 1/5 einer $175-Wiederholung“.",
+    "bullets": [
+     "Liegt über $14,99–$24,99 Lifetime-Rivalen und unter der $49,99 Bezahl-App und $69–$159 Kursen; gleicht den $29,99-Ankern (Sourced 107, Part 107 Pass, Part 107 Ace). 25% Startrabatt mit genanntem Enddatum ist Standardpraxis.",
+     "Kostenlose Stufe (in diesem Space implementiert): 100 Fragen + 10-Fragen-Diagnose + Chart-Trainer-Kostprobe + Lektionen/METAR/Lernkarten/SRS. Pro schaltet alle 600 Fragen und Probeprüfungen mit 60 Fragen und Zeitlimit frei. Kein Branchenstandard oder Conversion-Benchmark gefunden — optimale Größe UNVERIFIZIERT.",
+     "Gebühren-Rückzahlung (deine Apple- und Google-Play-Konten existieren bereits): bei 15% Provision netto ≈ $25,49 bei $29,99 (4 Verkäufe decken ein $99-Apple-Jahr) und ≈ $33,99 bei $39,99 (3 Verkäufe). Web via Stripe ≈ $28,82 netto bei $29,99, keine Store-Provision.",
+     "Ehrlicher Kontext: Arithmetik, keine Prognose. Mediane Abo-App ≈ $72/Monat ein Jahr nach Launch; 17,3% erreichen $1.000/Monat binnen 2 Jahren (RevenueCat 2026). Eine App mit 0 Bewertungen rankt selten am Tag 1."
+    ]
+   },
+   {
+    "id": "aso",
+    "title": "App Store & Google Play ASO",
+    "intro": "Nur kostenlose Kanäle: Store-Suche + Google-Web-SEO + Fragen in Communities beantworten. Keine bezahlten Anzeigen, keine Kaltansprache.",
+    "bullets": [
+     "Apple-Name (24/30): Part 107 Drone Test Prep. Untertitel (30/30): Sectional Charts & Mock Exams.",
+     "Apple-Keyword-Feld (100 Bytes, keine Leerzeichen, keine Wiederholungen von Name/Untertitel-Wörtern): part107,faa,drone,test,remote,pilot,sectional,chart,airspace,uas,metar,taf,laanc,mock,exam,practice — bei Einreichung genau zählen.",
+     "Google Play hat kein Keyword-Feld: Name 30 Zeichen, Kurzbeschreibung 80, Vollbeschreibung 4.000 mit Schlüsselphrasen in natürlichen Sätzen (je 1–3×). Keyword-Stuffing kann die App sperren.",
+     "Screenshots: Die ersten 3 sind der ganze Kampf. Reihenfolge: Ergebnis („Beim ersten Versuch bestehen“) → Chart antippen → Probeprüfung → Tiefe/Beweis (Fragen, zitierte Antworten) → Paywall-Inhalte. Nie Preis in Screenshots. 5–7 Hochformat-Shots, 3–7-Wort-Captions.",
+     "Bewertungen: nur native Abfrage, nach einem Sieg (Probeprüfung bestanden), max. 3 je Nutzer je 365 Tage. Nie sperren, bezahlen oder anreizen. TestFlight-Nutzer können keine App-Store-Bewertungen abgeben — beim Launch persönlich anschreiben. Jede Bewertung binnen ~48h beantworten."
+    ]
+   },
+   {
+    "id": "seo",
+    "title": "Web-SEO — die Webversion ist der Motor",
+    "intro": "Apps können nicht indexiert werden; die Webversion kann es. Ziel: „free part 107 practice test“, „part 107 sectional chart practice“, „how to pass part 107“, „remote pilot practice exam“.",
+    "bullets": [
+     "Gewinnmuster: kostenloser Übungstest ohne Anmeldung auf der Seite selbst + Prüfungsformat-Erklärer (60Q / 2h / 70% / $175) + Themenaufschlüsselung + FAQ + originale zitierte Fragen + Disclaimer.",
+     "Funnel: Google-Suche → kostenloser Webtest → volle Bank/Offline-Probeprüfungen → Web-Stripe-Checkout (0% Store-Gebühr, profitabelste) oder Store-Download → IAP.",
+     "Seiten: / (Landing + Gratis-Test), /practice-test, /sectional-chart-practice, /pricing, /blog/* Themen-Guides, /faq, /privacy, /terms, /impressum. Echtes HTML mit Metadaten je Seite — kein Flutter Web für die öffentliche Site (Canvas-UI, kein indexierbarer Text).",
+     "Hosting (autorisiert 21. Dez. 2026): Cloudflare Pages FREE-Tier auf *.pages.dev-Subdomain (keine eigene Domain, kein Bezahlplan) + Cloudflare CDN. Statischer/Edge-Build (SSG-Seiten, gehashte Assets, Long-Cache-Immutable-Dateien, HTML revalidiert), sitemap.xml + robots.txt, Titel/Beschreibung/Open Graph je Seite, FAQ-Schema, schnelles First Paint mobil. Kein Apple-Konto für Web nötig; Webversion unabhängig vom iOS-Launch deployen und testen."
+    ]
+   },
+   {
+    "id": "marketing",
+    "title": "Kostenlose Marketingkanäle",
+    "intro": "Erst beitragen, offenlegen, dass du es gemacht hast, Fragende beantworten — das ist der kostenlose Weg mit höchsten Chancen.",
+    "bullets": [
+     "Reddit: r/Part107 und r/drones haben tägliche Part-107-Threads. Promo-Regeln wurden NICHT verifiziert — vor Posten jede Subreddit-Seitenleiste prüfen. „Welche App?“-Fragen mit echter Hilfe + Offenlegung zu beantworten schlägt Link-Dropping; Spam-Policy am 30. Okt. 2026 verschärft.",
+     "Foren/Gruppen: UAV Coach Forum, DroneU, Pilot Institute Community, DJI Forum, Facebook-Drohnengruppen. Welche Gruppen App-Links erlauben ist UNVERIFIZIERT — erst Regeln lesen.",
+     "YouTube/TikTok: Chart-Lese-Walkthroughs, „60 Fragen in 60 Sekunden“, Regel-Fallen, 3–5×/Woche. Keine Part-107-spezifischen Conversion-Daten gefunden.",
+     "TestFlight: bis 100 interne / 10.000 externe Tester, Builds 90 Tage gültig. Beta-Tester sind die wärmste Launch-Bewertungsquelle.",
+     "Android ist ZURÜCKGESTELLT (Launch-Plan, 21. Dez. 2026): Apple iOS zuerst, Verkäufe beweisen, dann Android. Persönliche Play-Konten nach 13. Nov. 2023 brauchen geschlossenen Test mit ≥12 Testern für 14 durchgehende Tage vor Produktion — genau deshalb wartet Android. Es darf den Apple-Launch nicht blockieren."
+    ]
+   },
+   {
+    "id": "platforms",
+    "title": "Plattformübergreifende Build-Spec (iOS + Android + Web)",
+    "intro": "LAUNCH-PLAN (21. Dez. 2026): Apple iOS zuerst. Baue und teste die volle App für Apple; Android/Google Play zurückgestellt, bis Apple-Verkäufe beweisen, dass Menschen kaufen — nicht am Android-12-Tester-Geschlossen-Test blockieren. Geteilte Codebase erlaubt Android später. Web braucht kein Konto und kann als SEO-Motor parallel laufen. Wenn die App komplett und getestet ist, stellt Nisha ihr Apple-Konto zum Deployen bereit.",
+    "bullets": [
+     "Empfohlen: Monorepo — Next.js-Web (SSG/Edge für SEO, deployed auf Cloudflare Pages Free-Tier (*.pages.dev, keine eigene Domain) hinter Cloudflare CDN) + Expo/React-Native-Mobil für iOS zuerst (EAS-Cloud-Builds; Android später aus derselben Codebase) + geteilte TypeScript-Pakete für Fragenbank, Scoring, Wiederholung mit Abstand und Paywall-Logik.",
+     "Abgelehnt: Flutter (Web malt auf Canvas — SEO sehr schlecht); Capacitor-gewickelte PWA (Apple Guideline 4.2 lehnt umgepackte Websites ohne native Features ab).",
+     "Zahlungen: Digitale Freischaltungen in der App müssen Apple IAP / Google Play Billing nutzen. Web nutzt Stripe/Paddle ohne Store-Provision. RevenueCat als einzige Entitlement-Wahrheitsquelle (kostenlos bis $2.500/Monat getrackter Umsatz, dann 1%), damit ein Kauf alle drei Plattformen freischaltet.",
+     "Gleiches Lifetime-Produkt, drei SKUs ($29,99 Start / $39,99 voll) auf ein „pro“-Entitlement gemappt. Konto/ID-Schicht für plattformübergreifende Wiederherstellung erforderlich — die einzigen Architekturkosten von plattformübergreifend.",
+     "Gebühren: Apple 15% Small Business (anmelden — nicht automatisch) / 30% Standard; Google Play 15% gesamt (10% + 5%) auf erste $1M. US/EU-Link-out-Regeln sind gerichtsabhängig — beim Launch erneut prüfen, Geschäft nicht auf Link-out bauen."
+    ]
+   },
+   {
+    "id": "legal",
+    "title": "Recht — kein Zertifikat nötig",
+    "intro": "Kein FAA-Zertifikat, keine Fluglehrer-Lizenz und keine UK-Registrierung nötig, um diese App zu bauen und zu veröffentlichen. Verkauf über App Store an UK/US-Nutzer braucht keine UK-Firma — Apple ist Seller of Record und handhabt UK-VAT.",
+    "bullets": [
+     "Disclaimer (App + Listing + Website): „Unabhängige Lernhilfe. Nicht mit der Federal Aviation Administration (FAA) oder PSI verbunden, von ihnen befürwortet oder genehmigt. Bestandene Übungstests garantieren kein Bestehen der offiziellen Prüfung.“ Chart-Screens ergänzen: „Charts sind FAA-Publikationen in Public Domain (17 U.S.C. § 105). Nur zum Training — NICHT ZUR NAVIGATION.“",
+     "FAA-Charts/Publikationen sind US-Government-Werke, Public Domain in den USA inkl. kommerzieller Nutzung. Nie Jeppesen/kommerzielle Charts oder Wettbewerber-Fragen reproduzieren. Originale Fragen nach ACS schreiben; Chart + Ausgabedatum auf jedem Ausschnitt nennen; Ausschnitte in jedem 56-Tage-Zyklus erneuern.",
+     "EU-DSA-Händlerstatus: Als in Deutschland registrierte Verkäuferin, die für die App Geld nimmt, bist du Händlerin; in App Store Connect deklarieren — Name/Adresse/Telefon/E-Mail werden in EU-Stores veröffentlicht. Apps ohne ihn wurden ab 17. Feb. 2025 aus EU-Stores entfernt.",
+     "Deutsche Website braucht Impressum (§5 DDG, echte Postadresse — Postfach qualifiziert nicht) und Datenschutzerklärung (DSGVO Art. 13). Fehlendes Impressum riskiert Bußgelder/Abmahnung.",
+     "App-Review-Wachpunkte: 5.2 IP/keine implizierte FAA-Verbindung, 2.3.7 Metadaten, 4.1 Copycats, 5.1 Datenschutzerklärung, 3.1.1 IAP für digitale Freischaltungen, keine Bewertungsmanipulation."
+    ]
+   },
+   {
+    "id": "roadmap",
+    "title": "Build-Reihenfolge & Risiken",
+    "intro": "Chart-first Entrants sind schon da (Chart107 $14,99, Part 107 Trainer $19,99, Nov.–Dez. 2026). Chart-Trainer in v1 shippen, nicht v2.",
+    "bullets": [
+     "Woche 1: geteiltes Bank-Schema + 150 Fragen (Regeln + Luftraum) + Chart-Ausschnitte + Web-Landing/Gratis-Test. Woche 2: Chart-Trainer + 150 Fragen + METAR-Decoder + Probeprüfung mit Zeitlimit. Woche 3: übrige Fragen + Lektionen + Wiederholung mit Abstand + Paywall + Offline. Woche 4: TestFlight + App-Store-Listing + Startrabatt + Community-Antworten. Android/Play-Geschlossen-Test erst nach bewiesenen Apple-Verkäufen.",
+     "Fragenbank: 600 Originale, gewichtet 48/25/20/5/2 (Regeln 288 · Betrieb 150 · Luftraum 120 · Wetter 30 · Beladung 12), gewichtet 48/25/20/5/2, mindestens 50 von 80 Luftraum-Fragen chart-bildbasiert, 36+ auf datierten aktuellen Sectional-Ausschnitten. Dieser Space shippt jetzt 300 originale zitierte Fragen (Regeln 120 · Betrieb 60 · Luftraum 80, davon 90 Chart-Fragen bankweit · Wetter 20 · Beladung 20) in dieser Struktur — 100 kostenlos, volle Bank + Probeprüfungen mit Zeitlimit in Pro; Pipeline-Erweiterung erreichte 600 Fragen (Regeln 288 · Betrieb 150 · Luftraum 120 · Wetter 30 · Beladung 12).",
+     "Risiken: Preisdruck über neuen $14,99–$19,99-Ankern ($29,99 dauerhaft testen, wenn Conversion schwach); eine falsche Antwort in $39,99-App = 1-Stern-Bewertung (jede Frage mit Zitaten verifizieren); sich ändernde Link-out-Regeln; EU-Preise inkl. MwSt. Android-Geschlossen-Test-Gate ist per Plan zurückgestellt, kein Launch-Risiko.",
+     "Offene Fragen (offen): keine verifizierten Keyword-Volumina, Download- oder Umsatzfiguren; Reddit/Facebook-Promo-Regeln unverifiziert; Gratis-Stufen-Conversion unbekannt; spanischsprachige Nachfrage unverifiziert — Prüfung ist englisch-only, also v1 englische Fragen mit lokalisierter Oberfläche."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  [
+   "FAA ACS (FAA-S-ACS-10B)",
+   "https://www.faa.gov/training_testing/testing/acs"
+  ],
+  [
+   "FAA ACS PDF",
+   "https://www.faa.gov/sites/faa.gov/files/training_testing/testing/acs/uas_acs.pdf"
+  ],
+  [
+   "FAA testing supplements (FAA-CT-8080-2H)",
+   "https://www.faa.gov/training_testing/testing/supplements"
+  ],
+  [
+   "FAA VFR Raster Charts (sectionals)",
+   "https://aeronav.faa.gov/visual/12-24-2026/sectional-files/"
+  ],
+  [
+   "Part 107 pass rate (secondary)",
+   "https://examcleared.com/faa-part-107-test-pass-rate/"
+  ],
+  [
+   "Oct 2026 test changes",
+   "https://pilotinstitute.com/faa-knowledge-test-changes/"
+  ],
+  [
+   "Most-missed questions (Rotate Pilot)",
+   "https://rotatepilot.com/part-107/most-missed-questions"
+  ],
+  [
+   "Chart-image questions",
+   "https://rotatepilot.com/part-107/chart-image-questions"
+  ],
+  [
+   "Incumbent comparison",
+   "https://kipinalabs.com/sourced107/part-107-apps-compared/"
+  ],
+  [
+   "Apple DSA trader requirements",
+   "https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements"
+  ],
+  [
+   "TestFlight",
+   "https://developer.apple.com/testflight/"
+  ],
+  [
+   "RevenueCat web billing",
+   "https://www.revenuecat.com/feature/web"
+  ],
+  [
+   "FAA — Become a Certificated Remote Pilot",
+   "https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot"
+  ],
+  [
+   "FAA — Operations Over People",
+   "https://www.faa.gov/uas/commercial_operators/operations_over_people"
+  ],
+  [
+   "eCFR — 14 CFR Part 107 Subpart D (Categories 1–4)",
+   "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-D"
+  ]
+ ]
+}
