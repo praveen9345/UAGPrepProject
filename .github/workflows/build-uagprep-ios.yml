@@ -1,0 +1,599 @@
+# ==========================================================
+# UAGPREP - SIGNED iOS IPA BUILD
+# ==========================================================
+# App: UAGPrep (FAA Part 107 drone exam trainer)
+# Expo SDK: 58
+# Bundle ID: com.appdesk.part107
+# Apple Team: 8Z24V83N53
+# Distribution: App Store Connect / TestFlight
+# Version: 1.0.2 (iOS build 3, Android versionCode 3)
+#   — no UAGPrep build has ever been uploaded to App Store
+#     Connect (no app record exists yet), so build 3 is fresh.
+#
+# Required GitHub Secrets (same names as BuergerPass, but
+# set on THIS repo — secrets are per-repo):
+# BUILD_CERTIFICATE_BASE64
+# BUILD_PROVISION_PROFILE_BASE64  (must be a profile for
+#   com.appdesk.part107 — the BuergerPass profile is for
+#   com.appdesk.einbuergerungstest and will fail the
+#   bundle-ID check below)
+# IOS_BUNDLE_IDENTIFIER           (com.appdesk.part107)
+# KEYCHAIN_PASSWORD
+# P12_PASSWORD
+# EXPO_PUBLIC_REVENUECAT_IOS_KEY (optional for now:
+#   UAGPrep has no RevenueCat project yet; the app falls
+#   back to its preview unlock when the key is empty)
+#
+# Binary assets (icon.png, splash.png, adaptive-icon.png,
+# chicago-sectional-excerpt.jpg) ARE in this repo under
+# app/assets/ — verified via the GitHub API Dec 28, 2026.
+# No download step is needed; the step below only verifies
+# they are present after checkout and fails fast if not.
+# ==========================================================
+
+name: UAGPrep iOS Signed IPA Build
+
+# Manual trigger + push to main. The concurrency group
+# cancels a superseded run so per-file web uploads (which
+# fire one push each) never stack up duplicate builds.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "shared/**"
+      - ".github/workflows/build-uagprep-ios.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build Signed iOS IPA
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+
+    env:
+      CI: "1"
+      APPLE_TEAM_ID: "8Z24V83N53"
+      IOS_BUNDLE_IDENTIFIER: ${{ secrets.IOS_BUNDLE_IDENTIFIER }}
+      EXPO_PUBLIC_REVENUECAT_IOS_KEY: ${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+
+      # 1. Checkout source
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      # 1b. Verify the binary assets the app bundles.
+      # They live in the repo (app/assets/); if a future
+      # change drops one, fail here with a clear message
+      # instead of a cryptic Metro bundler error later.
+      - name: Verify required binary assets
+        run: |
+          set -euo pipefail
+
+          for asset in \
+            app/assets/icon.png \
+            app/assets/splash.png \
+            app/assets/adaptive-icon.png \
+            app/assets/chicago-sectional-excerpt.jpg \
+            app/assets/denver-sectional-excerpt.jpg \
+            app/assets/newyork-sectional-excerpt.jpg \
+            app/assets/losangeles-sectional-excerpt.jpg \
+            app/assets/dallas-sectional-excerpt.jpg
+          do
+            if [ ! -f "$asset" ]; then
+              echo "::error::Missing required binary asset: $asset"
+              exit 1
+            fi
+          done
+
+          ls -lh app/assets/
+          echo "All required binary assets are present."
+
+      # 2. Setup Node.js 22
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      # 3. Show environment
+      - name: Show build environment
+        run: |
+          set -euo pipefail
+
+          sw_vers
+          xcodebuild -version
+          node --version
+          npm --version
+          pod --version
+
+      # 4. Validate secrets
+      - name: Validate GitHub secrets
+        env:
+          CERT_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          for variable in \
+            IOS_BUNDLE_IDENTIFIER \
+            CERT_BASE64 \
+            CERT_PASSWORD \
+            PROFILE_BASE64 \
+            KEYCHAIN_PASSWORD
+          do
+            if [ -z "${!variable:-}" ]; then
+              echo "::error::Missing $variable"
+              exit 1
+            fi
+          done
+
+          echo "All required secrets are available."
+
+      # 5. Install npm dependencies
+      - name: Install application dependencies
+        working-directory: app
+        run: |
+          set -euo pipefail
+
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps
+          else
+            npm install --legacy-peer-deps
+          fi
+
+          echo "Dependencies installed."
+
+      # 6. Fix Expo navigation compatibility
+      - name: Fix Expo navigation dependencies
+        working-directory: app
+        env:
+          npm_config_legacy_peer_deps: "true"
+        run: |
+          set -euo pipefail
+
+          echo "Aligning Expo SDK dependencies..."
+
+          npx expo install --fix
+
+          # Required peers of expo-router (not auto-installed
+          # when legacy-peer-deps is on). babel-preset-expo
+          # is also installed here: app/babel.config.js
+          # requires that preset, but it is not listed in
+          # app/package.json.
+          npx expo install \
+            react-native-safe-area-context \
+            react-native-screens \
+            expo-linking \
+            expo-constants \
+            babel-preset-expo \
+            @expo/metro-runtime
+
+          echo "Checking Expo dependency compatibility..."
+
+          npx expo install --check
+
+          test -f node_modules/react-native-screens/RNScreens.podspec
+          test -f node_modules/react-native-safe-area-context/package.json
+
+          echo "Navigation dependencies verified."
+
+      # 6b. Catch JavaScript errors before the slow native build
+      - name: Check JavaScript bundle
+        working-directory: app
+        run: |
+          set -euo pipefail
+
+          npx expo export \
+            --platform ios \
+            --output-dir "$RUNNER_TEMP/bundle-check"
+
+          echo "JavaScript bundle OK."
+
+      # 7. Prepare iOS project
+      - name: Prepare iOS native project
+        working-directory: app
+        run: |
+          set -euo pipefail
+
+          if [ ! -d ios ]; then
+            npx expo prebuild \
+              --platform ios \
+              --no-install
+          fi
+
+          test -d ios
+
+          echo "iOS project ready."
+
+      # 8. Install CocoaPods
+      - name: Install CocoaPods
+        working-directory: app/ios
+        run: |
+          set -euo pipefail
+
+          pod install --repo-update
+
+          echo "CocoaPods installed."
+
+      # 9. Install Apple signing files
+      - name: Install Apple signing certificate
+        env:
+          CERT_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          CERT_PATH="$RUNNER_TEMP/build_certificate.p12"
+          PROFILE_PATH="$RUNNER_TEMP/build_profile.mobileprovision"
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+
+          # Decode files
+          printf '%s' "$CERT_BASE64" | base64 -D > "$CERT_PATH"
+          printf '%s' "$PROFILE_BASE64" | base64 -D > "$PROFILE_PATH"
+
+          # Create keychain
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_PATH"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_PATH"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_PATH"
+
+          # Import certificate
+          security import "$CERT_PATH" \
+            -P "$CERT_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_PATH"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_PATH"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_PATH"
+
+          security default-keychain \
+            -d user \
+            -s "$KEYCHAIN_PATH"
+
+          # Read provisioning profile
+          security cms -D \
+            -i "$PROFILE_PATH" \
+            > "$RUNNER_TEMP/profile.plist"
+
+          PROFILE_UUID=$(
+            /usr/libexec/PlistBuddy \
+              -c "Print UUID" \
+              "$RUNNER_TEMP/profile.plist"
+          )
+
+          PROFILE_NAME=$(
+            /usr/libexec/PlistBuddy \
+              -c "Print Name" \
+              "$RUNNER_TEMP/profile.plist"
+          )
+
+          PROFILE_APP_ID=$(
+            /usr/libexec/PlistBuddy \
+              -c "Print Entitlements:application-identifier" \
+              "$RUNNER_TEMP/profile.plist"
+          )
+
+          PROFILE_TEAM_ID=$(
+            /usr/libexec/PlistBuddy \
+              -c "Print TeamIdentifier:0" \
+              "$RUNNER_TEMP/profile.plist"
+          )
+
+          # Validate Apple Team
+          if [ "$PROFILE_TEAM_ID" != "$APPLE_TEAM_ID" ]; then
+            echo "::error::Apple Team ID mismatch."
+            exit 1
+          fi
+
+          # Validate bundle ID
+          PROFILE_BUNDLE_ID="${PROFILE_APP_ID#*.}"
+
+          if [ "$PROFILE_BUNDLE_ID" != "$IOS_BUNDLE_IDENTIFIER" ]; then
+            echo "::error::Provisioning profile bundle ID mismatch."
+            exit 1
+          fi
+
+          # Install profile
+          mkdir -p \
+            "$HOME/Library/MobileDevice/Provisioning Profiles"
+
+          cp "$PROFILE_PATH" \
+            "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+
+          echo "PROFILE_UUID=$PROFILE_UUID" >> "$GITHUB_ENV"
+          echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
+
+          # Verify signing identity
+          security find-identity \
+            -v -p codesigning "$KEYCHAIN_PATH"
+
+          echo "Apple signing credentials installed."
+
+      # 9b. Apply manual signing to the app target only (not Pods)
+      - name: Configure app target signing
+        working-directory: app/ios
+        run: |
+          set -euo pipefail
+
+          ruby <<'RUBY'
+          require "xcodeproj"
+
+          path = Dir.glob("*.xcodeproj").reject { |p| p == "Pods.xcodeproj" }.first
+          abort "Xcode project not found" unless path
+
+          project = Xcodeproj::Project.open(path)
+          apps = project.targets.select do |t|
+            t.respond_to?(:product_type) &&
+              t.product_type == "com.apple.product-type.application"
+          end
+          abort "App target not found" if apps.empty?
+
+          apps.each do |target|
+            target.build_configurations.each do |config|
+              next unless config.name == "Release"
+
+              settings = config.build_settings
+              settings["CODE_SIGN_STYLE"] = "Manual"
+              settings["DEVELOPMENT_TEAM"] = ENV.fetch("APPLE_TEAM_ID")
+              settings["CODE_SIGN_IDENTITY"] = "Apple Distribution"
+              settings["CODE_SIGN_IDENTITY[sdk=iphoneos*]"] = "Apple Distribution"
+              settings["PROVISIONING_PROFILE_SPECIFIER"] = ENV.fetch("PROFILE_NAME")
+            end
+          end
+
+          project.save
+          RUBY
+
+          echo "App target signing configured."
+
+      # 10. Detect Xcode workspace
+      - name: Detect Xcode workspace
+        working-directory: app/ios
+        run: |
+          set -euo pipefail
+
+          WORKSPACE=$(
+            find . -maxdepth 1 \
+              -name "*.xcworkspace" \
+              -type d \
+              ! -name "Pods.xcworkspace" \
+              | head -n 1
+          )
+
+          if [ -z "$WORKSPACE" ]; then
+            echo "::error::Xcode workspace not found."
+            exit 1
+          fi
+
+          WORKSPACE_PATH="$PWD/${WORKSPACE#./}"
+
+          xcodebuild -list \
+            -json \
+            -workspace "$WORKSPACE_PATH" \
+            > "$RUNNER_TEMP/xcode-project.json"
+
+          SCHEME=$(
+            ruby -rjson -e '
+              data = JSON.parse(File.read(ARGV[0]))
+              schemes = data.fetch("workspace", {}).fetch("schemes", [])
+
+              abort "No schemes found" if schemes.empty?
+
+              preferred = schemes.find do |s|
+                s.downcase.include?("uagprep")
+              end
+
+              abort "UAGPrep scheme not found" unless preferred
+
+              puts preferred
+            ' "$RUNNER_TEMP/xcode-project.json"
+          )
+
+          echo "XCODE_WORKSPACE=$WORKSPACE_PATH" >> "$GITHUB_ENV"
+          echo "XCODE_SCHEME=$SCHEME" >> "$GITHUB_ENV"
+
+          echo "Workspace: $WORKSPACE_PATH"
+          echo "Scheme: $SCHEME"
+
+      # 11. Build signed archive
+      - name: Archive signed iOS application
+        run: |
+          set -euo pipefail
+
+          xcodebuild archive \
+            -workspace "$XCODE_WORKSPACE" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/UAGPrep.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
+
+          echo "Archive completed."
+
+      # 12. Validate archive
+      - name: Validate iOS archive
+        run: |
+          set -euo pipefail
+
+          ARCHIVE="$RUNNER_TEMP/UAGPrep.xcarchive"
+          APPS_DIR="$ARCHIVE/Products/Applications"
+
+          if [ ! -d "$APPS_DIR" ]; then
+            echo "::error::Applications directory missing."
+            exit 1
+          fi
+
+          APP_PATH=$(
+            find "$APPS_DIR" \
+              -maxdepth 1 \
+              -name "*.app" \
+              -type d \
+              | head -n 1
+          )
+
+          if [ -z "$APP_PATH" ]; then
+            echo "::error::iOS app missing."
+            exit 1
+          fi
+
+          INFO_PLIST="$APP_PATH/Info.plist"
+
+          BUNDLE_ID=$(
+            /usr/libexec/PlistBuddy \
+              -c "Print CFBundleIdentifier" \
+              "$INFO_PLIST"
+          )
+
+          PACKAGE_TYPE=$(
+            /usr/libexec/PlistBuddy \
+              -c "Print CFBundlePackageType" \
+              "$INFO_PLIST"
+          )
+
+          if [ "$BUNDLE_ID" != "$IOS_BUNDLE_IDENTIFIER" ]; then
+            echo "::error::Archive bundle ID mismatch."
+            exit 1
+          fi
+
+          if [ "$PACKAGE_TYPE" != "APPL" ]; then
+            echo "::error::Invalid application package."
+            exit 1
+          fi
+
+          # Verify exportable archive
+          /usr/libexec/PlistBuddy \
+            -c "Print :ApplicationProperties:ApplicationPath" \
+            "$ARCHIVE/Info.plist" > /dev/null || {
+              echo "::error::Generic archive detected."
+              exit 1
+            }
+
+          echo "iOS archive validated."
+
+      # 13. Create export options
+      - name: Create ExportOptions.plist
+        run: |
+          set -euo pipefail
+
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>app-store-connect</string>
+
+              <key>destination</key>
+              <string>export</string>
+
+              <key>teamID</key>
+              <string>${APPLE_TEAM_ID}</string>
+
+              <key>signingStyle</key>
+              <string>manual</string>
+
+              <key>signingCertificate</key>
+              <string>Apple Distribution</string>
+
+              <key>provisioningProfiles</key>
+              <dict>
+                  <key>${IOS_BUNDLE_IDENTIFIER}</key>
+                  <string>${PROFILE_UUID}</string>
+              </dict>
+
+              <key>manageAppVersionAndBuildNumber</key>
+              <false/>
+          </dict>
+          </plist>
+          EOF
+
+          plutil -lint "$RUNNER_TEMP/ExportOptions.plist"
+
+          echo "Export options validated."
+
+      # 14. Export signed IPA
+      - name: Export signed IPA
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$RUNNER_TEMP/ipa-output"
+
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/UAGPrep.xcarchive" \
+            -exportPath "$RUNNER_TEMP/ipa-output" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+
+          IPA_FILE=$(
+            find "$RUNNER_TEMP/ipa-output" \
+              -maxdepth 1 \
+              -name "*.ipa" \
+              -type f \
+              | head -n 1
+          )
+
+          if [ -z "$IPA_FILE" ]; then
+            echo "::error::IPA file not generated."
+            exit 1
+          fi
+
+          echo "Signed IPA created successfully."
+
+      # 15. Upload IPA
+      - name: Upload signed IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: UAGPrep-iOS-Signed-IPA
+          path: ${{ runner.temp }}/ipa-output/*.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      # 16. Cleanup signing files
+      - name: Cleanup signing files
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/build_certificate.p12"
+          rm -f "$RUNNER_TEMP/build_profile.mobileprovision"
+          rm -f "$RUNNER_TEMP/profile.plist"
+          rm -f "$RUNNER_TEMP/ExportOptions.plist"
+
+          security delete-keychain \
+            "$RUNNER_TEMP/app-signing.keychain-db" \
+            2>/dev/null || true
+
+          echo "Signing cleanup completed."
+
+# ==========================================================
+# END OF WORKFLOW
+# ==========================================================
