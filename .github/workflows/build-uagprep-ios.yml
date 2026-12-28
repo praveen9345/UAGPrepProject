@@ -427,9 +427,11 @@ jobs:
 
               abort "No schemes found" if schemes.empty?
 
-              preferred = schemes.find do |s|
-                s.downcase.include?("uagprep")
-              end
+              preferred = schemes.find { |s| s == "UAGPrep" } ||
+                schemes.find do |s|
+                  s.downcase.include?("uagprep") &&
+                    !s.downcase.start_with?("pods-")
+                end
 
               abort "UAGPrep scheme not found" unless preferred
 
