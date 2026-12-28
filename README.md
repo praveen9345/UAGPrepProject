@@ -12,7 +12,7 @@ listing as if payment works.
 - `website/` — the public website / web trainer. Static Vite + React app, the
   same trainer that is live at https://uagprep.pages.dev/ (Cloudflare Pages).
   Run: `cd website && npm install && npm run build` (see `website/README.md`).
-  Prices: $24.99 one-time, launch $19.99. Free: diagnostic + chart trainer;
+  Prices: $19.99 one-time, launch $14.99 until 23 Mar 2027. Free: diagnostic + chart trainer;
   killer feature "Can I Fly Here?" (GO / NEED PERMISSION / NO-GO).
 - `app/` — the native Expo / React Native app for Android and iOS
   (`com.appdesk.part107`, UAGPrep v1.0.2).

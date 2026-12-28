@@ -6,10 +6,10 @@
   `part107,faa,drone,test,remote,pilot,sectional,chart,airspace,uas,metar,taf,laanc,mock,exam,practice`
 - **Google Play:** no keyword field — same terms in visible title (30 chars),
   short description (80 chars), full description (4,000 chars).
-- **Pricing:** $29.99 launch / $39.99 full, one-time lifetime. Free tier:
+- **Pricing:** $14.99 launch (until 23 Mar 2027) / $19.99 full, one-time lifetime. Free tier:
   ~80–100 questions + 1 timed 10Q mini-mock + chart trainer sample.
-  Pitch: "less than 1/5 of a $175 retake." At 15% commission $29.99 nets
-  ~$25.49 (4 sales cover a $99 Apple year); $39.99 nets ~$33.99 (3 sales).
+  Pitch: "less than 1/5 of a $175 retake." At 15% commission $14.99 nets
+  ~$12.74 (8 sales cover a $99 Apple year); $19.99 nets ~$16.99 (6 sales).
   Arithmetic, not a forecast — median new subscription app is ~$72/month
   after a year.
 - **Wedge:** chart-first trainer that teaches reading any current sectional

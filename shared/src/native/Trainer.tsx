@@ -3,6 +3,9 @@
 // languages, labels, colours and extras. Progress lives in AsyncStorage
 // (fully offline). Paywall: RevenueCat entitlement when configured; a clearly
 // labelled preview unlock in test builds (never a real purchase).
+// Purchase/restore never fail silently: errors go to the `notice` banner.
+// Chart tab: region switch (Chicago / Denver / New York / Los Angeles /
+// Dallas–Fort Worth). Home shows the PSI booking-pause note (ui.psiNote).
 import React, { useEffect, useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -10,7 +13,9 @@ import { drawMock, readiness, shuffle } from "../exam";
 import { canAccessQuestion, canStartMock } from "../paywall";
 import type { Question } from "../types";
 import { Store, type AppState, emptyState } from "./storage";
-import { checkEntitlement, purchasePackage } from "./purchases";
+import { checkEntitlement, getLifetimeOffering, getVoucherCode, purchasePackage, restorePurchases, saveVoucherCode } from "./purchases";
+import { Paywall } from "./Paywall";
+import { MAX_DEVICES, deviceLabel, getRegisteredDevices, registerDevice, removeDevice, type RegisteredDevice } from "./deviceLimit";
 import { Quiz, type QuizQuestion, type QuizResult } from "./Quiz";
 import { FlyHere } from "./FlyHere";
 import { CitizenshipCheck } from "./CitizenshipCheck";
@@ -36,6 +41,8 @@ export interface TrainerConfig {
   freeQuestions: number;
   freeMocks: number;
   priceLabel: string;
+  /** Launch price label under the store price, e.g. "$14.99 launch · until 23 Mar 2027". */
+  launchPriceLabel?: string;
   entitlementId: string;
   languages: { code: string; label: string; rtl?: boolean }[];
   defaultLang: string;
@@ -48,6 +55,8 @@ export interface TrainerConfig {
   metars?: Record<string, { raw: string; tokens: [string, string][]; verdict: string }[]>;
   lessons?: Record<string, { id: string; topic: string; title: string; minutes: number; body: string[]; traps: string[] }[]>;
   chartImage?: any;
+  /** Sectional images per region (see CHART_REGIONS). Falls back to chartImage. */
+  chartImages?: Record<string, any>;
   chartEdition?: string;
   explainTemplate?: (q: Question, lang: string) => { explanation: string; translation: string; keyword: string } | null;
   // Killer feature (free acquisition hook, audit 2026-12-21): UAGPrep gets
@@ -92,6 +101,15 @@ const EN_FALLBACK: Record<string, string> = {
   examInfo: "", freeTier: "Free tier", proFeatures: "Pro unlocks everything", previewNote: "Preview unlock (test build only — real purchase via the App Store / Google Play in the released app).",
 };
 
+/** Sectional chart regions (labels are place names — same in EN/ES/DE). */
+const CHART_REGIONS = [
+  { id: "chicago", label: "Chicago" },
+  { id: "denver", label: "Denver" },
+  { id: "newyork", label: "New York" },
+  { id: "losangeles", label: "Los Angeles" },
+  { id: "dallas", label: "Dallas–Fort Worth" },
+];
+
 export function Trainer({ config }: { config: TrainerConfig }) {
   const store = useMemo(() => new Store(config.storageKey), [config.storageKey]);
   const [state, setState] = useState<AppState>(emptyState());
@@ -103,6 +121,16 @@ export function Trainer({ config }: { config: TrainerConfig }) {
   const [entitled, setEntitled] = useState(false);
   const [preview, setPreview] = useState(false);
   const [purchasesReady, setPurchasesReady] = useState(false);
+  /** 5-device limit: true when this device is NOT on the list and 5 already are. */
+  const [deviceLimitReached, setDeviceLimitReached] = useState(false);
+  const [devices, setDevices] = useState<RegisteredDevice[]>([]);
+  const [thisDeviceId, setThisDeviceId] = useState("");
+  /** Real store price of the lifetime package, when RevenueCat is set up. */
+  const [priceString, setPriceString] = useState("");
+  const [purchaseBusy, setPurchaseBusy] = useState(false);
+  const [savedVoucher, setSavedVoucher] = useState<string | null>(null);
+  /** Selected sectional region (Chart tab + chart questions). */
+  const [chartRegion, setChartRegion] = useState("chicago");
   const [search, setSearch] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
@@ -121,7 +149,14 @@ export function Trainer({ config }: { config: TrainerConfig }) {
   // raw keys like "loading" in a few places for exactly this reason.
   const LF = (k: string, fb: string) => labels[k] ?? EN_FALLBACK[k] ?? fb;
   const rtl = config.languages.find((l) => l.code === lang)?.rtl ?? false;
-  const isPro = entitled || preview;
+  // Full app = RevenueCat "uagprep_lifetime" entitlement OR the
+  // clearly-labelled preview unlock — AND, for the paid path, this
+  // device must be within the 5-device limit. The preview unlock
+  // bypasses the device limit (test builds only). The device list is
+  // stored on this device only until the server exists — see
+  // deviceLimit.ts. Do not claim cross-device enforcement yet.
+  const isPro = preview || (entitled && !deviceLimitReached);
+  const selectedChartImage = config.chartImages?.[chartRegion] ?? config.chartImage;
 
   useEffect(() => {
     (async () => {
@@ -139,6 +174,20 @@ export function Trainer({ config }: { config: TrainerConfig }) {
         const ent = await checkEntitlement(config.entitlementId);
         setEntitled(ent.entitled);
         setPurchasesReady(ent.configured);
+        // 5-device limit: only the paid path registers a device. When
+        // the limit is reached this device stays locked until an old
+        // device is removed in Settings (see the Devices section below).
+        if (ent.entitled) {
+          const check = await registerDevice();
+          setDevices(check.devices);
+          setThisDeviceId(check.thisDeviceId);
+          setDeviceLimitReached(!check.allowed);
+        } else {
+          setDevices(await getRegisteredDevices());
+        }
+        const offering = await getLifetimeOffering(config.entitlementId);
+        if (offering?.priceString) setPriceString(offering.priceString);
+        setSavedVoucher(await getVoucherCode());
       } catch {
         // Start clean rather than stuck: empty state + defaults.
       } finally {
@@ -152,6 +201,71 @@ export function Trainer({ config }: { config: TrainerConfig }) {
     setState(next);
     await store.save(next);
   }
+
+  /** After a confirmed purchase/restore: register this device (5-device limit). */
+  async function afterUnlocked() {
+    const check = await registerDevice();
+    setDevices(check.devices);
+    setThisDeviceId(check.thisDeviceId);
+    setDeviceLimitReached(!check.allowed);
+  }
+
+  /** Buy: never silent — a failure shows its plain-language error in the notice banner. */
+  async function runPurchase() {
+    setPurchaseBusy(true);
+    try {
+      const result = await purchasePackage(config.entitlementId);
+      if (result.ok) {
+        setEntitled(true);
+        await afterUnlocked();
+      } else if (result.error) {
+        setNotice(result.error);
+      }
+    } finally {
+      setPurchaseBusy(false);
+    }
+  }
+
+  /** Restore: never silent — "no past purchase" is shown, not swallowed. */
+  async function runRestore() {
+    setPurchaseBusy(true);
+    try {
+      const result = await restorePurchases(config.entitlementId);
+      if (result.ok) {
+        setEntitled(true);
+        await afterUnlocked();
+      } else if (result.error) {
+        setNotice(result.error);
+      }
+    } finally {
+      setPurchaseBusy(false);
+    }
+  }
+
+  /** Registered-devices list for Settings (shown when Pro, or when the limit is hit). */
+  const devicesBlock =
+    devices.length > 0 ? (
+      <View>
+        <Text style={[styles.section, { marginTop: 16 }]}>{LF("yourDevices", "Your devices")} ({devices.length}/{MAX_DEVICES})</Text>
+        <Text style={styles.dim}>{LF("devicesHint", "One purchase works on up to 5 devices. Remove an old device to free a slot — for example when you get a new phone.")}</Text>
+        {devices.map((d) => (
+          <View key={d.id} style={[styles.card, { backgroundColor: config.surface2, borderColor: config.border, marginTop: 8 }]}>
+            <Text style={styles.cardTitle}>{deviceLabel(d, thisDeviceId)}</Text>
+            <Pressable
+              style={[styles.secondary, { marginTop: 6 }]}
+              onPress={async () => {
+                const next = await removeDevice(d.id);
+                setDevices(next);
+                // If a slot freed up, try registering this device again.
+                if (deviceLimitReached) await afterUnlocked();
+              }}
+            >
+              <Text style={styles.secondaryText}>{LF("removeDevice", "Remove this device")}</Text>
+            </Pressable>
+          </View>
+        ))}
+      </View>
+    ) : null;
 
   const progress = state.progress;
   const seen = Object.keys(progress).length;
@@ -274,7 +388,7 @@ export function Trainer({ config }: { config: TrainerConfig }) {
           accent={config.accent}
           labels={labels}
           explain={config.explainTemplate ? (q) => config.explainTemplate!(config.bank.find((b) => b.id === q.id)!, lang) : undefined}
-          renderExtra={config.chartImage && session.questions[0]?.chart ? () => <Image source={config.chartImage} style={styles.chartImg} resizeMode="contain" /> : undefined}
+          renderExtra={selectedChartImage && session.questions[0]?.chart ? () => <Image source={selectedChartImage} style={styles.chartImg} resizeMode="contain" /> : undefined}
           onFinish={(r) => finishQuiz(r, session.questions)}
           onExit={() => setSession(null)}
         />
@@ -404,6 +518,11 @@ export function Trainer({ config }: { config: TrainerConfig }) {
             <Pressable style={[styles.secondary, { borderColor: config.accent }]} onPress={() => startQuiz("mock", L("mock"), config.bank)}>
               <Text style={[styles.secondaryText, { color: config.accent }]}>{L("mockStart")} · {config.examCount} {LF("questions", "questions")} · {config.examMinutes} min</Text>
             </Pressable>
+            {labels.psiNote ? (
+              <View style={styles.psiNote}>
+                <Text style={styles.psiNoteText}>{labels.psiNote}</Text>
+              </View>
+            ) : null}
             {config.killer ? (
               <Pressable style={[styles.killerCard, { backgroundColor: config.accent }]} onPress={() => setTab("killer")}>
                 <Text style={styles.killerIcon}>{config.killer.icon}</Text>
@@ -489,19 +608,28 @@ export function Trainer({ config }: { config: TrainerConfig }) {
           <View>
             <Text style={styles.hero}>{L("chartTrainer")}</Text>
             <Text style={[styles.dim, { fontSize: 15, lineHeight: 22, marginBottom: 12 }]}>{LF("chartSub", "Tap the real sectional chart, learn the airspace, then test yourself.")}</Text>
+            <Text style={styles.section}>{LF("chartRegion", "Sectional region")}</Text>
+            <View style={styles.pills}>
+              {CHART_REGIONS.map((r) => (
+                <Pressable key={r.id} onPress={() => setChartRegion(r.id)} style={[styles.pill, chartRegion === r.id && { backgroundColor: config.accent, borderColor: config.accent }]}>
+                  <Text style={[styles.pillText, chartRegion === r.id && { color: "#fff" }]}>{r.label}</Text>
+                </Pressable>
+              ))}
+            </View>
             <Pressable style={[styles.primary, { backgroundColor: config.accent }]} onPress={startGauntlet}>
               <Text style={styles.primaryText}>{LF("gauntlet", "✈  Chart gauntlet · 15 questions")}</Text>
             </Pressable>
-            {config.chartImage ? <Image source={config.chartImage} style={styles.chartImg} resizeMode="contain" /> : null}
-            {config.chartEdition ? <Text style={styles.dim}>{config.chartEdition}</Text> : null}
+            {selectedChartImage ? <Image source={selectedChartImage} style={styles.chartImg} resizeMode="contain" /> : null}
+            {chartRegion === "chicago" && config.chartEdition ? <Text style={styles.dim}>{config.chartEdition}</Text> : null}
             <Text style={styles.dim}>{LF("notForNav", "For training only — NOT FOR NAVIGATION.")}</Text>
-            {(config.chartSpots[lang] ?? config.chartSpots.en ?? []).map((s) => (
+            {chartRegion !== "chicago" ? <Text style={styles.dim}>{LF("chartSpotsChicagoOnly", "Chart spots are shown for Chicago for now — other regions show the sectional image only.")}</Text> : null}
+            {chartRegion === "chicago" ? (config.chartSpots[lang] ?? config.chartSpots.en ?? []).map((s) => (
               <View key={s.id} style={[styles.card, { backgroundColor: config.surface, borderColor: config.border }]}>
                 <Text style={styles.cardTitle}>{s.label} — {s.title}</Text>
                 <Text style={styles.body}>{s.detail}</Text>
                 <Text style={styles.trap}>{s.rule}</Text>
               </View>
-            ))}
+            )) : null}
             <Text style={styles.section}>{L("legend")}</Text>
             {(config.legend?.[lang] ?? config.legend?.en ?? []).map((it, i) => (
               <View key={i} style={[styles.card, { backgroundColor: config.surface, borderColor: config.border }]}>
@@ -621,17 +749,37 @@ export function Trainer({ config }: { config: TrainerConfig }) {
             ) : null}
             <Text style={styles.section}>{isPro ? L("pro") : L("free")}</Text>
             <View style={[styles.card, { backgroundColor: config.surface, borderColor: config.border }]}>
-              <Text style={styles.cardTitle}>{config.priceLabel}</Text>
-              <Text style={styles.dim}>{L("proFeatures")}</Text>
-              {purchasesReady ? (
-                <Pressable style={[styles.primary, { backgroundColor: config.accent, marginTop: 12 }]} onPress={async () => { const ok = await purchasePackage(config.entitlementId); if (ok) setEntitled(true); }}>
-                  <Text style={styles.primaryText}>{L("unlock")}</Text>
-                </Pressable>
+              {isPro ? (
+                <View>
+                  <Text style={styles.cardTitle}>✓ {L("pro")}</Text>
+                  <Text style={styles.dim}>{L("proFeatures")}</Text>
+                  <Pressable style={[styles.primary, { backgroundColor: config.accent, marginTop: 12 }]} onPress={runRestore}>
+                    <Text style={styles.primaryText}>{LF("restorePurchase", "Restore purchase")}</Text>
+                  </Pressable>
+                  {devicesBlock}
+                </View>
               ) : (
+                <Paywall
+                  lang={lang}
+                  priceString={priceString || config.priceLabel}
+                  launchPriceLabel={config.launchPriceLabel}
+                  features={[L("proSets"), L("proMocks")]}
+                  accent={config.accent}
+                  purchasesReady={purchasesReady}
+                  busy={purchaseBusy}
+                  onPurchase={runPurchase}
+                  onRestore={runRestore}
+                  onVoucher={async (code) => { const clean = await saveVoucherCode(code); setSavedVoucher(clean || null); }}
+                  savedVoucher={savedVoucher}
+                  deviceLimitReached={deviceLimitReached}
+                />
+              )}
+              {!isPro && deviceLimitReached ? devicesBlock : null}
+              {!purchasesReady && !isPro ? (
                 <Pressable style={[styles.primary, { backgroundColor: config.accent, marginTop: 12 }]} onPress={async () => { const n = { ...state, settings: { ...state.settings, previewUnlocked: !preview } }; setPreview(!preview); await persist(n); }}>
                   <Text style={styles.primaryText}>{preview ? "✓ Preview unlocked" : `${L("unlock")} (preview)`}</Text>
                 </Pressable>
-              )}
+              ) : null}
               <Text style={[styles.dim, { marginTop: 8 }]}>{L("previewNote")}</Text>
             </View>
             <Text style={styles.section}>{L("reset")}</Text>
@@ -676,6 +824,8 @@ const styles = StyleSheet.create({
   streakText: { fontSize: 13, fontWeight: "800", color: "#92400e" },
   notice: { marginHorizontal: 16, marginBottom: 8, backgroundColor: "#fef3c7", borderRadius: 12, padding: 12 },
   noticeText: { fontSize: 14, lineHeight: 20, color: "#92400e" },
+  psiNote: { marginTop: 12, backgroundColor: "#fef3c7", borderRadius: 12, padding: 12 },
+  psiNoteText: { fontSize: 14, lineHeight: 20, color: "#92400e" },
   kicker: { fontSize: 12, fontWeight: "800", textTransform: "uppercase", letterSpacing: 1 },
   killerCard: { borderRadius: 16, padding: 16, marginBottom: 12, marginTop: 12, shadowColor: "#000", shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
   killerIcon: { fontSize: 28 },

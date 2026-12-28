@@ -19,6 +19,9 @@ import { BANK_TARGET, FREE_QUESTIONS, QUESTIONS, TOPICS, TOPIC_WEIGHT, buildMock
 import { LANGS, TOPIC_LABELS, UI, chartSpotsFor, legendFor, lessonsFor, metarsFor, type Lang } from "./data/content";
 import chicagoExcerpt from "./assets/chicago-sectional-excerpt.jpg";
 import denverExcerpt from "./assets/denver-sectional-excerpt.jpg";
+import newyorkExcerpt from "./assets/newyork-sectional-excerpt.jpg";
+import losangelesExcerpt from "./assets/losangeles-sectional-excerpt.jpg";
+import dallasExcerpt from "./assets/dallas-sectional-excerpt.jpg";
 import FlyHere from "./FlyHere";
 import logo from "./assets/logo.webp";
 
@@ -260,6 +263,11 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
   startMock: () => void; startDiagnostic: () => void; startChartGauntlet: () => void; startDue: () => void; drillWeak: () => void;
 }) {
   const L = (en: string, es: string, de: string) => (lang === "es" ? es : lang === "de" ? de : en);
+  // Voucher (launch code FLY5, $5 off the $19.99 full price). Saved locally
+  // like BuergerPass; it only changes the price shown, never unlocks Pro.
+  const [voucherCode, setVoucherCode] = useState(() => { try { return localStorage.getItem("part107-voucher-code") ?? ""; } catch { return ""; } });
+  const [voucherMsg, setVoucherMsg] = useState("");
+  const [voucherOk, setVoucherOk] = useState(() => { try { return localStorage.getItem("part107-voucher-code") === "FLY5"; } catch { return false; } });
   const steps = [
     { n: "1", title: L("Take the free test", "Haz la prueba gratis", "Kostenlosen Test machen"), body: L("10 questions, graded on the spot. No account, no email.", "10 preguntas, corregidas al momento. Sin cuenta ni correo.", "10 Fragen, sofort korrigiert. Kein Konto, keine E-Mail.") },
     { n: "2", title: L("Learn to read any chart", "Aprende a leer cualquier carta", "Lerne, jede Karte zu lesen"), body: L("Tap the sectional, learn floors, ceilings, CTAF and LAANC — on current FAA charts, not memorised figures.", "Toca la carta seccional y aprende suelos, techos, CTAF y LAANC — con cartas FAA actuales.", "Tippe auf die Sectional und lerne Böden, Decken, CTAF und LAANC — mit aktuellen FAA-Karten.") },
@@ -275,7 +283,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
     { icon: "📍", title: L("Can I fly here?", "¿Puedo volar aquí?", "Darf ich hier fliegen?"), body: L("Pick a place and get one plain answer — GO, NEED PERMISSION or NO-GO — with airspace, max altitude and a button to get permission. Free, no account.", "Elige un lugar y obtén una respuesta clara: SÍ, PERMISO o NO, con espacio aéreo, altura máxima y un botón para conseguir el permiso. Gratis, sin cuenta.", "Wähle einen Ort und erhalte eine klare Antwort – JA, GENEHMIGUNG oder NEIN – mit Luftraum, Max-Höhe und einem Knopf für die Genehmigung. Kostenlos, ohne Konto.") },
   ];
   const faqs: [string, string][] = [
-    [L("What is the real test like?", "¿Cómo es el examen real?", "Wie läuft die echte Prüfung?"), L("60 scored questions (plus 5 unscored), 3 choices each, 120 minutes, 70% to pass — 42 of 60. It costs about $175 at a PSI test centre, in person. If you fail, you can retake after 14 days. Note: PSI is moving to a new Test Taker Portal on 26 Jan 2027 — no booking or testing 23–25 Jan 2027, so book around those dates.", "60 preguntas puntuadas (más 5 sin puntuar), 3 opciones, 120 minutos, 70 % para aprobar: 42 de 60. Cuesta unos $175 en un centro PSI. Si suspendes, puedes repetir a los 14 días. Nota: PSI cambia a un nuevo Portal del Candidato el 26 ene 2027: sin reservas ni exámenes del 23 al 25 ene 2027, reserva fuera de esas fechas.", "60 gewertete Fragen (plus 5 ungewertete), 3 Antworten, 120 Minuten, 70 % zum Bestehen — 42 von 60. Kosten ca. 175 $ bei einem PSI-Testcenter. Bei Nichtbestehen: Wiederholung nach 14 Tagen. Hinweis: PSI wechselt am 26. Jan. 2027 auf ein neues Test-Taker-Portal – keine Buchung oder Prüfung vom 23. bis 25. Jan. 2027, also um diese Daten herum buchen.")],
+    [L("What is the real test like?", "¿Cómo es el examen real?", "Wie läuft die echte Prüfung?"), L("60 scored questions (plus 5 unscored), 3 choices each, 120 minutes, 70% to pass — 42 of 60. It costs about $175 at a PSI test centre, in person. If you fail, you can retake after 14 days. Note: PSI is moving to a new Test Taker Portal on 26 Jan 2027 — no booking or testing 23–25 Jan 2027, so book by 22 Jan or from 26 Jan.", "60 preguntas puntuadas (más 5 sin puntuar), 3 opciones, 120 minutos, 70 % para aprobar: 42 de 60. Cuesta unos $175 en un centro PSI. Si suspendes, puedes repetir a los 14 días. Nota: PSI cambia a un nuevo Portal del Candidato el 26 ene 2027: sin reservas ni exámenes del 23 al 25 ene 2027, reserva antes del 22 ene o a partir del 26 ene.", "60 gewertete Fragen (plus 5 ungewertete), 3 Antworten, 120 Minuten, 70 % zum Bestehen — 42 von 60. Kosten ca. 175 $ bei einem PSI-Testcenter. Bei Nichtbestehen: Wiederholung nach 14 Tagen. Hinweis: PSI wechselt am 26. Jan. 2027 auf ein neues Test-Taker-Portal – keine Buchung oder Prüfung vom 23. bis 25. Jan. 2027, also bis 22. Jan. oder ab 26. Jan. buchen.")],
     [L("What is the pass guarantee?", "¿Qué es la garantía de aprobado?", "Was ist die Bestehensgarantie?"), L("Finish all 600 questions, score 85% or more on two timed mocks, and if you still don't pass the real test within 60 days, Pro is refunded. Full terms will be published with the store launch — no payment is taken on this website yet, so the guarantee applies to store purchases.", "Completa las 600 preguntas, saca 85 % o más en dos exámenes cronometrados y, si aun así no apruebas el examen real en 60 días, se reembolsa Pro. Los términos completos se publicarán con el lanzamiento en tienda; en esta web aún no se cobra nada, así que la garantía aplica a las compras de la tienda.", "Alle 600 Fragen bearbeiten, in zwei Probeprüfungen mit Zeitlimit 85 % oder mehr erreichen und, wenn du die echte Prüfung trotzdem nicht innerhalb von 60 Tagen bestehst, wird Pro erstattet. Die vollständigen Bedingungen erscheinen mit dem Store-Launch – auf dieser Website wird noch nichts bezahlt, die Garantie gilt also für Store-Käufe.")],
     [L("Why charts first?", "¿Por qué cartas primero?", "Warum Karten zuerst?"), L("Since 26 October 2026 the FAA asks chart questions from current sectional charts that are not in the study supplement. Memorising old figures is no longer enough — you have to read any chart, cold.", "Desde el 26 de octubre de 2026 la FAA usa cartas seccionales actuales que no están en el suplemento. Memorizar figuras antiguas ya no basta.", "Seit dem 26. Oktober 2026 stellt die FAA Chart-Fragen aus aktuellen Sectional-Karten, die nicht im Supplement stehen. Alte Figuren auswendig zu lernen reicht nicht mehr.")],
     [L("Are these the actual test questions?", "¿Son las preguntas reales del examen?", "Sind das die echten Prüfungsfragen?"), L("No — and anyone selling “actual questions” is selling you a problem. Every question here is original, written for this app, with a cited rule so you learn the reasoning, not the answer letter.", "No, y quien venda “preguntas reales” te está vendiendo un problema. Todas las preguntas aquí son originales, con su regla citada.", "Nein — und wer „echte Fragen“ verkauft, verkauft dir ein Problem. Alle Fragen hier sind eigens geschrieben, mit zitierter Regel.")],
@@ -320,6 +328,12 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
             </div>
           </div>
         </div>
+      </section>
+
+      {/* PSI booking pause — where a learner planning a test sees it */}
+      <section className="rounded-3xl border-2 border-amber-400 bg-amber-50 p-6">
+        <p className="text-lg font-extrabold">{L("Planning your test? Read this first", "¿Planeas tu examen? Lee esto primero", "Prüfung geplant? Erst das lesen")}</p>
+        <p className="mt-1.5 leading-relaxed text-[15px]">{L("No FAA knowledge tests 23–25 Jan 2027. Book by 22 Jan or from 26 Jan — PSI's new Test Taker Portal launches 26 Jan 2027.", "No hay exámenes de conocimientos FAA del 23 al 25 ene 2027. Reserva antes del 22 ene o a partir del 26 ene: el nuevo Portal del Candidato de PSI se lanza el 26 ene 2027.", "Vom 23. bis 25. Jan. 2027 gibt es keine FAA-Wissensprüfungen. Buche bis 22. Jan. oder ab 26. Jan. — das neue PSI-Test-Taker-Portal startet am 26. Jan. 2027.")}</p>
       </section>
 
       {/* Can I Fly Here? — free killer feature */}
@@ -409,7 +423,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
           </div>
           <div className="rounded-3xl bg-white p-6 text-[var(--text)] shadow-xl">
             <p className="font-extrabold">{t.proLine}</p>
-            <p className="mono mt-1 text-3xl font-semibold">$19.99 <span className="text-base text-[var(--dim)] line-through">$24.99</span> <span className="text-sm font-bold text-[var(--accent)]">{L("launch price", "precio de lanzamiento", "Einführungspreis")}</span></p>
+            <p className="mono mt-1 text-3xl font-semibold">$14.99 <span className="text-base text-[var(--dim)] line-through">$19.99</span> <span className="text-sm font-bold text-[var(--accent)]">{L("launch price · until 23 Mar 2027", "precio de lanzamiento · hasta el 23 mar 2027", "Einführungspreis · bis 23. März 2027")}</span></p>
             <p className="mt-1 text-sm text-[var(--dim)]">{L("One-time payment · No subscription · Yours until you pass", "Pago único · Sin suscripción · Tuyo hasta aprobar", "Einmalzahlung · Kein Abo · Deins bis zum Bestehen")}</p>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
               <li>{fmt(t.proAll, { n: QUESTIONS.length })}</li>
@@ -418,8 +432,41 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
               <li>{t.proRetake}</li>
             </ul>
             <button type="button" onClick={() => setPro(true)} className="mt-5 w-full rounded-full bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)]">
-              {pro ? t.proActive : `${t.unlockPro} — $19.99`}
+              {pro ? t.proActive : `${t.unlockPro} — $14.99`}
             </button>
+            {/* Voucher — launch code FLY5: $5 off the $19.99 full price (= $14.99). Checks the code only; never unlocks Pro and no payment is taken here (preview). */}
+            <div className="mt-4 border-t border-[var(--border)] pt-4">
+              <p className="text-sm font-extrabold">{L("Have a voucher code?", "¿Tienes un código de vale?", "Hast du einen Gutscheincode?")}</p>
+              <div className="mt-2 flex gap-2">
+                <input
+                  type="text"
+                  value={voucherCode}
+                  onChange={(e) => setVoucherCode(e.target.value)}
+                  placeholder={L("Enter code", "Escribe el código", "Code eingeben")}
+                  aria-label={L("Voucher code", "Código de vale", "Gutscheincode")}
+                  className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold uppercase"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const clean = voucherCode.trim().toUpperCase();
+                    if (clean === "FLY5") {
+                      setVoucherOk(true);
+                      try { localStorage.setItem("part107-voucher-code", clean); } catch { /* storage unavailable: code still applies for this visit */ }
+                      setVoucherMsg(L("Code accepted — $5 off the $19.99 full price, so you pay $14.99.", "Código aceptado: $5 menos sobre el precio completo de $19,99, así que pagas $14,99.", "Code akzeptiert — $5 Rabatt auf den vollen Preis von $19,99, du zahlst also $14,99."));
+                    } else {
+                      setVoucherOk(false);
+                      setVoucherMsg(L("That code doesn't work. Check the spelling and try again — or continue at the launch price of $14.99.", "Ese código no funciona. Revisa la ortografía e inténtalo de nuevo, o sigue con el precio de lanzamiento de $14,99.", "Dieser Code funktioniert nicht. Prüfe die Schreibweise und versuche es erneut — oder fahre mit dem Einführungspreis von $14,99 fort."));
+                    }
+                  }}
+                  className="shrink-0 rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-bold"
+                >
+                  {L("Apply code", "Aplicar código", "Code einlösen")}
+                </button>
+              </div>
+              {voucherMsg ? <p className={`mt-2 text-sm ${voucherOk ? "font-bold text-[var(--accent)]" : ""}`}>{voucherMsg}</p> : null}
+              <p className="mt-2 text-xs text-[var(--dim)]">{L("Store promo codes are redeemed in the App Store or Play Store, not here. This code only changes the price shown — it never unlocks Pro by itself, and no payment is taken on this website yet.", "Los códigos promocionales de la tienda se canjean en el App Store o Play Store, no aquí. Este código solo cambia el precio mostrado: nunca desbloquea Pro por sí solo, y en esta web aún no se cobra nada.", "Store-Gutscheincodes werden im App Store oder Play Store eingelöst, nicht hier. Dieser Code ändert nur den angezeigten Preis — er schaltet Pro nie allein frei, und auf dieser Website wird noch nichts bezahlt.")}</p>
+            </div>
             <p className="mt-2 text-center text-xs text-[var(--dim)]">{t.previewNote}</p>
           </div>
         </div>
@@ -667,8 +714,63 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
       detail: L("The thin magenta circle is the 30 NM Mode C veil around Denver Class B. It is a manned-aircraft transponder rule, not a drone authorisation — but it marks the busy terminal area. Stay alert for traffic.", "El círculo magenta fino es el velo Mode C de 30 NM alrededor de la Clase B de Denver. Es una regla de transpondedor para aviones tripulados, no una autorización de dron — pero marca la zona terminal congestionada. Mantente alerta.", "Der dünne magenta Kreis ist der 30-NM-Mode-C-Schleier um Denver Klasse B. Das ist eine Transponder-Regel für bemannte Flugzeuge, keine Drohnen-Genehmigung – markiert aber das belebte Terminalgebiet. Wachsam bleiben."),
       rule: L("The veil is not a drone rule — the airspace underneath it is what matters.", "El velo no es una regla de dron: importa el espacio aéreo debajo.", "Der Schleier ist keine Drohnenregel – der Luftraum darunter zählt.") },
   ];
-  const [region, setRegion] = useState<"metro" | "desert" | "denver">("metro");
-  const SPOTS = region === "desert" ? DESERT_SPOTS : region === "denver" ? DENVER_SPOTS : CHART_SPOTS;
+  const [region, setRegion] = useState<"metro" | "desert" | "denver" | "newyork" | "losangeles" | "dallas">("metro");
+  // Three more real regions, all cropped Dec 28, 2026 from the official FAA
+  // sectionals, edition effective 24 Dec 2026 (next 18 Feb 2027). New York:
+  // Newark Class B + Allentown Class C. Los Angeles: LAX Class B + Burbank
+  // Class C + Special Flight Rules Area. Dallas–Fort Worth: DFW Class B.
+  const NEWYORK_SPOTS = [
+    { id: "ny-b", label: "B", x: 75, y: 58, title: L("Newark (EWR) — Class B", "Newark (EWR) — Clase B", "Newark (EWR) — Klasse B"),
+      detail: L("The solid blue rings and yellow fill around Newark are Class B, 70/30 in the inner ring: surface to 7,000 ft MSL, shelf floor 3,000 ft MSL. New York's Class B is one of the busiest in the country — the grid here is mostly 0 ft.", "Los anillos azules sólidos y el relleno amarillo de Newark son Clase B, 70/30 en el anillo interior: superficie a 7.000 ft MSL, suelo de la capa a 3.000 ft MSL. La Clase B de Nueva York es de las más concurridas: la cuadrícula aquí suele ser 0 ft.", "Die blauen Ringe und gelbe Fläche um Newark sind Klasse B, 70/30 im Innenring: Boden bis 7.000 ft MSL, Schichtboden 3.000 ft MSL. New Yorks Klasse B gehört zu den belebtesten – das Raster ist hier meist 0 ft."),
+      rule: L("LAANC authorisation required — check the grid height; the core grid is often 0 ft.", "Se requiere autorización LAANC: comprueba la altura de la cuadrícula; el núcleo suele ser 0 ft.", "LAANC-Genehmigung erforderlich – Rasterhöhe prüfen; im Kern oft 0 ft.") },
+    { id: "ny-c", label: "C", x: 6, y: 60, title: L("Allentown (ABE) — Class C", "Allentown (ABE) — Clase C", "Allentown (ABE) — Klasse C"),
+      detail: L("Solid magenta rings: Allentown Class C, surface to about 4,500 ft MSL in the core. Class C always needs authorisation, at any altitude — even 10 ft above the ground.", "Anillos magenta sólidos: Clase C de Allentown, superficie a unos 4.500 ft MSL en el núcleo. La Clase C siempre necesita autorización, a cualquier altura, incluso a 10 ft del suelo.", "Magenta-Ringe: Allentown Klasse C, Boden bis ca. 4.500 ft MSL im Kern. Klasse C braucht immer eine Genehmigung, in jeder Höhe – selbst 10 ft über dem Boden."),
+      rule: L("LAANC authorisation required in Class C, at any altitude.", "Autorización LAANC obligatoria en Clase C, a cualquier altura.", "LAANC-Genehmigung in Klasse C bei jeder Höhe erforderlich.") },
+    { id: "ny-t", label: "T", x: 82, y: 42, title: L("Teterboro (TEB) — towered, under Class B", "Teterboro (TEB) — con torre, bajo Clase B", "Teterboro (TEB) – mit Turm, unter Klasse B"),
+      detail: L("Teterboro is a busy towered reliever airport for New York, sitting under the Class B shelves. A tower does not mean Class D here — the airspace above you is Class B, so the Class B rule wins.", "Teterboro es un aeropuerto con torre muy concurrido junto a Nueva York, bajo las capas de la Clase B. Que tenga torre no significa Clase D: el espacio aéreo encima es Clase B, y manda la regla de Clase B.", "Teterboro ist ein belebter Tower-Flughafen bei New York, unter den Klasse-B-Schichten. Ein Turm bedeutet hier nicht Klasse D – der Luftraum darüber ist Klasse B, also gilt die Klasse-B-Regel."),
+      rule: L("Read the top layer: when airspaces overlap, the most restrictive one controls your flight.", "Lee la capa superior: cuando se solapan, manda el espacio más restrictivo.", "Die oberste Ebene lesen: Bei Überlappung gilt der restriktivste Luftraum.") },
+    { id: "ny-m", label: "M", x: 50, y: 26, title: L("MEF 22 — terrain is low here", "MEF 22 — el terreno es bajo aquí", "MEF 22 – das Gelände ist hier niedrig"),
+      detail: L("The big '22' is the Maximum Elevation Figure: the highest terrain or obstruction in this quadrant is at or below 2,200 ft MSL. Compare it with Denver's MEF 98 — same rule, very different ground.", "El '22' grande es la MEF: el punto más alto del cuadrante está a 2.200 ft MSL o menos. Compárala con la MEF 98 de Denver: la misma regla, un suelo muy distinto.", "Die große '22' ist die MEF: Der höchste Punkt im Quadranten liegt bei höchstens 2.200 ft MSL. Vergleiche sie mit Denvers MEF 98 – gleiche Regel, ganz anderes Gelände."),
+      rule: L("Always add ground elevation: AGL ≠ MSL.", "Suma siempre la elevación del suelo: AGL ≠ MSL.", "Immer Bodenhöhe addieren: AGL ≠ MSL.") },
+    { id: "ny-h", label: "H", x: 96, y: 40, title: L("Hudson River — the corridor", "Río Hudson — el corredor", "Hudson River – der Korridor"),
+      detail: L("The Hudson River runs down the right edge of this crop. Manned traffic uses the Hudson River corridor at low altitude — a drone pilot near the river must expect helicopters and seaplanes, low and fast.", "El río Hudson baja por el borde derecho de este fragmento. El tráfico tripulado usa el corredor del Hudson a baja altura: cerca del río espera helicópteros e hidroaviones, bajos y rápidos.", "Der Hudson River läuft am rechten Rand dieses Ausschnitts. Bemannte Flugzeuge nutzen den Hudson-Korridor in niedriger Höhe – nahe am Fluss mit Hubschraubern und Wasserflugzeugen rechnen, tief und schnell."),
+      rule: L("See and avoid: near a river corridor, keep your scan moving and your drone low.", "Ver y evitar: cerca de un corredor fluvial, escanea sin parar y vuela bajo.", "Sehen und ausweichen: In Korridornähe den Blick wandern lassen und tief fliegen.") },
+  ];
+  const LA_SPOTS = [
+    { id: "la-b", label: "B", x: 54, y: 54, title: L("Los Angeles (LAX) — Class B", "Los Ángeles (LAX) — Clase B", "Los Angeles (LAX) — Klasse B"),
+      detail: L("The solid blue rings and yellow fill around LAX are Class B, surface to 10,000 ft MSL in the core (100/SFC). The 'Examples of Class B altitudes' box at the bottom left of this crop explains how to read the two numbers.", "Los anillos azules sólidos y el relleno amarillo de LAX son Clase B, superficie a 10.000 ft MSL en el núcleo (100/SFC). El cuadro 'Ejemplos de altitudes de Clase B' abajo a la izquierda explica cómo leer los dos números.", "Die blauen Ringe und gelbe Fläche um LAX sind Klasse B, Boden bis 10.000 ft MSL im Kern (100/SFC). Der Kasten 'Beispiele für Klasse-B-Höhen' unten links erklärt, wie man die zwei Zahlen liest."),
+      rule: L("LAANC authorisation required — check the grid height; the core grid is often 0 ft.", "Se requiere autorización LAANC: comprueba la altura de la cuadrícula; el núcleo suele ser 0 ft.", "LAANC-Genehmigung erforderlich – Rasterhöhe prüfen; im Kern oft 0 ft.") },
+    { id: "la-c", label: "C", x: 59, y: 35, title: L("Burbank (BUR) — Class C", "Burbank (BUR) — Clase C", "Burbank (BUR) — Klasse C"),
+      detail: L("Solid magenta rings: Burbank Class C, surface to about 4,800 ft MSL in the core. Van Nuys, just west of it, is a separate towered airport under the same busy terminal area — read each airport's rings on their own.", "Anillos magenta sólidos: Clase C de Burbank, superficie a unos 4.800 ft MSL en el núcleo. Van Nuys, justo al oeste, es otro aeropuerto con torre en la misma zona terminal: lee los anillos de cada aeropuerto por separado.", "Magenta-Ringe: Burbank Klasse C, Boden bis ca. 4.800 ft MSL im Kern. Van Nuys, direkt westlich, ist ein eigener Tower-Flughafen im selben Terminalgebiet – die Ringe jedes Flughafens einzeln lesen."),
+      rule: L("LAANC authorisation required in Class C, at any altitude.", "Autorización LAANC obligatoria en Clase C, a cualquier altura.", "LAANC-Genehmigung in Klasse C bei jeder Höhe erforderlich.") },
+    { id: "la-s", label: "S", x: 31, y: 58, title: L("Special Flight Rules Area", "Zona de reglas especiales de vuelo", "Special-Flight-Rules-Gebiet"),
+      detail: L("The boxed note marks the Los Angeles Special Flight Rules Area (SFRA), 3,500–4,500 ft MSL, for VFR traffic crossing the basin. It is a manned-aircraft routing rule — it does not authorise drones, and it does not change the Class B underneath it.", "El cuadro marca la Zona de Reglas Especiales de Vuelo (SFRA) de Los Ángeles, 3.500–4.500 ft MSL, para el tráfico VFR que cruza la cuenca. Es una regla de ruta para aviones tripulados: no autoriza drones ni cambia la Clase B de debajo.", "Der Kasten markiert das Los-Angeles-SFRA, 3.500–4.500 ft MSL, für VFR-Verkehr über das Becken. Das ist eine Routenregel für bemannte Flugzeuge – sie genehmigt keine Drohnen und ändert die Klasse B darunter nicht."),
+      rule: L("A special rule for manned aircraft is not a drone permission — the airspace rule still applies.", "Una regla especial para aviones tripulados no es un permiso de dron: la regla del espacio aéreo sigue valiendo.", "Eine Sonderregel für bemannte Flugzeuge ist keine Drohnengenehmigung – die Luftraumregel gilt weiter.") },
+    { id: "la-l", label: "L", x: 80, y: 76, title: L("Long Beach (LGB) — Class D under Class B", "Long Beach (LGB) — Clase D bajo Clase B", "Long Beach (LGB) – Klasse D unter Klasse B"),
+      detail: L("Long Beach is a towered airport (dashed blue Class D circle) sitting under the LAX Class B shelves. Two layers again: the Class D needs authorisation, and the Class B shelf above it is a separate, stricter layer.", "Long Beach es un aeropuerto con torre (círculo Clase D azul discontinuo) bajo las capas de la Clase B de LAX. Dos capas otra vez: la Clase D necesita autorización, y la capa Clase B encima es aparte y más estricta.", "Long Beach ist ein Tower-Flughafen (gestrichelter blauer Klasse-D-Kreis) unter den LAX-Klasse-B-Schichten. Wieder zwei Ebenen: Klasse D braucht Genehmigung, die Klasse-B-Schicht darüber ist eine eigene, strengere Ebene."),
+      rule: L("Read both layers: Class D below, Class B shelf above.", "Lee ambas capas: Clase D abajo, capa Clase B arriba.", "Beide Ebenen lesen: Klasse D unten, Klasse-B-Schicht oben.") },
+    { id: "la-e", label: "E", x: 21, y: 86, title: L("Class B altitude examples", "Ejemplos de altitudes de Clase B", "Beispiele für Klasse-B-Höhen"),
+      detail: L("This box teaches the chart's own shorthand: '70' over a line means the Class B ceiling is 7,000 ft MSL; '30' under a line means the floor is 3,000 ft MSL. Once you can read this box, you can read every Class B on every sectional.", "Este cuadro enseña la abreviatura de la propia carta: '70' sobre una línea significa techo de Clase B a 7.000 ft MSL; '30' bajo una línea significa suelo a 3.000 ft MSL. Si lees este cuadro, lees cualquier Clase B de cualquier seccional.", "Dieser Kasten erklärt die Kurzschrift der Karte: '70' über einer Linie heißt Klasse-B-Decke 7.000 ft MSL; '30' unter einer Linie heißt Boden 3.000 ft MSL. Wer diesen Kasten liest, liest jede Klasse B auf jeder Sectional."),
+      rule: L("Top number = ceiling, bottom number = floor — in hundreds of feet MSL.", "Número de arriba = techo, de abajo = suelo, en cientos de pies MSL.", "Obere Zahl = Decke, untere Zahl = Boden – in Hunderten Fuß MSL.") },
+  ];
+  const DALLAS_SPOTS = [
+    { id: "dfw-b", label: "B", x: 70, y: 40, title: L("Dallas–Fort Worth (DFW) — Class B", "Dallas–Fort Worth (DFW) — Clase B", "Dallas–Fort Worth (DFW) — Klasse B"),
+      detail: L("The solid blue rings and yellow fill are DFW Class B, 110/SFC in the core: surface to 11,000 ft MSL. One of the biggest Class B areas in the US — the yellow covers two cities, and the 30 NM Mode C veil ring runs around the whole metroplex.", "Los anillos azules sólidos y el relleno amarillo son la Clase B de DFW, 110/SFC en el núcleo: superficie a 11.000 ft MSL. Una de las Clase B más grandes de EE. UU.: el amarillo cubre dos ciudades y el anillo Mode C de 30 NM rodea todo el metroplex.", "Die blauen Ringe und gelbe Fläche sind DFW Klasse B, 110/SFC im Kern: Boden bis 11.000 ft MSL. Eine der größten Klasse-B-Flächen der USA – das Gelb deckt zwei Städte ab, der 30-NM-Mode-C-Ring umgibt die ganze Metropolregion."),
+      rule: L("LAANC authorisation required — check the grid height; the core grid is often 0 ft.", "Se requiere autorización LAANC: comprueba la altura de la cuadrícula; el núcleo suele ser 0 ft.", "LAANC-Genehmigung erforderlich – Rasterhöhe prüfen; im Kern oft 0 ft.") },
+    { id: "dfw-a", label: "A", x: 65, y: 30, title: L("Fort Worth Alliance (AFW) — Class D", "Fort Worth Alliance (AFW) — Clase D", "Fort Worth Alliance (AFW) – Klasse D"),
+      detail: L("Alliance is a towered airport (blue symbol, dashed blue Class D circle) inside the DFW Class B area — it sits under the Class B shelves, so the Class B rule applies above the Class D. Alliance handles heavy cargo jets: expect large, fast traffic.", "Alliance es un aeropuerto con torre (símbolo azul, círculo Clase D discontinuo) dentro de la zona Clase B de DFW, bajo sus capas: arriba manda la Clase B. Alliance mueve jets de carga pesados: espera tráfico grande y rápido.", "Alliance ist ein Tower-Flughafen (blaues Symbol, gestrichelter blauer Klasse-D-Kreis) im DFW-Klasse-B-Gebiet, unter dessen Schichten: Oben gilt Klasse B. Alliance fertigt schwere Frachtjets ab – mit großem, schnellem Verkehr rechnen."),
+      rule: L("Read both layers: Class D below, Class B shelf above.", "Lee ambas capas: Clase D abajo, capa Clase B arriba.", "Beide Ebenen lesen: Klasse D unten, Klasse-B-Schicht oben.") },
+    { id: "dfw-l", label: "L", x: 75, y: 48, title: L("Dallas Love (DAL) — Class C under Class B", "Dallas Love (DAL) — Clase C bajo Clase B", "Dallas Love (DAL) – Klasse C unter Klasse B"),
+      detail: L("Dallas Love Field shows solid magenta Class C rings — but it sits inside the DFW Class B, so the Class B shelf above it is the controlling layer. When two controlled airspaces overlap, the most restrictive one wins.", "Dallas Love muestra anillos magenta sólidos de Clase C, pero está dentro de la Clase B de DFW: la capa Clase B de encima es la que manda. Cuando dos espacios controlados se solapan, gana el más restrictivo.", "Dallas Love zeigt Magenta-Ringe der Klasse C, liegt aber innerhalb der DFW-Klasse B: Die Klasse-B-Schicht darüber ist maßgeblich. Bei Überlappung zweier kontrollierter Lufträume gewinnt der restriktivste."),
+      rule: L("When airspaces overlap, the most restrictive one controls your flight.", "Cuando se solapan, manda el espacio más restrictivo.", "Bei Überlappung gilt der restriktivste Luftraum.") },
+    { id: "dfw-m", label: "M", x: 35, y: 59, title: L("Military jet activity box", "Cuadro de actividad de jets militares", "Kasten Militärjet-Aktivität"),
+      detail: L("The boxed note warns of high-performance military jet activity below 1,500 ft AGL within 12 NM of the marked point. Military jets are fast and low and do not always show on the apps drone pilots use — treat the whole box as a place to stay extra alert.", "El cuadro avisa de actividad de jets militares de alto rendimiento por debajo de 1.500 ft AGL en 12 NM alrededor del punto marcado. Son rápidos y bajos y no siempre aparecen en las apps de dron: trata todo el cuadro como zona de máxima alerta.", "Der Kasten warnt vor Hochleistungs-Militärjets unter 1.500 ft AGL innerhalb von 12 NM um den markierten Punkt. Militärjets sind schnell und tief und tauchen nicht immer in Drohnen-Apps auf – den ganzen Kasten als Zone höchster Wachsamkeit behandeln."),
+      rule: L("Check NOTAMs and keep your scan moving near any military activity note.", "Consulta los NOTAM y escanea sin parar cerca de cualquier nota de actividad militar.", "NOTAMs prüfen und in der Nähe jeder Militärnotiz den Blick wandern lassen.") },
+    { id: "dfw-v", label: "V", x: 41, y: 90, title: L("MEF 15 — low ground, big sky", "MEF 15 — suelo bajo, cielo grande", "MEF 15 – flaches Land, großer Himmel"),
+      detail: L("The big '15' is the Maximum Elevation Figure: the highest terrain or obstruction in this quadrant is at or below 1,500 ft MSL. Flat Texas ground means your 400 ft AGL is close to 400 ft MSL here — the opposite of Denver.", "El '15' grande es la MEF: el punto más alto del cuadrante está a 1.500 ft MSL o menos. El suelo llano de Texas hace que tus 400 ft AGL sean casi 400 ft MSL aquí, lo contrario de Denver.", "Die große '15' ist die MEF: Der höchste Punkt im Quadranten liegt bei höchstens 1.500 ft MSL. Flaches Texas heißt: Deine 400 ft AGL sind hier fast 400 ft MSL – das Gegenteil von Denver."),
+      rule: L("Always add ground elevation: AGL ≠ MSL — but here they are almost the same.", "Suma siempre la elevación del suelo: AGL ≠ MSL, aunque aquí casi coinciden.", "Immer Bodenhöhe addieren: AGL ≠ MSL – hier sind sie aber fast gleich.") },
+  ];
+  const SPOTS = region === "desert" ? DESERT_SPOTS : region === "denver" ? DENVER_SPOTS : region === "newyork" ? NEWYORK_SPOTS : region === "losangeles" ? LA_SPOTS : region === "dallas" ? DALLAS_SPOTS : CHART_SPOTS;
   const [selected, setSelected] = useState(CHART_SPOTS[0]);
   const [legendQ, setLegendQ] = useState("");
   const [zoomReal, setZoomReal] = useState(false);
@@ -686,10 +788,22 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
           className={`rounded-xl px-4 py-2.5 font-bold ${region === "desert" ? "bg-[var(--text)] text-[var(--bg)]" : "bg-[var(--surface2)]"}`}>{L("Desert West — new chart", "Desert West — carta nueva", "Desert West — neue Karte")}</button>
         <button type="button" aria-pressed={region === "denver"} onClick={() => { setRegion("denver"); setSelected(DENVER_SPOTS[0]); }}
           className={`rounded-xl px-4 py-2.5 font-bold ${region === "denver" ? "bg-[var(--text)] text-[var(--bg)]" : "bg-[var(--surface2)]"}`}>{L("Denver — real chart", "Denver — carta real", "Denver — echte Karte")}</button>
+        <button type="button" aria-pressed={region === "newyork"} onClick={() => { setRegion("newyork"); setSelected(NEWYORK_SPOTS[0]); }}
+          className={`rounded-xl px-4 py-2.5 font-bold ${region === "newyork" ? "bg-[var(--text)] text-[var(--bg)]" : "bg-[var(--surface2)]"}`}>{L("New York — real chart", "Nueva York — carta real", "New York — echte Karte")}</button>
+        <button type="button" aria-pressed={region === "losangeles"} onClick={() => { setRegion("losangeles"); setSelected(LA_SPOTS[0]); }}
+          className={`rounded-xl px-4 py-2.5 font-bold ${region === "losangeles" ? "bg-[var(--text)] text-[var(--bg)]" : "bg-[var(--surface2)]"}`}>{L("Los Angeles — real chart", "Los Ángeles — carta real", "Los Angeles — echte Karte")}</button>
+        <button type="button" aria-pressed={region === "dallas"} onClick={() => { setRegion("dallas"); setSelected(DALLAS_SPOTS[0]); }}
+          className={`rounded-xl px-4 py-2.5 font-bold ${region === "dallas" ? "bg-[var(--text)] text-[var(--bg)]" : "bg-[var(--surface2)]"}`}>{L("Dallas–Fort Worth — real chart", "Dallas–Fort Worth — carta real", "Dallas–Fort Worth — echte Karte")}</button>
       </div>
       <div className="relative mt-5 overflow-hidden rounded-3xl border border-[var(--border)]" style={{ background: "#f3ecd9" }}>
         {region === "desert" ? <DesertFigure className="block aspect-[4/3] w-full sm:aspect-[16/9]" /> : region === "denver"
           ? <img src={denverExcerpt} alt={L("Excerpt of the FAA Denver sectional chart, edition effective 24 December 2026, showing Denver Class B, Centennial Class D and Colorado Springs Class C", "Fragmento de la carta seccional FAA de Denver, edición vigente desde 24 de diciembre de 2026, con Clase B de Denver, Clase D de Centennial y Clase C de Colorado Springs", "Ausschnitt der FAA-Denver-Sectional, Ausgabe gültig ab 24. Dezember 2026, mit Denver Klasse B, Centennial Klasse D und Colorado Springs Klasse C")} className="block aspect-square w-full object-cover" loading="lazy" />
+          : region === "newyork"
+          ? <img src={newyorkExcerpt} alt={L("Excerpt of the FAA New York sectional chart, edition effective 24 December 2026, showing Newark Class B, Allentown Class C and Teterboro", "Fragmento de la carta seccional FAA de Nueva York, edición vigente desde 24 de diciembre de 2026, con Clase B de Newark, Clase C de Allentown y Teterboro", "Ausschnitt der FAA-New-York-Sectional, Ausgabe gültig ab 24. Dezember 2026, mit Newark Klasse B, Allentown Klasse C und Teterboro")} className="block aspect-square w-full object-cover" loading="lazy" />
+          : region === "losangeles"
+          ? <img src={losangelesExcerpt} alt={L("Excerpt of the FAA Los Angeles sectional chart, edition effective 24 December 2026, showing LAX Class B, Burbank Class C, Van Nuys and Long Beach", "Fragmento de la carta seccional FAA de Los Ángeles, edición vigente desde 24 de diciembre de 2026, con Clase B de LAX, Clase C de Burbank, Van Nuys y Long Beach", "Ausschnitt der FAA-Los-Angeles-Sectional, Ausgabe gültig ab 24. Dezember 2026, mit LAX Klasse B, Burbank Klasse C, Van Nuys und Long Beach")} className="block aspect-square w-full object-cover" loading="lazy" />
+          : region === "dallas"
+          ? <img src={dallasExcerpt} alt={L("Excerpt of the FAA Dallas–Fort Worth sectional chart, edition effective 24 December 2026, showing DFW Class B, Dallas Love and Fort Worth Alliance", "Fragmento de la carta seccional FAA de Dallas–Fort Worth, edición vigente desde 24 de diciembre de 2026, con Clase B de DFW, Dallas Love y Fort Worth Alliance", "Ausschnitt der FAA-Dallas–Fort-Worth-Sectional, Ausgabe gültig ab 24. Dezember 2026, mit DFW Klasse B, Dallas Love und Fort Worth Alliance")} className="block aspect-square w-full object-cover" loading="lazy" />
           : <ChartFigure t={t} className="block aspect-[4/3] w-full sm:aspect-[16/9]" />}
         {SPOTS.map((s) => (
           <button key={s.id} type="button" aria-label={fmt(t.identify, { title: s.title })} aria-pressed={selected?.id === s.id}
@@ -733,6 +847,32 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
             className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
         </button>
         <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA Denver VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, Denver Sectional PDF.", "Fragmento de la Sectional VFR de Denver de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Denver.", "Ausschnitt aus der FAA-Denver-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, Denver-Sectional-PDF.")}</figcaption>
+      </figure>
+
+      <figure className="mt-8">
+        <h3 className="text-xl font-extrabold">{L("Three more real charts — New York, Los Angeles, Dallas–Fort Worth", "Tres cartas reales más — Nueva York, Los Ángeles, Dallas–Fort Worth", "Drei weitere echte Karten — New York, Los Angeles, Dallas–Fort Worth")}</h3>
+        <p className="mt-1 max-w-3xl text-sm text-[var(--dim)]">{L("Three more current FAA sectionals, cropped Dec 28, 2026 from the edition effective 24 Dec 2026, so the exam's unseen-chart questions never catch you on a chart you have never read. Newark Class B and Allentown Class C (New York), LAX Class B and the Special Flight Rules Area (Los Angeles), DFW Class B and Dallas Love (Dallas–Fort Worth).", "Tres seccionales FAA actuales más, recortadas el 28 dic 2026 de la edición vigente desde 24 dic 2026, para que las preguntas de carta no vista del examen nunca te pillen con una carta que no has leído. Clase B de Newark y Clase C de Allentown (Nueva York), Clase B de LAX y la zona de reglas especiales (Los Ángeles), Clase B de DFW y Dallas Love (Dallas–Fort Worth).", "Drei weitere aktuelle FAA-Sectionals, zugeschnitten am 28. Dez. 2026 aus der Ausgabe gültig ab 24. Dez. 2026, damit dich die Prüfungsfragen zu ungesehenen Karten nie mit einer Karte erwischen, die du noch nie gelesen hast. Newark Klasse B und Allentown Klasse C (New York), LAX Klasse B und das Special-Flight-Rules-Gebiet (Los Angeles), DFW Klasse B und Dallas Love (Dallas–Fort Worth).")}</p>
+        <button type="button" aria-label={zoomReal ? t.shrink : t.zoom}
+          aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
+          className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
+          <img src={newyorkExcerpt} alt={L("Excerpt of the FAA New York sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Nueva York, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-New-York-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+        </button>
+        <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA New York VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, New York Sectional PDF.", "Fragmento de la Sectional VFR de Nueva York de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Nueva York.", "Ausschnitt aus der FAA-New-York-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, New-York-Sectional-PDF.")}</figcaption>
+        <button type="button" aria-label={zoomReal ? t.shrink : t.zoom}
+          aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
+          className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
+          <img src={losangelesExcerpt} alt={L("Excerpt of the FAA Los Angeles sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Los Ángeles, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-Los-Angeles-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+        </button>
+        <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA Los Angeles VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, Los Angeles Sectional PDF.", "Fragmento de la Sectional VFR de Los Ángeles de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Los Ángeles.", "Ausschnitt aus der FAA-Los-Angeles-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, Los-Angeles-Sectional-PDF.")}</figcaption>
+        <button type="button" aria-label={zoomReal ? t.shrink : t.zoom}
+          aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
+          className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
+          <img src={dallasExcerpt} alt={L("Excerpt of the FAA Dallas–Fort Worth sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Dallas–Fort Worth, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-Dallas–Fort-Worth-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+        </button>
+        <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA Dallas–Fort Worth VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, Dallas–Fort Worth Sectional PDF.", "Fragmento de la Sectional VFR de Dallas–Fort Worth de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Dallas–Fort Worth.", "Ausschnitt aus der FAA-Dallas–Fort-Worth-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, Dallas–Fort-Worth-Sectional-PDF.")}</figcaption>
       </figure>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -927,7 +1067,7 @@ function MockIntro({ t, lang, stats, pro, setPro, startMock }: { t: Record<strin
               </div>
             : <div className="mt-5">
                 <p className="text-sm font-semibold">{t.proGate}</p>
-                <button type="button" onClick={() => setPro(true)} className="mt-3 rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)]">{t.unlockPro} — $19.99</button>
+                <button type="button" onClick={() => setPro(true)} className="mt-3 rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)]">{t.unlockPro} — $14.99</button>
                 <p className="mt-2 text-xs opacity-80">{t.previewNoPay}</p>
               </div>}
         </div>

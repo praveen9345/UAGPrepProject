@@ -12,9 +12,10 @@
       "eas": {
         "projectId": "TODO — set after `eas init` (needs Expo account; do not invent)"
       },
-      "priceUsdFull": 24.99,
-      "priceUsdLaunch": 19.99,
-      "revenueCatEntitlement": "pro"
+      "priceUsdFull": 19.99,
+      "priceUsdLaunch": 14.99,
+      "priceLaunchEnd": "2027-03-23",
+      "revenueCatEntitlement": "uagprep_lifetime"
     },
     "ios": {
       "buildNumber": "3",
