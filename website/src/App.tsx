@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 // Static build: the SDK safe-area scrim is replaced by a plain fixed div
 // that covers the device status-bar inset (collapses to 0 on desktop).
@@ -22,7 +22,7 @@ import denverExcerpt from "./assets/denver-sectional-excerpt.jpg";
 import newyorkExcerpt from "./assets/newyork-sectional-excerpt.jpg";
 import losangelesExcerpt from "./assets/losangeles-sectional-excerpt.jpg";
 import dallasExcerpt from "./assets/dallas-sectional-excerpt.jpg";
-import FlyHere from "./FlyHere";
+const FlyHere = lazy(() => import("./FlyHere")); // code-split: only loaded when opened
 import logo from "./assets/logo.webp";
 
 type State = ApiResponse<typeof api, "getState">;
@@ -197,7 +197,7 @@ export function App() {
         )}
         {state && !session && view === "learn" && <Learn t={t} lang={lang} />}
         {state && !session && view === "chart" && <ChartTrainer t={t} lang={lang} startChartGauntlet={startChartGauntlet} />}
-        {state && !session && view === "fly" && <FlyHere lang={lang} onLearn={(topic) => startTopic(topic)} onChart={() => setView("chart")} />}
+        {state && !session && view === "fly" && <Suspense fallback={<p className="py-16 text-center text-[var(--dim)]">{t.loading}</p>}><FlyHere lang={lang} onLearn={(topic) => startTopic(topic)} onChart={() => setView("chart")} /></Suspense>}
         {state && !session && view === "practice" && (
           <Practice t={t} lang={lang} stats={stats} pool={pool} pro={pro} goMock={() => setView("mock")}
             startTopic={startTopic} startChartGauntlet={startChartGauntlet}
@@ -541,6 +541,7 @@ function Learn({ t, lang }: { t: Record<string, string>; lang: Lang }) {
     setSpeaking(lesson.id);
     window.speechSynthesis.speak(u);
   };
+  useEffect(() => () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
   const askTutor = () => {
     const words = tutorQ.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
     if (words.length === 0) { setTutorAnswer(null); setTutorNone(true); return; }
@@ -851,8 +852,8 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
         <button type="button" aria-label={zoomReal ? t.shrink : t.zoom}
           aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
           className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
-          <img src={chicagoExcerpt} alt={t.excerptAlt}
-            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+          <img src={chicagoExcerpt} alt={t.excerptAlt} loading="lazy" decoding="async"
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} />
         </button>
         <figcaption className="mt-2 text-xs text-[var(--dim)]">{t.sourceCaption}</figcaption>
       </figure>
@@ -864,7 +865,7 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
           aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
           className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
           <img src={denverExcerpt} alt={L("Excerpt of the FAA Denver sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Denver, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-Denver-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
-            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} />
         </button>
         <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA Denver VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, Denver Sectional PDF.", "Fragmento de la Sectional VFR de Denver de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Denver.", "Ausschnitt aus der FAA-Denver-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, Denver-Sectional-PDF.")}</figcaption>
       </figure>
@@ -876,21 +877,21 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
           aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
           className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
           <img src={newyorkExcerpt} alt={L("Excerpt of the FAA New York sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Nueva York, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-New-York-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
-            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} />
         </button>
         <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA New York VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, New York Sectional PDF.", "Fragmento de la Sectional VFR de Nueva York de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Nueva York.", "Ausschnitt aus der FAA-New-York-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, New-York-Sectional-PDF.")}</figcaption>
         <button type="button" aria-label={zoomReal ? t.shrink : t.zoom}
           aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
           className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
           <img src={losangelesExcerpt} alt={L("Excerpt of the FAA Los Angeles sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Los Ángeles, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-Los-Angeles-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
-            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} />
         </button>
         <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA Los Angeles VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, Los Angeles Sectional PDF.", "Fragmento de la Sectional VFR de Los Ángeles de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Los Ángeles.", "Ausschnitt aus der FAA-Los-Angeles-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, Los-Angeles-Sectional-PDF.")}</figcaption>
         <button type="button" aria-label={zoomReal ? t.shrink : t.zoom}
           aria-pressed={zoomReal} onClick={() => setZoomReal(!zoomReal)}
           className="mt-3 block w-full overflow-auto rounded-3xl border border-[var(--border)]">
           <img src={dallasExcerpt} alt={L("Excerpt of the FAA Dallas–Fort Worth sectional chart, edition effective 24 December 2026", "Fragmento de la carta seccional FAA de Dallas–Fort Worth, edición vigente desde 24 de diciembre de 2026", "Ausschnitt der FAA-Dallas–Fort-Worth-Sectional, Ausgabe gültig ab 24. Dezember 2026")}
-            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} loading="lazy" />
+            className={zoomReal ? "w-[220%] max-w-none" : "w-full"} />
         </button>
         <figcaption className="mt-2 text-xs text-[var(--dim)]">{L("Cropped from the FAA Dallas–Fort Worth VFR Sectional, edition effective 24 Dec 2026 (next edition 18 Feb 2027). Public-domain FAA publication (17 U.S.C. § 105). Source: FAA AeroNav, Dallas–Fort Worth Sectional PDF.", "Fragmento de la Sectional VFR de Dallas–Fort Worth de la FAA, edición vigente desde 24 dic 2026 (próxima edición 18 feb 2027). Publicación de la FAA de dominio público (17 U.S.C. § 105). Fuente: FAA AeroNav, PDF de Dallas–Fort Worth.", "Ausschnitt aus der FAA-Dallas–Fort-Worth-VFR-Sectional, Ausgabe gültig ab 24. Dez. 2026 (nächste Ausgabe 18. Feb. 2027). FAA-Publikation, gemeinfrei (17 U.S.C. § 105). Quelle: FAA AeroNav, Dallas–Fort-Worth-Sectional-PDF.")}</figcaption>
       </figure>
