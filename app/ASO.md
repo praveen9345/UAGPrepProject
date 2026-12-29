@@ -25,3 +25,7 @@
 - **Web SEO targets:** `free part 107 practice test`, `part 107 sectional
   chart practice`, `how to pass part 107` — via a free no-signup web test.
   No verified keyword search-volume numbers were found — do not invent them.
+
+## Version history
+- **1.0.3 (build 4, Dec 29, 2026):** bottom tab bar no longer overlaps the system bar — bar moved into the layout flow with the real safe-area inset (same fix as BuergerPass v1.2 Build 7), labels fit on one line at all 8 tabs on iOS and Android.
+- **1.0.2 (build 3, Dec 28, 2026):** submitted for App Review with Lifetime IAP ($14.99 launch until Mar 23, 2027, then $19.99); 5 real-chart drill regions, PSI Jan 23–25, 2027 blackout note, voucher FLY5.

@@ -8,7 +8,7 @@
 // Dallas–Fort Worth). Home shows the PSI booking-pause note (ui.psiNote).
 import React, { useEffect, useMemo, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { drawMock, readiness, shuffle } from "../exam";
 import { canAccessQuestion, canStartMock } from "../paywall";
 import type { Question } from "../types";
@@ -115,6 +115,9 @@ export function Trainer({ config }: { config: TrainerConfig }) {
   const [state, setState] = useState<AppState>(emptyState());
   const [loaded, setLoaded] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
+  // Bottom tab bar: use the real safe-area inset (iPhone home indicator,
+  // Android gesture bar) so labels never sit under the system bar.
+  const insets = useSafeAreaInsets();
   const [session, setSession] = useState<Session>(null);
   const [lang, setLang] = useState(config.defaultLang);
   const [bundesland, setBundesland] = useState(""); // v1.0.1: no silent default — onboarding asks (was Berlin, states[2])
@@ -481,7 +484,7 @@ export function Trainer({ config }: { config: TrainerConfig }) {
   ];
 
   return (
-    <SafeAreaView style={[styles.root, { backgroundColor: config.bg, direction: rtl ? "rtl" : "ltr" } as any]} edges={["top", "bottom"]}>
+    <SafeAreaView style={[styles.root, { backgroundColor: config.bg, direction: rtl ? "rtl" : "ltr" } as any]} edges={["top"]}>
       <View style={styles.header}>
         {config.logoImage ? <Image source={config.logoImage} style={styles.logoSmall} resizeMode="contain" /> : null}
         <View style={{ flex: 1 }}>
@@ -495,7 +498,7 @@ export function Trainer({ config }: { config: TrainerConfig }) {
           <Text style={styles.noticeText}>{notice}</Text>
         </Pressable>
       ) : null}
-      <ScrollView contentContainerStyle={styles.page}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.page}>
         {tab === "killer" && config.killer && (
           <View>
             {config.killer.kind === "fly"
@@ -798,13 +801,18 @@ export function Trainer({ config }: { config: TrainerConfig }) {
         )}
       </ScrollView>
 
-      <View style={[styles.tabbar, { backgroundColor: config.surface, borderTopColor: config.border }]}>
-        {tabs.map((t) => (
-          <Pressable key={t.id} onPress={() => setTab(t.id)} style={styles.tabBtn}>
-            <Text style={styles.tabIcon}>{t.icon}</Text>
-            <Text style={[styles.tabLabel, tab === t.id && { color: config.accent, fontWeight: "800" }]} numberOfLines={1}>{t.label}</Text>
-          </Pressable>
-        ))}
+      <View style={[styles.tabbar, { backgroundColor: config.surface, borderTopColor: config.border, paddingBottom: Math.max(insets.bottom, 8) }]}>
+        {tabs.map((t) => {
+          const active = tab === t.id;
+          return (
+            <Pressable key={t.id} onPress={() => setTab(t.id)} style={styles.tabBtn} hitSlop={4}>
+              <View style={[styles.tabIconWrap, active && { backgroundColor: config.accent + "1F" }]}>
+                <Text style={styles.tabIcon}>{t.icon}</Text>
+              </View>
+              <Text style={[styles.tabLabel, active && { color: config.accent, fontWeight: "800" }]} numberOfLines={1} adjustsFontSizeToFit>{t.label}</Text>
+            </Pressable>
+          );
+        })}
       </View>
     </SafeAreaView>
   );
@@ -813,7 +821,7 @@ export function Trainer({ config }: { config: TrainerConfig }) {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  page: { padding: 16, paddingBottom: 120 },
+  page: { padding: 16, paddingBottom: 24 },
   // Premium header (web parity): logo + brand + streak, always visible.
   header: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10, backgroundColor: "transparent" },
   logo: { width: 72, height: 72, borderRadius: 18, marginBottom: 8 },
@@ -863,8 +871,13 @@ const styles = StyleSheet.create({
   stepRow: { flexDirection: "row", gap: 12, alignItems: "flex-start", borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 10 },
   stepNum: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   stepNumText: { color: "#fff", fontSize: 16, fontWeight: "800" },
-  tabbar: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", borderTopWidth: 1, paddingBottom: 14, paddingTop: 6, backgroundColor: "#fff" },
-  tabBtn: { flex: 1, alignItems: "center", minHeight: 48, justifyContent: "center" },
+  // Bottom tab bar (same fix as BuergerPass v1.2 Build 7): in-flow, never an
+  // absolute overlay — the real safe-area inset (iPhone home indicator,
+  // Android gesture bar) is added as bottom padding at render time, so no
+  // label or icon ever sits under the system bar on either platform.
+  tabbar: { flexDirection: "row", borderTopWidth: 1, paddingTop: 8, paddingHorizontal: 4, backgroundColor: "#fff", shadowColor: "#0a2540", shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: -4 }, elevation: 8 },
+  tabBtn: { flex: 1, alignItems: "center", minHeight: 52, justifyContent: "flex-start", paddingHorizontal: 1 },
+  tabIconWrap: { width: 44, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center" },
   tabIcon: { fontSize: 20 },
-  tabLabel: { fontSize: 11, color: "#475569" },
+  tabLabel: { fontSize: 10, color: "#475569", marginTop: 2, textAlign: "center" },
 });

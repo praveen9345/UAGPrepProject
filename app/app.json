@@ -6,11 +6,11 @@
         "foregroundImage": "./assets/adaptive-icon.png"
       },
       "package": "com.appdesk.part107",
-      "versionCode": 3
+      "versionCode": 4
     },
     "extra": {
       "eas": {
-        "projectId": "TODO — set after `eas init` (needs Expo account; do not invent)"
+        "projectId": "TODO \u2014 set after `eas init` (needs Expo account; do not invent)"
       },
       "priceUsdFull": 19.99,
       "priceUsdLaunch": 14.99,
@@ -18,7 +18,7 @@
       "revenueCatEntitlement": "uagprep_lifetime"
     },
     "ios": {
-      "buildNumber": "3",
+      "buildNumber": "4",
       "bundleIdentifier": "com.appdesk.part107",
       "infoPlist": {
         "NSCameraUsageDescription": "Not used."
@@ -47,7 +47,7 @@
     "scheme": "uagprep",
     "slug": "uagprep",
     "userInterfaceStyle": "automatic",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "web": {
       "bundler": "metro",
       "output": "static"
