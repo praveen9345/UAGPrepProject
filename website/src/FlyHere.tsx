@@ -6,7 +6,7 @@
 // facts and are labelled as such; anything not covered points at the live
 // official checkers. Information / training only — never a flight clearance.
 import { useEffect, useState } from "react";
-import type { Topic } from "./data/questions";
+import type { Topic } from "./data/bank-meta";
 import type { Lang } from "./data/content";
 
 type Verdict = "go" | "permission" | "nogo";

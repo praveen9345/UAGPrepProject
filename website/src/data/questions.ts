@@ -1,9 +1,6 @@
-export type Topic = "Regulations" | "Operations" | "Airspace" | "Weather" | "Loading";
-export interface Question {
-  id: string; topic: Topic; acs: string; text: string;
-  choices: [string, string, string]; correct: number;
-  explanation: string; citation: string; chart?: boolean;
-}
+import { buildMockFrom, type Question, type Topic } from "./bank-meta";
+export type { Question, Topic } from "./bank-meta";
+export { BANK_TARGET, FREE_COUNT, FREE_TOPIC_COUNTS, MOCK_COUNTS, TOPICS, TOPIC_COUNTS, TOPIC_WEIGHT, shuffle } from "./bank-meta";
 import { EXTRA_ROWS, EXTRA_ROWS_2 } from "./questions-extra";
 import { EXTRA_ROWS_3 } from "./questions-600";
 type Row = [string, Topic, string, string, [string, string, string], number, string, string, boolean?];
@@ -139,17 +136,4 @@ export const QUESTIONS: Question[] = [...R([
 
 /** Free tier pool: a spread of 100 questions across all topics (every 6th of 600). */
 export const FREE_QUESTIONS: Question[] = QUESTIONS.filter((_, i) => i % 6 === 0);
-export const BANK_TARGET = 600;
-
-export const TOPICS: Topic[] = ["Regulations","Operations","Airspace","Weather","Loading"];
-export const TOPIC_WEIGHT: Record<Topic, number> = { Regulations: 48, Operations: 25, Airspace: 20, Weather: 5, Loading: 2 };
-export const MOCK_COUNTS: Record<Topic, number> = { Regulations: 29, Operations: 15, Airspace: 12, Weather: 3, Loading: 1 };
-export function shuffle<T>(arr: T[]): T[] { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); const t=a[i] as T; a[i]=a[j] as T; a[j]=t;} return a; }
-export function buildMock(): Question[] {
-  const out: Question[] = [];
-  for (const topic of TOPICS) {
-    const pool = shuffle(QUESTIONS.filter(q=>q.topic===topic));
-    out.push(...pool.slice(0, MOCK_COUNTS[topic]));
-  }
-  return shuffle(out);
-}
+export function buildMock(): Question[] { return buildMockFrom(QUESTIONS); }

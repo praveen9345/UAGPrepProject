@@ -23,7 +23,8 @@
     "prebuild": "node scripts/gen-build-info.mjs",
     "preview": "vite preview --port 4173 --host 127.0.0.1",
     "typecheck": "tsc -b --noEmit",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "check:size": "node scripts/check-size.mjs"
   },
   "type": "module",
   "version": "1.0.0"

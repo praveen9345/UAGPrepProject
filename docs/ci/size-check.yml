@@ -1,0 +1,41 @@
+# PREPARED, NOT ACTIVE — lives in docs/ci/ on purpose.
+# To activate: move to .github/workflows/size-check.yml via the GitHub web
+# upload UI (the push PAT has no workflow scope). Until then it runs nowhere.
+# Budgets: ~/AGENTS.md "Size optimization" (initial JS gzip ≤200kB hard,
+# dist ≤8MB hard, lazy chunk ≤350kB gzip hard, single image ≤250kB hard).
+name: Size check (website)
+
+on:
+  push:
+    branches: [main]
+    paths: ["website/**"]
+  pull_request:
+    paths: ["website/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Size gate
+        run: npm run check:size | tee -a "$GITHUB_STEP_SUMMARY"

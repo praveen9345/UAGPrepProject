@@ -1,0 +1,5 @@
+# Content-hashed Vite assets only: safe to cache forever (new deploy = new hash).
+# index.html and guide pages keep Cloudflare Pages' default revalidation.
+# Do NOT add Content-Encoding/pre-compression here — Pages serves gzip+Brotli itself.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -15,7 +15,10 @@ function SafeAreaTopScrim({ backgroundColor }: { backgroundColor?: string }) {
   );
 }
 import { api, type ApiResponse } from "./api";
-import { BANK_TARGET, FREE_QUESTIONS, QUESTIONS, TOPICS, TOPIC_WEIGHT, buildMock, shuffle, type Question, type Topic } from "./data/questions";
+import { BANK_TARGET, FREE_COUNT, FREE_TOPIC_COUNTS, TOPICS, TOPIC_COUNTS, TOPIC_WEIGHT, buildMockFrom, shuffle, type Question, type Topic } from "./data/bank-meta";
+// 600-question bank loads lazily on first session start (out of initial JS).
+let bankPromise: Promise<typeof import("./data/questions")> | null = null;
+const loadBank = () => (bankPromise ??= import("./data/questions"));
 import { LANGS, TOPIC_LABELS, UI, chartSpotsFor, legendFor, lessonsFor, metarsFor, type Lang } from "./data/content";
 import chicagoExcerpt from "./assets/chicago-sectional-excerpt.jpg";
 import denverExcerpt from "./assets/denver-sectional-excerpt.jpg";
@@ -64,7 +67,6 @@ export function App() {
     onSuccess: invalidate, onError: (e) => setNotice(fmt(t.errPro, { msg: e.message })),
   });
   const pro = state?.settings.pro ?? false;
-  const pool = pro ? QUESTIONS : FREE_QUESTIONS;
 
   const stats = useMemo(() => {
     const prog = state?.progress ?? [];
@@ -74,7 +76,7 @@ export function App() {
       const rows = prog.filter((p) => p.topic === topic);
       const s = rows.reduce((a, p) => a + p.seen, 0);
       const c = rows.reduce((a, p) => a + p.correct, 0);
-      return { topic, seen: s, correct: c, acc: pct(c, s), bank: QUESTIONS.filter((q) => q.topic === topic).length, touched: rows.length };
+      return { topic, seen: s, correct: c, acc: pct(c, s), bank: TOPIC_COUNTS[topic], touched: rows.length };
     });
     const mocks = (state?.attempts ?? []).filter((a) => a.mode === "mock");
     const lastMock = mocks[0];
@@ -91,26 +93,40 @@ export function App() {
     return { seen, correct, acc: pct(correct, seen), byTopic, mocks, lastMock, readiness, streak, due, weakest, todayCount };
   }, [state]);
 
-  const startTopic = (topic: Topic, n = 10) =>
+  const poolFor = async () => { const b = await loadBank(); return pro ? b.QUESTIONS : b.FREE_QUESTIONS; };
+  const startTopic = async (topic: Topic, n = 10) => {
+    const pool = await poolFor();
     setSession({ title: fmt(t.topicPractice, { topic: topicLabel(lang, topic) }), mode: "practice", topic, questions: shuffle(pool.filter((q) => q.topic === topic)).slice(0, n), timed: false });
-  const startDiagnostic = () =>
-    setSession({ title: t.diagnosticTitle ?? "", mode: "diagnostic", topic: "", questions: shuffle(pool).slice(0, 10), timed: false });
-  const startChartGauntlet = () =>
-    setSession({ title: t.gauntletTitle ?? "", mode: "chart", topic: "Airspace", questions: shuffle(pool.filter((q) => q.chart)).slice(0, 15), timed: false });
-  // Free tier: the first full 60-question mock is free; unlimited mocks are Pro.
-  const startMock = () => {
-    if (!pro && stats.mocks.length >= 1) { setSession(null); setView("mock"); return; }
-    setSession({ title: t.mockSessionTitle ?? "", mode: "mock", topic: "", questions: buildMock(), timed: true });
   };
-  const startDue = () => {
+  const startDiagnostic = async () => {
+    const pool = await poolFor();
+    setSession({ title: t.diagnosticTitle ?? "", mode: "diagnostic", topic: "", questions: shuffle(pool).slice(0, 10), timed: false });
+  };
+  const startFlashcards = async () => {
+    const pool = await poolFor();
+    setSession({ title: t.flashcardsTitle ?? "", mode: "flashcards", topic: "", questions: shuffle(pool).slice(0, 12), timed: false });
+  };
+  const startChartGauntlet = async () => {
+    const pool = await poolFor();
+    setSession({ title: t.gauntletTitle ?? "", mode: "chart", topic: "Airspace", questions: shuffle(pool.filter((q) => q.chart)).slice(0, 15), timed: false });
+  };
+  // Free tier: the first full 60-question mock is free; unlimited mocks are Pro.
+  const startMock = async () => {
+    if (!pro && stats.mocks.length >= 1) { setSession(null); setView("mock"); return; }
+    const b = await loadBank();
+    setSession({ title: t.mockSessionTitle ?? "", mode: "mock", topic: "", questions: buildMockFrom(b.QUESTIONS), timed: true });
+  };
+  const startDue = async () => {
     const dueIds = new Set((state?.progress ?? []).filter((p) => p.dueAt > 0 && p.dueAt <= Date.now()).map((p) => p.questionId));
-    const qs = QUESTIONS.filter((q) => dueIds.has(q.id));
+    const b = await loadBank();
+    const qs = b.QUESTIONS.filter((q) => dueIds.has(q.id));
     if (!qs.length) { setNotice(t.nothingDue ?? ""); return; }
     setSession({ title: t.dueSessionTitle ?? "", mode: "review", topic: "", questions: shuffle(qs).slice(0, 15), timed: false });
   };
-  const startBookmarks = () => {
+  const startBookmarks = async () => {
     const ids = new Set((state?.progress ?? []).filter((p) => p.bookmarked).map((p) => p.questionId));
-    const qs = QUESTIONS.filter((q) => ids.has(q.id));
+    const b = await loadBank();
+    const qs = b.QUESTIONS.filter((q) => ids.has(q.id));
     if (qs.length) setSession({ title: t.bookmarksTitle ?? "", mode: "bookmarks", topic: "", questions: shuffle(qs), timed: false });
   };
 
@@ -199,11 +215,11 @@ export function App() {
         {state && !session && view === "chart" && <ChartTrainer t={t} lang={lang} startChartGauntlet={startChartGauntlet} />}
         {state && !session && view === "fly" && <Suspense fallback={<p className="py-16 text-center text-[var(--dim)]">{t.loading}</p>}><FlyHere lang={lang} onLearn={(topic) => startTopic(topic)} onChart={() => setView("chart")} /></Suspense>}
         {state && !session && view === "practice" && (
-          <Practice t={t} lang={lang} stats={stats} pool={pool} pro={pro} goMock={() => setView("mock")}
+          <Practice t={t} lang={lang} stats={stats} pro={pro} goMock={() => setView("mock")} startDiagnostic={startDiagnostic} startFlashcards={startFlashcards}
             startTopic={startTopic} startChartGauntlet={startChartGauntlet}
             startDue={startDue} startBookmarks={startBookmarks}
             bookmarkedCount={(state.progress ?? []).filter((p) => p.bookmarked).length}
-            setSession={setSession} />
+            />
         )}
         {state && !session && view === "mock" && <MockIntro t={t} lang={lang} stats={stats} pro={pro} setPro={(v) => setPro.mutate(v)} startMock={startMock} />}
         {state && !session && view === "progress" && <ProgressView t={t} lang={lang} state={state} stats={stats} startBookmarks={startBookmarks} onSavePlan={(testDate, dailyGoal) => saveSettings.mutate({ language: lang, testDate, experience: state.settings.experience ?? "", dailyGoal })} />}
@@ -433,7 +449,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
             <p className="font-extrabold">{t.free}</p>
             <p className="mono mt-1 text-3xl font-semibold">$0</p>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-white/85">
-              <li>{fmt(t.freeQ, { n: FREE_QUESTIONS.length })}</li>
+              <li>{fmt(t.freeQ, { n: FREE_COUNT })}</li>
               <li>{t.freeDiag}</li>
               <li>{t.freeChart}</li>
               <li>{t.freeSrs}</li>
@@ -445,7 +461,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
             <p className="mono mt-1 text-3xl font-semibold">$14.99 <span className="text-base text-slate-600 line-through">$19.99</span> <span className="text-sm font-bold text-[#0369a1]">{L("launch price · until 23 Mar 2027", "precio de lanzamiento · hasta el 23 mar 2027", "Einführungspreis · bis 23. März 2027")}</span></p>
             <p className="mt-1 text-sm text-slate-600">{L("One-time payment · No subscription · Yours until you pass", "Pago único · Sin suscripción · Tuyo hasta aprobar", "Einmalzahlung · Kein Abo · Deins bis zum Bestehen")}</p>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
-              <li>{fmt(t.proAll, { n: QUESTIONS.length })}</li>
+              <li>{fmt(t.proAll, { n: BANK_TARGET })}</li>
               <li>{t.proMocks}</li>
               <li>{t.proSets}</li>
               <li>{t.proRetake}</li>
@@ -542,12 +558,12 @@ function Learn({ t, lang }: { t: Record<string, string>; lang: Lang }) {
     window.speechSynthesis.speak(u);
   };
   useEffect(() => () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
-  const askTutor = () => {
+  const askTutor = async () => {
     const words = tutorQ.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3);
     if (words.length === 0) { setTutorAnswer(null); setTutorNone(true); return; }
     const score = (text: string) => words.reduce((a, w) => a + (text.toLowerCase().includes(w) ? 1 : 0), 0);
     const bestLesson = [...LESSONS].map((l) => ({ l, s: score(l.title + " " + l.body.join(" ")) })).sort((a, b) => b.s - a.s)[0];
-    const bestQ = [...QUESTIONS].map((qq) => ({ qq, s: score(qq.text + " " + qq.explanation) })).sort((a, b) => b.s - a.s)[0];
+    const bestQ = [...(await loadBank()).QUESTIONS].map((qq) => ({ qq, s: score(qq.text + " " + qq.explanation) })).sort((a, b) => b.s - a.s)[0];
     if (bestLesson && bestLesson.s >= 2 && (!bestQ || bestLesson.s >= bestQ.s)) {
       setTutorAnswer({ title: bestLesson.l.title, body: bestLesson.l.body[0] ?? "", cite: `${bestLesson.l.topic} · ${L("lesson", "lección", "Lektion")}` });
       setTutorNone(false);
@@ -918,11 +934,11 @@ function ChartTrainer({ t, lang, startChartGauntlet }: { t: Record<string, strin
   );
 }
 
-function Practice({ t, lang, stats, pool, pro, goMock, startTopic, startChartGauntlet, startDue, startBookmarks, bookmarkedCount, setSession }: {
-  t: Record<string, string>; lang: Lang; stats: Stats; pool: Question[]; pro: boolean; goMock: () => void;
+function Practice({ t, lang, stats, pro, goMock, startTopic, startChartGauntlet, startDue, startBookmarks, bookmarkedCount, startDiagnostic, startFlashcards }: {
+  t: Record<string, string>; lang: Lang; stats: Stats; pro: boolean; goMock: () => void;
+  startDiagnostic: () => void; startFlashcards: () => void;
   startTopic: (t: Topic, n?: number) => void; startChartGauntlet: () => void;
   startDue: () => void; startBookmarks: () => void; bookmarkedCount: number;
-  setSession: (s: Session) => void;
 }) {
   const [metarIdx, setMetarIdx] = useState(0);
   const [openToken, setOpenToken] = useState<string | null>(null);
@@ -932,11 +948,11 @@ function Practice({ t, lang, stats, pool, pro, goMock, startTopic, startChartGau
     <div className="space-y-10">
       <section>
         <h2 className="text-2xl font-extrabold">{t.practiceTitle}</h2>
-        <p className="mt-1 text-sm text-[var(--dim)]">{t.practiceDesc}{pro ? "" : fmt(t.freeTierNote, { pool: pool.length, total: QUESTIONS.length })}</p>
+        <p className="mt-1 text-sm text-[var(--dim)]">{t.practiceDesc}{pro ? "" : fmt(t.freeTierNote, { pool: FREE_COUNT, total: BANK_TARGET })}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {stats.byTopic.map((x) => (
             <div key={x.topic} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-              <p className="mono text-xs font-semibold text-[var(--accent)]">{TOPIC_WEIGHT[x.topic]}% {t.ofTestUpper} · {pool.filter((q) => q.topic === x.topic).length}{pro ? "" : `/${x.bank}`} {t.questionsUpper}</p>
+              <p className="mono text-xs font-semibold text-[var(--accent)]">{TOPIC_WEIGHT[x.topic]}% {t.ofTestUpper} · {pro ? x.bank : FREE_TOPIC_COUNTS[x.topic]}{pro ? "" : `/${x.bank}`} {t.questionsUpper}</p>
               <h3 className="mt-1 text-lg font-bold">{topicLabel(lang, x.topic)}</h3>
               <p className="text-sm text-[var(--dim)]">{x.seen ? fmt(t.accuracySeen, { acc: x.acc, touched: x.touched, bank: x.bank }) : t.notStartedYet}</p>
               <div className="mt-3 flex gap-2">
@@ -952,7 +968,7 @@ function Practice({ t, lang, stats, pool, pro, goMock, startTopic, startChartGau
             <h3 className="mt-1 text-lg font-bold">{t.diagnostic}</h3>
             <p className="text-sm text-[var(--dim)]">{t.diagnosticDesc}</p>
             <button type="button" className="mt-3 rounded-lg bg-[var(--accent)] px-3 py-2 text-sm font-bold text-[var(--on-accent)]"
-              onClick={() => setSession({ title: t.diagnosticTitle ?? "", mode: "diagnostic", topic: "", questions: shuffle(pool).slice(0, 10), timed: false })}>
+              onClick={startDiagnostic}>
               {t.startDiagnostic}
             </button>
           </div>
@@ -965,7 +981,7 @@ function Practice({ t, lang, stats, pool, pro, goMock, startTopic, startChartGau
             {t.bookmarked} ({bookmarkedCount})
           </button>
           <button type="button" className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold"
-            onClick={() => setSession({ title: t.flashcardsTitle ?? "", mode: "flashcards", topic: "", questions: shuffle(pool).slice(0, 12), timed: false })}>
+            onClick={startFlashcards}>
             {t.flashcards}
           </button>
         </div>
@@ -1472,7 +1488,7 @@ function ReadinessMaths({ lang, state, stats, onSavePlan }: {
   const recent = stats.mocks.slice(0, 3);
   const mockAvg = recent.length ? Math.round(recent.reduce((a, m) => a + pct(m.correct, m.total), 0) / recent.length) : null;
   const touched = stats.byTopic.reduce((a, x) => a + x.touched, 0);
-  const unseen = Math.max(0, QUESTIONS.length - touched);
+  const unseen = Math.max(0, BANK_TARGET - touched);
   const daysLeft = testDate ? Math.ceil((new Date(testDate + "T12:00:00").getTime() - Date.now()) / 86400000) : null;
   const perDay = daysLeft !== null && daysLeft > 0 ? Math.ceil(unseen / daysLeft) : null;
   const finishIn = dailyGoal > 0 && unseen > 0 ? Math.ceil(unseen / dailyGoal) : 0;
@@ -1500,7 +1516,7 @@ function ReadinessMaths({ lang, state, stats, onSavePlan }: {
         </div>
         <div className="rounded-2xl bg-[var(--surface2)] p-4">
           <p className="mono text-3xl font-semibold">{unseen}</p>
-          <p className="mt-1 text-sm text-[var(--dim)]">{L(`of ${QUESTIONS.length} questions still unseen`, `de ${QUESTIONS.length} preguntas aún sin ver`, `von ${QUESTIONS.length} Fragen noch ungesehen`)}</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">{L(`of ${BANK_TARGET} questions still unseen`, `de ${BANK_TARGET} preguntas aún sin ver`, `von ${BANK_TARGET} Fragen noch ungesehen`)}</p>
         </div>
       </div>
       <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); onSavePlan(testDate, dailyGoal); }}>
