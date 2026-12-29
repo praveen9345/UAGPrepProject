@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uagprep.pages.dev/sitemap.xml

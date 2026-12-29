@@ -18,12 +18,12 @@ const config: TrainerConfig = {
   storageKey: "part107-native-v1",
   title: "UAGPrep",
   subtitle: "FAA Part 107 · 60Q · 2H · 70% to pass",
-  accent: "#0284c7",
+  accent: "#0369a1",
   bg: "#ffffff",
   surface: "#ffffff",
   surface2: "#f1f5f9",
   text: "#0a2540",
-  dim: "#5b6478",
+  dim: "#475569",
   border: "#e2e8f0",
   bank,
   examCount: 60,
@@ -49,11 +49,10 @@ const config: TrainerConfig = {
   metars: content.metars,
   lessons: content.lessons,
   chartImage: require("../assets/chicago-sectional-excerpt.jpg"),
-  // Sectional images per region (Chart tab switch). All five JPGs
-  // live in the repo under app/assets/ (chicago + denver were there
-  // since Dec 21, 2026; newyork/losangeles/dallas added Dec 28,
-  // 2026). The CI workflows verify them after checkout and fail
-  // fast if one is missing — Metro cannot bundle a missing require.
+  // Sectional images per region (Chart tab switch). Binaries cannot be
+  // pushed via the push_files API — CI downloads them from the live
+  // site. denver-sectional-excerpt.jpg does not exist in the repo or
+  // the local copy yet (Dec 28, 2026); add it before relying on Denver.
   chartImages: {
     chicago: require("../assets/chicago-sectional-excerpt.jpg"),
     denver: require("../assets/denver-sectional-excerpt.jpg"),
@@ -69,7 +68,7 @@ const config: TrainerConfig = {
 
 export default function Part107App() {
   return (
-    <ErrorBoundary accent="#0284c7">
+    <ErrorBoundary accent="#0369a1">
       <Trainer config={config} />
     </ErrorBoundary>
   );

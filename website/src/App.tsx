@@ -39,7 +39,7 @@ const localeFor = (lang: Lang) => lang === "es" ? "es-ES" : lang === "de" ? "de-
 export function App() {
   const queryClient = useQueryClient();
   const stateQ = useQuery({ queryKey: ["state"], queryFn: () => api.getState({}) });
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useState<View>(() => { const v = new URLSearchParams(window.location.search).get("view"); return (["home","learn","chart","fly","practice","mock","progress"] as View[]).includes(v as View) ? (v as View) : "home"; });
   const [session, setSession] = useState<Session | null>(null);
   const [notice, setNotice] = useState("");
   const state = stateQ.data;
@@ -119,10 +119,10 @@ export function App() {
     id === "chart" ? (lang === "es" ? "Carta" : lang === "de" ? "Karte" : "Chart")
     : id === "fly" ? (lang === "es" ? "Volar" : lang === "de" ? "Fliegen" : "Fly")
     : id === "mock" ? (lang === "es" ? "Examen" : lang === "de" ? "Test" : "Mock")
-    : id === "home" ? (t.home ?? "Home")
-    : id === "learn" ? (t.learn ?? "Learn")
-    : id === "practice" ? (t.practice ?? "Practice")
-    : (t.progress ?? "Progress");
+    : id === "home" ? (lang === "es" ? "Inicio" : lang === "de" ? "Start" : "Home")
+    : id === "learn" ? (lang === "es" ? "Aprende" : lang === "de" ? "Lernen" : "Learn")
+    : id === "practice" ? (lang === "es" ? "Practica" : lang === "de" ? "Üben" : "Practice")
+    : (lang === "es" ? "Avance" : lang === "de" ? "Fortschr." : "Progress");
   const nav: { id: View; label: string; short: string; icon: string }[] = [
     { id: "home", label: t.home ?? "", short: shortLabel("home"), icon: "◎" },
     { id: "learn", label: t.learn ?? "", short: shortLabel("learn"), icon: "▤" },
@@ -187,6 +187,7 @@ export function App() {
           <Quiz session={session} state={state} t={t} lang={lang}
             onBookmark={(q) => bookmark.mutate(q)}
             onExit={() => setSession(null)}
+            onDrillTopic={(topic) => startTopic(topic)}
             onFinish={(answers, durationSec) => submit.mutate({ mode: session.mode, topic: session.topic, durationSec, answers })} />
         )}
         {state && !session && view === "home" && (
@@ -205,7 +206,7 @@ export function App() {
             setSession={setSession} />
         )}
         {state && !session && view === "mock" && <MockIntro t={t} lang={lang} stats={stats} pro={pro} setPro={(v) => setPro.mutate(v)} startMock={startMock} />}
-        {state && !session && view === "progress" && <ProgressView t={t} lang={lang} state={state} stats={stats} startBookmarks={startBookmarks} />}
+        {state && !session && view === "progress" && <ProgressView t={t} lang={lang} state={state} stats={stats} startBookmarks={startBookmarks} onSavePlan={(testDate, dailyGoal) => saveSettings.mutate({ language: lang, testDate, experience: state.settings.experience ?? "", dailyGoal })} />}
         <footer className="mt-16 border-t border-[var(--border)] pt-8 text-sm leading-relaxed text-[var(--dim)]">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div className="flex items-start gap-3">
@@ -221,6 +222,13 @@ export function App() {
               <p className="mt-2">{t.examNote}</p>
             </div>
           </div>
+          <nav aria-label={lang === "es" ? "Guías gratuitas" : lang === "de" ? "Kostenlose Anleitungen" : "Free guides"} className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4 text-sm font-bold">
+            <a className="underline underline-offset-2" href="/free-mock-exam/">{lang === "es" ? "Examen simulado gratis" : lang === "de" ? "Kostenlose Probeprüfung" : "Free mock exam"}</a>
+            <a className="underline underline-offset-2" href="/sectional-chart-practice/">{lang === "es" ? "Practicar cartas seccionales" : lang === "de" ? "Sectional-Karten üben" : "Sectional chart practice"}</a>
+            <a className="underline underline-offset-2" href="/can-i-fly-here/">{lang === "es" ? "¿Puedo volar aquí?" : lang === "de" ? "Darf ich hier fliegen?" : "Can I fly here?"}</a>
+            <a className="underline underline-offset-2" href="/pass-guide/">{lang === "es" ? "Guía para aprobar" : lang === "de" ? "Bestehens-Anleitung" : "Pass guide"}</a>
+            <a className="underline underline-offset-2" href="/numbers-cheat-sheet/">{lang === "es" ? "Hoja de números" : lang === "de" ? "Zahlen-Spickzettel" : "Numbers cheat sheet"}</a>
+          </nav>
           <p className="mt-6 border-t border-[var(--border)] pt-4 text-xs">
             {lang === "es" ? "Tus datos se guardan solo en tu dispositivo. Sin seguimiento, sin anuncios." : lang === "de" ? "Deine Daten bleiben nur auf deinem Gerät. Kein Tracking, keine Werbung." : "Your progress is stored only on your device. No tracking, no ads."}
           </p>
@@ -228,12 +236,12 @@ export function App() {
       </main>
 
       <nav aria-label={t.mainNavMobile} className="fixed inset-x-0 bottom-0 z-20 border-t border-[var(--border)] bg-[var(--surface)] pb-safe sm:hidden">
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-7">
           {nav.map((n) => (
             <button key={n.id} type="button" onClick={() => { setView(n.id); setSession(null); }}
               aria-current={view === n.id ? "page" : undefined} aria-label={n.label}
-              className={`flex flex-col items-center gap-0.5 px-1 py-2 text-[11px] font-semibold ${view === n.id ? "text-[var(--accent)]" : "text-[var(--dim)]"}`}>
-              <span aria-hidden className="text-base leading-none">{n.icon}</span><span className="w-full text-center">{n.short}</span>
+              className={`flex min-w-0 flex-col items-center gap-0.5 px-0.5 py-2 text-[10px] font-semibold leading-tight ${view === n.id ? "text-[var(--accent)]" : "text-[var(--dim)]"}`}>
+              <span aria-hidden className="text-base leading-none">{n.icon}</span><span className="w-full truncate text-center">{n.short}</span>
             </button>
           ))}
         </div>
@@ -331,9 +339,20 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
       </section>
 
       {/* PSI booking pause — where a learner planning a test sees it */}
-      <section className="rounded-3xl border-2 border-amber-400 bg-amber-50 p-6">
+      <section className="rounded-3xl border-2 border-amber-500 bg-amber-50 p-6 text-amber-950">
         <p className="text-lg font-extrabold">{L("Planning your test? Read this first", "¿Planeas tu examen? Lee esto primero", "Prüfung geplant? Erst das lesen")}</p>
         <p className="mt-1.5 leading-relaxed text-[15px]">{L("No FAA knowledge tests 23–25 Jan 2027. Book by 22 Jan or from 26 Jan — PSI's new Test Taker Portal launches 26 Jan 2027.", "No hay exámenes de conocimientos FAA del 23 al 25 ene 2027. Reserva antes del 22 ene o a partir del 26 ene: el nuevo Portal del Candidato de PSI se lanza el 26 ene 2027.", "Vom 23. bis 25. Jan. 2027 gibt es keine FAA-Wissensprüfungen. Buche bis 22. Jan. oder ab 26. Jan. — das neue PSI-Test-Taker-Portal startet am 26. Jan. 2027.")}</p>
+      </section>
+
+      {/* Free full mock — the funnel, no signup (W3) */}
+      <section className="rounded-3xl border-2 border-[var(--accent)] bg-[var(--surface)] p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-2xl font-extrabold">{L("Free 60-question timed mock", "Examen cronometrado gratis de 60 preguntas", "Kostenlose 60-Fragen-Probeprüfung mit Zeitlimit")}</p>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--dim)]">{L("Exactly like the real test: 60 questions, 120 minutes, 70% to pass, weighted to the current blueprint — then a topic-by-topic diagnostic report showing your weakest area and your margin. No account, no email. Your first full mock is free; unlimited mocks are in Lifetime.", "Exactamente como el examen real: 60 preguntas, 120 minutos, 70 % para aprobar, según el temario actual, y luego un informe diagnóstico por temas con tu área débil y tu margen. Sin cuenta ni correo. Tu primer examen completo es gratis; los ilimitados están en Lifetime.", "Genau wie die echte Prüfung: 60 Fragen, 120 Minuten, 70 % zum Bestehen, nach aktuellem Blueprint – danach ein Diagnose-Bericht pro Thema mit deiner Schwachstelle und deinem Abstand. Kein Konto, keine E-Mail. Deine erste volle Probeprüfung ist kostenlos; unbegrenzte sind in Lifetime.")}</p>
+          </div>
+          <button type="button" onClick={startMock} className="shrink-0 rounded-full bg-[var(--accent)] px-6 py-3.5 font-bold text-[var(--on-accent)]">{L("Start free mock →", "Empezar examen gratis →", "Kostenlose Probeprüfung starten →")}</button>
+        </div>
       </section>
 
       {/* Can I Fly Here? — free killer feature */}
@@ -421,10 +440,10 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
             </ul>
             <button type="button" onClick={startDiagnostic} className="mt-5 w-full rounded-full bg-white px-5 py-3 font-bold text-[var(--navy)]">{L("Start free test", "Empezar la prueba gratis", "Kostenlosen Test starten")}</button>
           </div>
-          <div className="rounded-3xl bg-white p-6 text-[var(--text)] shadow-xl">
+          <div className="rounded-3xl bg-white p-6 text-[#0a2540] shadow-xl">
             <p className="font-extrabold">{t.proLine}</p>
-            <p className="mono mt-1 text-3xl font-semibold">$14.99 <span className="text-base text-[var(--dim)] line-through">$19.99</span> <span className="text-sm font-bold text-[var(--accent)]">{L("launch price · until 23 Mar 2027", "precio de lanzamiento · hasta el 23 mar 2027", "Einführungspreis · bis 23. März 2027")}</span></p>
-            <p className="mt-1 text-sm text-[var(--dim)]">{L("One-time payment · No subscription · Yours until you pass", "Pago único · Sin suscripción · Tuyo hasta aprobar", "Einmalzahlung · Kein Abo · Deins bis zum Bestehen")}</p>
+            <p className="mono mt-1 text-3xl font-semibold">$14.99 <span className="text-base text-slate-600 line-through">$19.99</span> <span className="text-sm font-bold text-[#0369a1]">{L("launch price · until 23 Mar 2027", "precio de lanzamiento · hasta el 23 mar 2027", "Einführungspreis · bis 23. März 2027")}</span></p>
+            <p className="mt-1 text-sm text-slate-600">{L("One-time payment · No subscription · Yours until you pass", "Pago único · Sin suscripción · Tuyo hasta aprobar", "Einmalzahlung · Kein Abo · Deins bis zum Bestehen")}</p>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
               <li>{fmt(t.proAll, { n: QUESTIONS.length })}</li>
               <li>{t.proMocks}</li>
@@ -435,7 +454,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
               {pro ? t.proActive : `${t.unlockPro} — $14.99`}
             </button>
             {/* Voucher — launch code FLY5: $5 off the $19.99 full price (= $14.99). Checks the code only; never unlocks Pro and no payment is taken here (preview). */}
-            <div className="mt-4 border-t border-[var(--border)] pt-4">
+            <div className="mt-4 border-t border-slate-200 pt-4">
               <p className="text-sm font-extrabold">{L("Have a voucher code?", "¿Tienes un código de vale?", "Hast du einen Gutscheincode?")}</p>
               <div className="mt-2 flex gap-2">
                 <input
@@ -444,7 +463,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
                   onChange={(e) => setVoucherCode(e.target.value)}
                   placeholder={L("Enter code", "Escribe el código", "Code eingeben")}
                   aria-label={L("Voucher code", "Código de vale", "Gutscheincode")}
-                  className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold uppercase"
+                  className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold uppercase text-[#0a2540]"
                 />
                 <button
                   type="button"
@@ -459,15 +478,15 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
                       setVoucherMsg(L("That code doesn't work. Check the spelling and try again — or continue at the launch price of $14.99.", "Ese código no funciona. Revisa la ortografía e inténtalo de nuevo, o sigue con el precio de lanzamiento de $14,99.", "Dieser Code funktioniert nicht. Prüfe die Schreibweise und versuche es erneut — oder fahre mit dem Einführungspreis von $14,99 fort."));
                     }
                   }}
-                  className="shrink-0 rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-bold"
+                  className="shrink-0 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-[#0a2540]"
                 >
                   {L("Apply code", "Aplicar código", "Code einlösen")}
                 </button>
               </div>
-              {voucherMsg ? <p className={`mt-2 text-sm ${voucherOk ? "font-bold text-[var(--accent)]" : ""}`}>{voucherMsg}</p> : null}
-              <p className="mt-2 text-xs text-[var(--dim)]">{L("Store promo codes are redeemed in the App Store or Play Store, not here. This code only changes the price shown — it never unlocks Pro by itself, and no payment is taken on this website yet.", "Los códigos promocionales de la tienda se canjean en el App Store o Play Store, no aquí. Este código solo cambia el precio mostrado: nunca desbloquea Pro por sí solo, y en esta web aún no se cobra nada.", "Store-Gutscheincodes werden im App Store oder Play Store eingelöst, nicht hier. Dieser Code ändert nur den angezeigten Preis — er schaltet Pro nie allein frei, und auf dieser Website wird noch nichts bezahlt.")}</p>
+              {voucherMsg ? <p className={`mt-2 text-sm ${voucherOk ? "font-bold text-[#0369a1]" : "text-[#7f1d1d]"}`}>{voucherMsg}</p> : null}
+              <p className="mt-2 text-xs text-slate-600">{L("Store promo codes are redeemed in the App Store or Play Store, not here. This code only changes the price shown — it never unlocks Pro by itself, and no payment is taken on this website yet.", "Los códigos promocionales de la tienda se canjean en el App Store o Play Store, no aquí. Este código solo cambia el precio mostrado: nunca desbloquea Pro por sí solo, y en esta web aún no se cobra nada.", "Store-Gutscheincodes werden im App Store oder Play Store eingelöst, nicht hier. Dieser Code ändert nur den angezeigten Preis — er schaltet Pro nie allein frei, und auf dieser Website wird noch nichts bezahlt.")}</p>
             </div>
-            <p className="mt-2 text-center text-xs text-[var(--dim)]">{t.previewNote}</p>
+            <p className="mt-2 text-center text-xs text-slate-600">{t.previewNote}</p>
           </div>
         </div>
       </section>
@@ -563,6 +582,7 @@ function Learn({ t, lang }: { t: Record<string, string>; lang: Lang }) {
           </p>
         )}
       </section>
+      <CheatSheet lang={lang} />
       <input aria-label={t.searchLessons} placeholder={t.searchLessonsPh} value={q} onChange={(e) => setQ(e.target.value)}
         className="mt-4 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3" />
       <div className="mt-4 space-y-3">
@@ -940,7 +960,7 @@ function Practice({ t, lang, stats, pool, pro, goMock, startTopic, startChartGau
           <button type="button" onClick={startChartGauntlet} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold">{t.chartDrill}</button>
           <button type="button" onClick={startDue} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold">{t.reviewDue} ({stats.due})</button>
           <button type="button" onClick={startBookmarks} disabled={bookmarkedCount === 0}
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold disabled:opacity-50">
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold disabled:opacity-70">
             {t.bookmarked} ({bookmarkedCount})
           </button>
           <button type="button" className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold"
@@ -1026,7 +1046,7 @@ function LiveMetar({ lang }: { lang: Lang }) {
           placeholder="KORD" aria-label={L("Airport ICAO code", "Código OACI del aeropuerto", "Flughafen-ICAO-Code")}
           className="mono w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 font-bold uppercase sm:w-40" />
         <button type="button" onClick={fetchMetar} disabled={loading}
-          className="rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)] disabled:opacity-50">
+          className="rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)] disabled:opacity-70">
           {loading ? L("Loading…", "Cargando…", "Lädt…") : L("Get live METAR", "Obtener METAR en vivo", "Live-METAR abrufen")}
         </button>
         <a href="https://aviationweather.gov/" target="_blank" rel="noreferrer" className="self-center text-sm font-bold underline underline-offset-2">
@@ -1089,9 +1109,10 @@ function MockIntro({ t, lang, stats, pro, setPro, startMock }: { t: Record<strin
   );
 }
 
-function Quiz({ session, state, t, lang, onBookmark, onExit, onFinish }: {
+function Quiz({ session, state, t, lang, onBookmark, onExit, onFinish, onDrillTopic }: {
   session: Session; state: State; t: Record<string, string>; lang: Lang; onBookmark: (q: Question) => void; onExit: () => void;
   onFinish: (answers: { questionId: string; topic: string; correct: boolean }[], durationSec: number) => void;
+  onDrillTopic: (topic: Topic) => void;
 }) {
   const qs = session.questions;
   const [idx, setIdx] = useState(0);
@@ -1148,6 +1169,35 @@ function Quiz({ session, state, t, lang, onBookmark, onExit, onFinish }: {
         <p className="mt-2 max-w-2xl text-[var(--dim)]">
           {score >= 85 ? t.score85 : score >= 70 ? t.score70 : t.scoreLow}
         </p>
+        {(() => {
+          const ranked = [...byTopic].sort((a, b) => pct(a.correct, a.total) - pct(b.correct, b.total));
+          const weak = ranked[0]; const strong = ranked[ranked.length - 1];
+          const passLine = Math.ceil(qs.length * 0.7);
+          const margin = correctCount - passLine;
+          const L = (en: string, es: string, de: string) => (lang === "es" ? es : lang === "de" ? de : en);
+          return (
+            <section className="mt-5 rounded-3xl border-2 border-[var(--accent)] bg-[var(--surface)] p-5" aria-label={L("Diagnostic report", "Informe diagnóstico", "Diagnose-Bericht")}>
+              <h3 className="text-lg font-extrabold">{L("Your diagnostic report", "Tu informe diagnóstico", "Dein Diagnose-Bericht")}</h3>
+              <p className="mt-1.5 leading-relaxed">
+                {session.timed
+                  ? margin >= 0
+                    ? L(`You are ${margin} question(s) above the ${passLine}/${qs.length} pass line. ${score >= 85 ? "That is a real margin — repeat it on another day to trust it." : "That margin is thin: one hard chart set can erase it."}`, `Estás ${margin} pregunta(s) por encima de la línea de aprobado ${passLine}/${qs.length}. ${score >= 85 ? "Es un margen real: repítelo otro día para fiarte." : "Ese margen es fino: un bloque duro de cartas lo borra."}`, `Du liegst ${margin} Frage(n) über der Bestehenslinie ${passLine}/${qs.length}. ${score >= 85 ? "Das ist ein echter Abstand – wiederhole es an einem anderen Tag, um ihm zu trauen." : "Dieser Abstand ist dünn: Ein harter Chart-Block löscht ihn."}`)
+                    : L(`You are ${Math.abs(margin)} question(s) below the ${passLine}/${qs.length} pass line. Do not pay the test fee yet — fix the weakest topic first, then mock again.`, `Estás ${Math.abs(margin)} pregunta(s) bajo la línea de aprobado ${passLine}/${qs.length}. No pagues aún la tasa: corrige tu tema débil y repite el examen.`, `Du liegst ${Math.abs(margin)} Frage(n) unter der Bestehenslinie ${passLine}/${qs.length}. Zahl die Prüfungsgebühr noch nicht – korrigiere erst dein schwächstes Thema, dann wiederhole.`)
+                  : L("Short set, so treat this as a pointer, not a verdict. A full timed mock gives the real picture — your first one is free.", "Serie corta: tómalo como pista, no veredicto. Un examen cronometrado completo da la foto real; el primero es gratis.", "Kurze Serie – nimm das als Hinweis, nicht als Urteil. Eine volle Probeprüfung mit Zeitlimit gibt das echte Bild; die erste ist kostenlos.")}
+              </p>
+              {weak && strong && (
+                <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
+                  {L(`Weakest here: ${topicLabel(lang, weak.topic)} (${weak.correct}/${weak.total}). Strongest: ${topicLabel(lang, strong.topic)} (${strong.correct}/${strong.total}). Missed questions return automatically in review until you know them.`, `Más débil aquí: ${topicLabel(lang, weak.topic)} (${weak.correct}/${weak.total}). Más fuerte: ${topicLabel(lang, strong.topic)} (${strong.correct}/${strong.total}). Las falladas vuelven automáticamente en repaso hasta dominarlas.`, `Am schwächsten hier: ${topicLabel(lang, weak.topic)} (${weak.correct}/${weak.total}). Am stärksten: ${topicLabel(lang, strong.topic)} (${strong.correct}/${strong.total}). Verpasste Fragen kommen automatisch in der Wiederholung zurück, bis du sie kannst.`)}
+                </p>
+              )}
+              {weak && (
+                <button type="button" onClick={() => onDrillTopic(weak.topic)} className="mt-4 rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)]">
+                  {L(`Drill ${topicLabel(lang, weak.topic)} now →`, `Practicar ${topicLabel(lang, weak.topic)} ahora →`, `Jetzt ${topicLabel(lang, weak.topic)} üben →`)}
+                </button>
+              )}
+            </section>
+          );
+        })()}
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {byTopic.map((x) => (
             <div key={x.topic} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -1261,12 +1311,12 @@ function Quiz({ session, state, t, lang, onBookmark, onExit, onFinish }: {
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t.gradeAria}>
             <button type="button" aria-pressed={graded[q.id] === true}
               onClick={() => { setGraded((g) => ({ ...g, [q.id]: true })); setPicked((p) => ({ ...p, [q.id]: q.correct })); }}
-              className="rounded-xl px-4 py-2.5 font-bold text-white" style={{ background: "var(--green)", opacity: graded[q.id] === true ? 1 : 0.75 }}>
+              className="rounded-xl px-4 py-2.5 font-bold" style={{ color: "var(--on-green)", background: "var(--green)", opacity: graded[q.id] === true ? 1 : 0.75 }}>
               {t.knewIt}
             </button>
             <button type="button" aria-pressed={graded[q.id] === false}
               onClick={() => { setGraded((g) => ({ ...g, [q.id]: false })); setPicked((p) => ({ ...p, [q.id]: (q.correct + 1) % 3 })); }}
-              className="rounded-xl px-4 py-2.5 font-bold text-white" style={{ background: "var(--red)", opacity: graded[q.id] === false ? 1 : 0.75 }}>
+              className="rounded-xl px-4 py-2.5 font-bold" style={{ color: "var(--on-red)", background: "var(--red)", opacity: graded[q.id] === false ? 1 : 0.75 }}>
               {t.stillLearning}
             </button>
           </div>
@@ -1339,13 +1389,149 @@ function ReportWrong({ t, questionId }: { t: Record<string, string>; questionId:
       <input id={`report-${questionId}`} name="note" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)}
         placeholder={t.reportPh}
         className="min-w-56 flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm" />
-      <button type="submit" disabled={report.isPending} className="rounded-lg bg-[var(--text)] px-3 py-2 text-sm font-bold text-[var(--bg)] disabled:opacity-50">{t.sendReport}</button>
+      <button type="submit" disabled={report.isPending} className="rounded-lg bg-[var(--text)] px-3 py-2 text-sm font-bold text-[var(--bg)] disabled:opacity-70">{t.sendReport}</button>
       {reportError && <p role="alert" className="w-full text-sm font-semibold" style={{ color: "var(--red)" }}>{reportError}</p>}
     </form>
   );
 }
 
-function ProgressView({ t, lang, state, stats, startBookmarks }: { t: Record<string, string>; lang: Lang; state: State; stats: Stats; startBookmarks: () => void }) {
+
+// Numbers cheat sheet + operations-over-people matrix (W10). Original
+// wording; rules cited to 14 CFR Part 107. Printable via window.print().
+function CheatSheet({ lang }: { lang: Lang }) {
+  const L = (en: string, es: string, de: string) => (lang === "es" ? es : lang === "de" ? de : en);
+  const numbers: [string, string, string][] = [
+    ["400 ft AGL", L("Max altitude (higher only within 400 ft of a structure)", "Altura máxima (más solo a menos de 400 ft de una estructura)", "Max. Höhe (höher nur innerhalb von 400 ft einer Struktur)"), "107.51(b)"],
+    ["100 mph (87 kt)", L("Max groundspeed", "Velocidad máxima sobre el suelo", "Max. Geschwindigkeit über Grund"), "107.51(a)"],
+    ["3 SM · 500 ft · 2,000 ft", L("Visibility; below clouds; horizontal from clouds", "Visibilidad; bajo nubes; horizontal a nubes", "Sicht; unter Wolken; horizontal zu Wolken"), "107.51(c)(d)"],
+    ["55 lb", L("Max takeoff weight, everything included", "Peso máximo al despegue, todo incluido", "Max. Startgewicht, alles inklusive"), "107.3 / 107.51"],
+    ["0.55 lb", L("Registration threshold — register above this", "Umbral de registro: registra por encima", "Registrierungsschwelle – darüber registrieren"), "48.15 / 107.13"],
+    ["30 min", L("Twilight window before sunrise / after sunset (anti-collision light on)", "Ventana crepuscular antes del amanecer / tras el atardecer (luz anticolisión encendida)", "Dämmerungsfenster vor Sonnenaufgang / nach Sonnenuntergang (Antikollisionslicht an)"), "107.29"],
+    ["3 statute miles", L("Anti-collision light must be visible this far at night/twilight", "La luz anticolisión debe verse a esta distancia de noche/crepúsculo", "Antikollisionslicht muss nachts/in Dämmerung so weit sichtbar sein"), "107.29(b)"],
+    ["24 months", L("Recurrent training / knowledge test currency", "Vigencia de formación recurrente / examen", "Gültigkeit Auffrischung / Wissensprüfung"), "107.65"],
+    ["10 days", L("Report an accident to the FAA within this time", "Notifica un accidente a la FAA en este plazo", "Unfall der FAA innerhalb dieser Frist melden"), "107.9"],
+    ["$500 / serious injury", L("Accident report triggers: property damage over $500 or serious injury", "Motivos de informe: daños materiales sobre $500 o lesión grave", "Meldegründe: Sachschaden über 500 $ oder schwere Verletzung"), "107.9"],
+    ["60 Q · 120 min · 70%", L("The real test: 42 of 60 to pass, about $175, retake after 14 days", "El examen real: 42 de 60 para aprobar, unos $175, repetir a los 14 días", "Die echte Prüfung: 42 von 60 zum Bestehen, ca. 175 $, Wiederholung nach 14 Tagen"), "107.61 / ACS"],
+    ["0.04% · 8 hours", L("Alcohol limit; no flying within 8 hours of drinking", "Límite de alcohol; no volar en las 8 horas tras beber", "Alkoholgrenze; kein Flug innerhalb von 8 Stunden nach Alkohol"), "91.17 via 107.27"],
+  ];
+  const oop: [string, string, string][] = [
+    [L("Category 1", "Categoría 1", "Kategorie 1"), L("0.55 lb or less throughout, everything attached; no exposed rotating parts that could lacerate skin. No declaration or label needed.", "0,55 lb o menos durante todo el vuelo, todo incluido; sin partes giratorias expuestas que puedan cortar la piel. Sin declaración ni etiqueta.", "0,55 lb oder weniger während des ganzen Flugs, alles inklusive; keine freiliegenden rotierenden Teile, die Haut schneiden könnten. Keine Erklärung oder Kennzeichnung nötig."), "107.110"],
+    [L("Category 2", "Categoría 2", "Kategorie 2"), L("Injury on impact less severe than an 11 ft-lb rigid-object transfer; no lacerating parts; no safety defects. Needs FAA-accepted declaration of compliance + label.", "Lesión al impacto menos grave que una transferencia de 11 ft-lb de un objeto rígido; sin partes cortantes; sin defectos de seguridad. Necesita declaración de conformidad aceptada por la FAA + etiqueta.", "Verletzung beim Aufprall weniger schwer als eine 11-ft-lb-Übertragung eines starren Objekts; keine schneidenden Teile; keine Sicherheitsmängel. Braucht FAA-akzeptierte Konformitätserklärung + Kennzeichnung."), "107.115 / 107.120"],
+    [L("Category 3", "Categoría 3", "Kategorie 3"), L("Same idea at 25 ft-lb, declaration + label — and never over an open-air assembly; over people only in a closed/restricted site where everyone is on notice, or no sustained flight over non-participants.", "Lo mismo con 25 ft-lb, declaración + etiqueta, y nunca sobre una reunión al aire libre; sobre personas solo en sitio cerrado/restringido con todos avisados, o sin vuelo sostenido sobre no participantes.", "Gleiches Prinzip bei 25 ft-lb, Erklärung + Kennzeichnung – und nie über einer Versammlung im Freien; über Menschen nur in geschlossenem/beschränktem Bereich mit allen informiert, oder kein anhaltender Flug über Nichtbeteiligte."), "107.125 / 107.130"],
+    [L("Category 4", "Categoría 4", "Kategorie 4"), L("Part 21 airworthiness certificate, flown within its approved Flight Manual limits, which must not prohibit flight over people.", "Certificado de aeronavegabilidad Parte 21, volado dentro de los límites de su manual de vuelo aprobado, que no debe prohibir volar sobre personas.", "Lufttüchtigkeitszeugnis nach Part 21, geflogen innerhalb der genehmigten Flughandbuch-Grenzen, die Flug über Menschen nicht verbieten dürfen."), "107.140"],
+  ];
+  return (
+    <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5" aria-label={L("Numbers cheat sheet", "Hoja de números", "Zahlen-Spickzettel")}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="text-lg font-extrabold">{L("Numbers cheat sheet — the figures the test loves", "Hoja de números: las cifras que ama el examen", "Zahlen-Spickzettel – die Zahlen, die die Prüfung liebt")}</h3>
+          <p className="mt-1 text-sm text-[var(--dim)]">{L("Original summary, every line cited. Check the current rule before you fly — this sheet teaches, it does not authorise.", "Resumen original, cada línea citada. Comprueba la regla actual antes de volar: esta hoja enseña, no autoriza.", "Eigene Zusammenfassung, jede Zeile zitiert. Prüfe vor dem Flug die aktuelle Regel – dieses Blatt lehrt, es genehmigt nichts.")}</p>
+        </div>
+        <button type="button" onClick={() => window.print()} className="rounded-xl bg-[var(--text)] px-4 py-2.5 text-sm font-bold text-[var(--bg)]">
+          {L("🖨 Print cheat sheet", "🖨 Imprimir hoja", "🖨 Spickzettel drucken")}
+        </button>
+      </div>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <tbody>
+            {numbers.map(([n, what, cite]) => (
+              <tr key={n} className="border-t border-[var(--border)]">
+                <th scope="row" className="mono py-2.5 pr-3 font-bold">{n}</th>
+                <td className="py-2.5 pr-4">{what}</td>
+                <td className="mono whitespace-nowrap py-2.5 text-xs font-semibold text-[var(--accent)]">{cite}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h4 className="mt-6 font-extrabold">{L("Flying over people — the four categories (14 CFR 107.39 + Subpart D)", "Volar sobre personas: las cuatro categorías (14 CFR 107.39 + Subparte D)", "Flug über Menschen – die vier Kategorien (14 CFR 107.39 + Subpart D)")}</h4>
+      <p className="mt-1 text-sm text-[var(--dim)]">{L("Default rule: no flight over a person unless they are participating, under cover / in a stationary vehicle, or your operation fits a category below. Sustained flight over an open-air assembly in Categories 1, 2 and 4 also needs Remote ID (Part 89).", "Regla por defecto: no volar sobre una persona salvo que participe, esté bajo techo / en vehículo detenido, o tu operación encaje en una categoría. El vuelo sostenido sobre reunión al aire libre en Categorías 1, 2 y 4 también necesita Remote ID (Parte 89).", "Grundregel: kein Flug über einer Person, außer sie nimmt teil, ist unter Deckung / in stehendem Fahrzeug, oder dein Betrieb passt in eine Kategorie. Anhaltender Flug über einer Versammlung im Freien braucht in Kategorie 1, 2 und 4 zusätzlich Remote ID (Part 89).")}</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {oop.map(([cat, body, cite]) => (
+          <article key={cat} className="rounded-2xl bg-[var(--surface2)] p-4">
+            <p className="flex items-baseline justify-between gap-2"><span className="font-extrabold">{cat}</span><span className="mono text-xs font-semibold text-[var(--accent)]">{cite}</span></p>
+            <p className="mt-1.5 text-sm leading-relaxed">{body}</p>
+          </article>
+        ))}
+      </div>
+      <p className="mt-3 text-xs text-[var(--dim)]">{L("Sources: 14 CFR Part 107 (eCFR), FAA Advisory Circular 107-2A. Checked 29 Dec 2026. Independent study aid — not affiliated with the FAA.", "Fuentes: 14 CFR Parte 107 (eCFR), Circular de Asesoramiento FAA 107-2A. Revisado el 29 dic 2026. Ayuda independiente, sin afiliación con la FAA.", "Quellen: 14 CFR Part 107 (eCFR), FAA Advisory Circular 107-2A. Geprüft 29. Dez. 2026. Unabhängige Lernhilfe – nicht mit der FAA verbunden.")}</p>
+    </section>
+  );
+}
+
+// Honest readiness + study maths (U21/W12): readiness from several timed
+// mocks, weakest topic and margin — never one practice percentage.
+function ReadinessMaths({ lang, state, stats, onSavePlan }: {
+  lang: Lang; state: State; stats: Stats;
+  onSavePlan: (testDate: string, dailyGoal: number) => void;
+}) {
+  const L = (en: string, es: string, de: string) => (lang === "es" ? es : lang === "de" ? de : en);
+  const [testDate, setTestDate] = useState(state.settings.testDate ?? "");
+  const [dailyGoal, setDailyGoal] = useState(state.settings.dailyGoal ?? 20);
+  const recent = stats.mocks.slice(0, 3);
+  const mockAvg = recent.length ? Math.round(recent.reduce((a, m) => a + pct(m.correct, m.total), 0) / recent.length) : null;
+  const touched = stats.byTopic.reduce((a, x) => a + x.touched, 0);
+  const unseen = Math.max(0, QUESTIONS.length - touched);
+  const daysLeft = testDate ? Math.ceil((new Date(testDate + "T12:00:00").getTime() - Date.now()) / 86400000) : null;
+  const perDay = daysLeft !== null && daysLeft > 0 ? Math.ceil(unseen / daysLeft) : null;
+  const finishIn = dailyGoal > 0 && unseen > 0 ? Math.ceil(unseen / dailyGoal) : 0;
+  const verdict = mockAvg === null
+    ? L("No timed mock yet — one mock tells us more than any practice percentage. Your first full 60-question mock is free.", "Aún no hay examen cronometrado: uno dice más que cualquier porcentaje de práctica. Tu primer examen completo de 60 preguntas es gratis.", "Noch keine Probeprüfung mit Zeitlimit – eine sagt mehr als jede Übungsquote. Deine erste volle 60-Fragen-Probeprüfung ist kostenlos.")
+    : recent.length < 2
+      ? L(`One mock at ${mockAvg}% is a signal, not proof. Take a second timed mock on a different day before trusting it.`, `Un examen con ${mockAvg} % es una señal, no una prueba. Haz un segundo en otro día antes de fiarte.`, `Eine Probeprüfung mit ${mockAvg} % ist ein Signal, kein Beweis. Mach an einem anderen Tag eine zweite, bevor du dich darauf verlässt.`)
+      : mockAvg >= 85
+        ? L(`Strong: your last ${recent.length} timed mocks average ${mockAvg}% — a ${mockAvg - 70}-point margin over the 70% pass line. Keep the weakest topic warm and book the test.`, `Fuerte: tus últimos ${recent.length} exámenes promedian ${mockAvg} %, un margen de ${mockAvg - 70} puntos sobre el 70 %. Mantén caliente tu tema débil y reserva el examen.`, `Stark: Deine letzten ${recent.length} Probeprüfungen liegen im Schnitt bei ${mockAvg} % – ${mockAvg - 70} Punkte über der 70-%-Linie. Halte dein schwächstes Thema warm und buche die Prüfung.`)
+        : mockAvg >= 75
+          ? L(`Close: last ${recent.length} mocks average ${mockAvg}%, only ${mockAvg - 70} points over the pass line. One bad chart set can erase that — drill the weakest topic, then mock again.`, `Cerca: los últimos ${recent.length} exámenes promedian ${mockAvg} %, solo ${mockAvg - 70} puntos sobre la línea. Un mal bloque de cartas lo borra: practica tu tema débil y repite.`, `Knapp: Die letzten ${recent.length} Probeprüfungen liegen bei ${mockAvg} %, nur ${mockAvg - 70} Punkte über der Linie. Ein schlechter Chart-Block löscht das – übe dein schwächstes Thema und wiederhole.`)
+          : L(`Not yet: last ${recent.length} mocks average ${mockAvg}%. Aim for 85%+ twice before paying the ~$175 test fee — a retake costs another fee and 14 days.`, `Aún no: los últimos ${recent.length} exámenes promedian ${mockAvg} %. Busca 85 % o más dos veces antes de pagar los ~$175: repetir cuesta otra tasa y 14 días.`, `Noch nicht: Die letzten ${recent.length} Probeprüfungen liegen bei ${mockAvg} %. Ziele zweimal 85 % oder mehr an, bevor du die ca. 175 $ zahlst – eine Wiederholung kostet erneut und 14 Tage.`);
+  return (
+    <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5" aria-label={L("Honest readiness and study maths", "Preparación honesta y cuentas de estudio", "Ehrliche Bereitschaft und Lern-Rechnung")}>
+      <h3 className="text-xl font-extrabold">{L("Honest readiness — and the maths to test day", "Preparación honesta, y las cuentas hasta el examen", "Ehrliche Bereitschaft – und die Rechnung bis zum Prüfungstag")}</h3>
+      <p className="mt-2 leading-relaxed">{verdict}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl bg-[var(--surface2)] p-4">
+          <p className="mono text-3xl font-semibold">{mockAvg === null ? "—" : `${mockAvg}%`}</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">{L(`Average of last ${Math.max(recent.length, 0)} timed mock(s) · pass line 70%`, `Media de los últimos ${Math.max(recent.length, 0)} examen(es) cronometrado(s) · aprobado 70 %`, `Schnitt der letzten ${Math.max(recent.length, 0)} Probeprüfung(en) · Bestehenslinie 70 %`)}</p>
+        </div>
+        <div className="rounded-2xl bg-[var(--surface2)] p-4">
+          <p className="mono text-3xl font-semibold">{stats.weakest ? `${stats.weakest.acc}%` : "—"}</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">{stats.weakest ? L(`Weakest topic: ${topicLabel(lang, stats.weakest.topic)}`, `Tema más débil: ${topicLabel(lang, stats.weakest.topic)}`, `Schwächstes Thema: ${topicLabel(lang, stats.weakest.topic)}`) : L("Weakest topic appears after a few answers", "Tu tema débil aparece tras algunas respuestas", "Dein schwächstes Thema erscheint nach ein paar Antworten")}</p>
+        </div>
+        <div className="rounded-2xl bg-[var(--surface2)] p-4">
+          <p className="mono text-3xl font-semibold">{unseen}</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">{L(`of ${QUESTIONS.length} questions still unseen`, `de ${QUESTIONS.length} preguntas aún sin ver`, `von ${QUESTIONS.length} Fragen noch ungesehen`)}</p>
+        </div>
+      </div>
+      <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); onSavePlan(testDate, dailyGoal); }}>
+        <label className="text-sm font-bold">
+          {L("Your test date", "Fecha de tu examen", "Dein Prüfungstermin")}
+          <input type="date" value={testDate} onChange={(e) => setTestDate(e.target.value)}
+            className="mt-1 block rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-semibold" />
+        </label>
+        <label className="text-sm font-bold">
+          {L("Questions per day you can do", "Preguntas al día que puedes hacer", "Fragen pro Tag, die du schaffst")}
+          <input type="number" min={1} max={200} value={dailyGoal} onChange={(e) => setDailyGoal(Math.max(1, Number(e.target.value) || 1))}
+            className="mt-1 block w-32 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-semibold" />
+        </label>
+        <button type="submit" className="rounded-xl bg-[var(--text)] px-4 py-2.5 font-bold text-[var(--bg)]">{L("Save plan", "Guardar plan", "Plan speichern")}</button>
+      </form>
+      <p className="mt-3 leading-relaxed" aria-live="polite">
+        {unseen === 0
+          ? L("You have seen the whole bank. Now it is about mocks and review, not new questions.", "Ya viste todo el banco. Ahora toca exámenes y repaso, no preguntas nuevas.", "Du hast die ganze Bank gesehen. Jetzt zählen Probeprüfungen und Wiederholung, keine neuen Fragen.")
+          : daysLeft === null
+            ? L(`At ${dailyGoal} questions a day you finish the unseen ${unseen} in about ${finishIn} day(s). Add your test date and we will do the exact maths.`, `A ${dailyGoal} preguntas al día terminas las ${unseen} sin ver en unos ${finishIn} día(s). Añade tu fecha y hacemos la cuenta exacta.`, `Bei ${dailyGoal} Fragen am Tag schaffst du die ${unseen} ungesehenen in etwa ${finishIn} Tag(en). Trag deinen Termin ein, dann rechnen wir exakt.`)
+            : daysLeft <= 0
+              ? L("That date has passed — pick your real test date. Remember: no FAA tests 23–25 Jan 2027.", "Esa fecha ya pasó: elige tu fecha real. Recuerda: sin exámenes FAA del 23 al 25 ene 2027.", "Dieses Datum ist vorbei – wähle deinen echten Termin. Denk daran: keine FAA-Prüfungen 23.–25. Jan. 2027.")
+              : perDay !== null && perDay <= dailyGoal
+                ? L(`${unseen} unseen ÷ ${daysLeft} day(s) = ${perDay} answers a day finishes the bank by test day — inside your ${dailyGoal}/day. Leave the last 2 days for timed mocks only.`, `${unseen} sin ver ÷ ${daysLeft} día(s) = ${perDay} respuestas al día termina el banco antes del examen, dentro de tus ${dailyGoal}/día. Deja los últimos 2 días solo para exámenes cronometrados.`, `${unseen} ungesehen ÷ ${daysLeft} Tag(e) = ${perDay} Antworten am Tag schafft die Bank bis zum Prüfungstag – innerhalb deiner ${dailyGoal}/Tag. Lass die letzten 2 Tage nur für Probeprüfungen.`)
+                : L(`${unseen} unseen ÷ ${daysLeft} day(s) = ${perDay} answers a day — more than your ${dailyGoal}/day. Either raise the daily number or move the test date; cramming charts the night before does not work.`, `${unseen} sin ver ÷ ${daysLeft} día(s) = ${perDay} respuestas al día, más que tus ${dailyGoal}/día. Sube el número diario o mueve la fecha: empollar cartas la noche antes no funciona.`, `${unseen} ungesehen ÷ ${daysLeft} Tag(e) = ${perDay} Antworten am Tag – mehr als deine ${dailyGoal}/Tag. Erhöhe die Tageszahl oder verschiebe den Termin; Karten in der Nacht davor zu pauken funktioniert nicht.`)}
+      </p>
+      <p className="mt-2 text-xs text-[var(--dim)]">{L("Readiness here is an honest estimate from your own mocks, not a promise. The real test is 60 scored questions, 70% to pass.", "La preparación aquí es una estimación honesta de tus propios exámenes, no una promesa. El examen real son 60 preguntas puntuadas, 70 % para aprobar.", "Bereitschaft ist hier eine ehrliche Schätzung aus deinen eigenen Probeprüfungen, kein Versprechen. Die echte Prüfung: 60 gewertete Fragen, 70 % zum Bestehen.")}</p>
+    </section>
+  );
+}
+
+function ProgressView({ t, lang, state, stats, startBookmarks, onSavePlan }: { t: Record<string, string>; lang: Lang; state: State; stats: Stats; startBookmarks: () => void; onSavePlan: (testDate: string, dailyGoal: number) => void }) {
   const queryClient = useQueryClient();
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetError, setResetError] = useState("");
@@ -1391,6 +1577,7 @@ function ProgressView({ t, lang, state, stats, startBookmarks }: { t: Record<str
           </div>
         </div>
       </section>
+      <ReadinessMaths lang={lang} state={state} stats={stats} onSavePlan={onSavePlan} />
       <section>
         <h3 className="text-xl font-extrabold">{t.sessionHistory}</h3>
         {state.attempts.length === 0
@@ -1406,7 +1593,7 @@ function ProgressView({ t, lang, state, stats, startBookmarks }: { t: Record<str
         <h3 className="font-extrabold">{t.bookmarksReports}</h3>
         <p className="mt-1 text-sm text-[var(--dim)]">{bookmarked.length === 1 ? t.bookmarkedOne : fmt(t.bookmarkedMany, { n: bookmarked.length })} · {state.reportCount === 1 ? t.reportOne : fmt(t.reportMany, { n: state.reportCount })}</p>
         <button type="button" onClick={startBookmarks} disabled={bookmarked.length === 0}
-          className="mt-3 rounded-xl bg-[var(--text)] px-4 py-2.5 font-bold text-[var(--bg)] disabled:opacity-50">{t.drillBookmarks}</button>
+          className="mt-3 rounded-xl bg-[var(--text)] px-4 py-2.5 font-bold text-[var(--bg)] disabled:opacity-70">{t.drillBookmarks}</button>
       </section>
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <h3 className="font-extrabold">{t.exportBackup} / {t.restoreBackup}</h3>
@@ -1426,7 +1613,7 @@ function ProgressView({ t, lang, state, stats, startBookmarks }: { t: Record<str
         {!confirmReset
           ? <button type="button" onClick={() => setConfirmReset(true)} className="mt-3 rounded-xl border border-[var(--red)] px-4 py-2.5 font-bold" style={{ color: "var(--red)" }}>{t.resetBtn}</button>
           : <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => reset.mutate()} disabled={reset.isPending} className="rounded-xl px-4 py-2.5 font-bold text-white" style={{ background: "var(--red)" }}>{t.yesDelete}</button>
+              <button type="button" onClick={() => reset.mutate()} disabled={reset.isPending} className="rounded-xl px-4 py-2.5 font-bold" style={{ color: "var(--on-red)", background: "var(--red)" }}>{t.yesDelete}</button>
               <button type="button" onClick={() => setConfirmReset(false)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 font-bold">{t.cancel}</button>
             </div>}
       </section>

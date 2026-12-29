@@ -146,7 +146,7 @@ export function Paywall(props: PaywallProps) {
 const styles = StyleSheet.create({
   title: { fontSize: 18, fontWeight: "800", color: "#0a2540" },
   price: { fontSize: 28, fontWeight: "800", color: "#0a2540", marginTop: 6 },
-  launch: { fontSize: 14, fontWeight: "700", color: "#0284c7", marginTop: 2 },
+  launch: { fontSize: 14, fontWeight: "700", color: "#0369a1", marginTop: 2 },
   sub: { fontSize: 14, lineHeight: 20, color: "#5b6478", marginTop: 6 },
   feature: { fontSize: 14, lineHeight: 22, color: "#0a2540", marginTop: 2 },
   section: { fontSize: 14, fontWeight: "800", color: "#0a2540" },
