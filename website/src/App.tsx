@@ -245,6 +245,13 @@ export function App() {
             <a className="underline underline-offset-2" href="/pass-guide/">{lang === "es" ? "Guía para aprobar" : lang === "de" ? "Bestehens-Anleitung" : "Pass guide"}</a>
             <a className="underline underline-offset-2" href="/numbers-cheat-sheet/">{lang === "es" ? "Hoja de números" : lang === "de" ? "Zahlen-Spickzettel" : "Numbers cheat sheet"}</a>
           </nav>
+          <p className="mt-6 border-t border-[var(--border)] pt-4 text-xs">QrSortable · Einzelunternehmen · Nisha Das, Fahlenbacher Str. 33, 85296 Rohrbach, Germany · <a className="underline" href="mailto:app.desk@ik.me">app.desk@ik.me</a></p>
+          <nav aria-label="Legal" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+            <a className="underline underline-offset-2" href="/impressum/">Impressum / Legal notice</a>
+            <a className="underline underline-offset-2" href="/terms/">Terms / AGB</a>
+            <a className="underline underline-offset-2" href="/privacy/">Privacy</a>
+            <a className="underline underline-offset-2" href="/support/">Support</a>
+          </nav>
           <p className="mt-6 border-t border-[var(--border)] pt-4 text-xs">
             {lang === "es" ? "Tus datos se guardan solo en tu dispositivo. Sin seguimiento, sin anuncios." : lang === "de" ? "Deine Daten bleiben nur auf deinem Gerät. Kein Tracking, keine Werbung." : "Your progress is stored only on your device. No tracking, no ads."}
           </p>
