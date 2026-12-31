@@ -22,6 +22,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "start": "expo start",
+    "test": "node ../tests/uagprep-app.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "version": "1.0.3"

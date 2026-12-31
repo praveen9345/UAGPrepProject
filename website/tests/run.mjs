@@ -39,11 +39,16 @@ ok(QUESTIONS.every(q => new Set(q.choices.map(c => c.trim().toLowerCase())).size
 eq(FREE_QUESTIONS.length, 100, "free pool 100");
 eq(Object.values(TOPIC_WEIGHT).reduce((a, b) => a + b, 0), 100, "topic weights sum 100");
 
-// 2. Chart drills: 5 regions, images exist, chart questions valid
+// 2. Chart drills: 5 regions, images exist, chart questions valid.
+// Chart images are AVIF (CRF 45, 1200x1200) since Dec 31, 2026: the old
+// JPGs (423-540 kB) breached the 250 kB single-image cap and re-encoding
+// them as JPG/WebP only made them bigger (already near-optimal). AVIF
+// CRF 45 keeps the small chart text legible (verified visually side by
+// side) and lands at 185-249 kB — inside the hard cap.
 for (const r of ["chicago", "denver", "newyork", "losangeles", "dallas"]) {
-  const p = path.join(web, "src/assets", `${r}-sectional-excerpt.jpg`);
+  const p = path.join(web, "src/assets", `${r}-sectional-excerpt.avif`);
   ok(fs.existsSync(p) && fs.statSync(p).size > 50000, `chart image exists ${r}`);
-  ok(fs.statSync(p).size < 700000, `chart image compressed ${r} (${Math.round(fs.statSync(p).size / 1024)}KB)`);
+  ok(fs.statSync(p).size < 250 * 1024, `chart image within 250 kB cap ${r} (${Math.round(fs.statSync(p).size / 1024)}KB)`);
 }
 const chartQs = QUESTIONS.filter(q => q.chart);
 ok(chartQs.length >= 15, `chart questions >=15 (got ${chartQs.length})`);
@@ -181,7 +186,7 @@ eq(localeFromAcceptLanguage("fr-FR"), "en_US", "locale default en");
 // Mocked Mollie fetch (records every call; never touches the network)
 const mockRes = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 let mollieCalls = [];
-let mollieMode = "paid"; // paid | open | throw | notfound
+let mollieMode = "paid"; // paid | open | throw | notfound | refunded | partial
 const savedFetch = globalThis.fetch;
 globalThis.fetch = async (input, init) => {
   const url = String(input);
@@ -193,7 +198,10 @@ globalThis.fetch = async (input, init) => {
   if (url.includes("/v2/payments/")) {
     const id = url.split("/v2/payments/")[1].split("?")[0];
     if (mollieMode === "notfound" || id === "tr_fake") return mockRes(404, { status: 404, title: "Not Found" });
-    return mockRes(200, { id, status: mollieMode === "open" ? "open" : "paid", metadata: { email: "buyer@example.com", product: "uagprep" }, amount: { value: "14.99", currency: "USD" } });
+    // Mollie keeps status "paid" after a refund; amountRefunded is the signal.
+    const amountRefunded = mollieMode === "refunded" ? "14.99" : mollieMode === "partial" ? "5.00" : "0.00";
+    const amountRemaining = mollieMode === "refunded" ? "0.00" : mollieMode === "partial" ? "9.99" : "14.99";
+    return mockRes(200, { id, status: mollieMode === "open" ? "open" : "paid", metadata: { email: "buyer@example.com", product: "uagprep" }, amount: { value: "14.99", currency: "USD" }, amountRefunded, amountRemaining });
   }
   throw new Error("unexpected fetch " + url);
 };
@@ -268,6 +276,47 @@ async function callWorker(kv, { method = "GET", path, body, headers = {}, key = 
   mollieMode = "open";
   const r2 = await callWorker(kv, { path: "/api/pay/verify?payment=tr_open" });
   eq(r2.data.paid, false, "verify open paid:false");
+}
+
+// Refund auto-revoke: Mollie keeps status "paid" after a refund, so a FULL
+// refund must revoke the paid record; a partial refund keeps access.
+{
+  // Webhook with a fully refunded payment revokes the record + lookup.
+  const kv = makeKV(); mollieMode = "paid";
+  await callWorker(kv, { method: "POST", path: "/api/pay/webhook", body: "id=tr_paid", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  ok(kv.store.has("paid:uag:buyer@example.com"), "refund setup: record exists");
+  mollieMode = "refunded";
+  const r = await callWorker(kv, { method: "POST", path: "/api/pay/webhook", body: "id=tr_paid", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  eq(r.status, 200, "webhook refunded 200");
+  ok(!kv.store.has("paid:uag:buyer@example.com"), "webhook refunded revokes record");
+  ok(!kv.store.has("pay:tr_paid"), "webhook refunded removes lookup");
+  // Partial refund keeps access.
+  const kv2 = makeKV(); mollieMode = "paid";
+  await callWorker(kv2, { method: "POST", path: "/api/pay/webhook", body: "id=tr_paid", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  mollieMode = "partial";
+  const r2 = await callWorker(kv2, { method: "POST", path: "/api/pay/webhook", body: "id=tr_paid", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  eq(r2.status, 200, "webhook partial refund 200");
+  ok(kv2.store.has("paid:uag:buyer@example.com"), "webhook partial refund keeps record");
+  // Verify with a fully refunded payment revokes + paid:false.
+  const kv3 = makeKV(); mollieMode = "paid";
+  await callWorker(kv3, { path: "/api/pay/verify?payment=tr_paid&device=dev1" });
+  mollieMode = "refunded";
+  const r3 = await callWorker(kv3, { path: "/api/pay/verify?payment=tr_paid" });
+  eq(r3.data.paid, false, "verify refunded paid:false");
+  ok(!kv3.store.has("paid:uag:buyer@example.com"), "verify refunded revokes record");
+  // Status re-validates: a stored record whose payment was refunded is revoked.
+  const kv4 = makeKV(); mollieMode = "paid";
+  await callWorker(kv4, { path: "/api/pay/verify?payment=tr_paid&device=dev1" });
+  mollieMode = "refunded";
+  const r4 = await callWorker(kv4, { path: "/api/pay/status?email=buyer@example.com" });
+  eq(r4.data.paid, false, "status refunded paid:false");
+  ok(!kv4.store.has("paid:uag:buyer@example.com"), "status refunded revokes record");
+  // Status fails open when Mollie is down.
+  const kv5 = makeKV(); mollieMode = "paid";
+  await callWorker(kv5, { path: "/api/pay/verify?payment=tr_paid&device=dev1" });
+  mollieMode = "throw";
+  const r5 = await callWorker(kv5, { path: "/api/pay/status?email=buyer@example.com" });
+  eq(r5.data.paid, true, "status Mollie down keeps paid (fail open)");
 }
 
 // Status route + 5-device limit + remove frees a slot
@@ -349,6 +398,24 @@ async function callWorker(kv, { method = "GET", path, body, headers = {}, key = 
   ok(!app.includes("t.previewNoPay"), "no preview-no-pay note in App");
   ok((app.match(/<PayForm/g) ?? []).length >= 2, "PayForm rendered in Home + MockIntro");
   ok(!/no payment is taken on this website yet/i.test(app), "no stale 'no payment taken here' copy in App");
+}
+
+// 13. Pro is re-validated on load (regression: Dec 31, 2026 — the Pro flag
+// lived in localStorage and was never re-checked, so flipping it granted
+// Pro without paying). On load, stored Pro must be confirmed against the
+// worker (GET /api/pay/status via pay.checkPaid); a definitive "not paid"
+// clears Pro and the stored email, a failed check fails open (keeps Pro),
+// and Pro with no paid email on file is cleared.
+{
+  const checkPaidUses = (app.match(/pay\.checkPaid\(/g) ?? []).length;
+  ok(checkPaidUses >= 2, `checkPaid used on load as well as restore (got ${checkPaidUses})`);
+  ok(/proRevalidated/.test(app), "load-time Pro re-validation effect exists");
+  ok(/checkPaid\(email, deviceId\)/.test(app), "re-validation checks the stored paid email");
+  ok(/if \(!r\.paid\)[\s\S]{0,200}setPro\.mutate\(false\)/.test(app), "re-validation clears Pro when the worker says not paid");
+  ok(/api\.setPaidEmail\(\{ email: null \}\)/.test(app), "re-validation clears the stored paid email when not paid");
+  ok(/pay\.setPaidEmail\(null\)/.test(app), "re-validation clears the browser paid-email key when not paid");
+  ok(/if \(!email\)[\s\S]{0,200}setPro\.mutate\(false\)/.test(app), "Pro with no paid email on file is cleared");
+  ok(/fail open, keep Pro/.test(app), "re-validation fails open when the worker is unreachable");
 }
 
 // Worker bundle builds and lands in dist/

@@ -2,8 +2,10 @@
 // One codebase, two projects: the app wrapper passes its bank, exam config,
 // languages, labels, colours and extras. Progress lives in AsyncStorage
 // (fully offline). Paywall: RevenueCat entitlement when configured; a clearly
-// labelled preview unlock in test builds (never a real purchase).
-// Purchase/restore never fail silently: errors go to the `notice` banner.
+// labelled preview unlock in DEV builds only (__DEV__) — never a real
+// purchase, and never available in a release build (see the __DEV__ gating
+// on `preview` below). Purchase/restore never fail silently: errors go to
+// the `notice` banner.
 // Chart tab: region switch (Chicago / Denver / New York / Los Angeles /
 // Dallas–Fort Worth). Home shows the PSI booking-pause note (ui.psiNote).
 import React, { useEffect, useMemo, useState } from "react";
@@ -155,10 +157,16 @@ export function Trainer({ config }: { config: TrainerConfig }) {
   // Full app = RevenueCat "uagprep_lifetime" entitlement OR the
   // clearly-labelled preview unlock — AND, for the paid path, this
   // device must be within the 5-device limit. The preview unlock
-  // bypasses the device limit (test builds only). The device list is
+  // bypasses the device limit (dev builds only). The device list is
   // stored on this device only until the server exists — see
   // deviceLimit.ts. Do not claim cross-device enforcement yet.
-  const isPro = preview || (entitled && !deviceLimitReached);
+  // The preview flag counts ONLY in dev builds (__DEV__): gating on
+  // "RevenueCat not configured" (the old behaviour) would have offered
+  // a free unlock in any shipped build where RevenueCat failed to
+  // configure. In a release build `preview` is always ignored here,
+  // even if a flag was persisted from a dev build (it is cleared on
+  // load — see the load effect below).
+  const isPro = (__DEV__ && preview) || (entitled && !deviceLimitReached);
   const selectedChartImage = config.chartImages?.[chartRegion] ?? config.chartImage;
 
   useEffect(() => {
@@ -172,7 +180,13 @@ export function Trainer({ config }: { config: TrainerConfig }) {
         const l = typeof s.settings.language === "string" ? s.settings.language : config.defaultLang;
         setLang(l);
         if (typeof s.settings.bundesland === "string") setBundesland(s.settings.bundesland);
-        if (s.settings.previewUnlocked) setPreview(true);
+        if (__DEV__) {
+          if (s.settings.previewUnlocked) setPreview(true);
+        } else if (s.settings.previewUnlocked) {
+          // A preview flag persisted from a dev build must never unlock
+          // a release build: clear it (and do not set preview).
+          await persist({ ...s, settings: { ...s.settings, previewUnlocked: false } });
+        }
         if (s.settings.onboarded === true) setOnboarded(true);
         const ent = await checkEntitlement(config.entitlementId);
         setEntitled(ent.entitled);
@@ -778,12 +792,12 @@ export function Trainer({ config }: { config: TrainerConfig }) {
                 />
               )}
               {!isPro && deviceLimitReached ? devicesBlock : null}
-              {!purchasesReady && !isPro ? (
+              {__DEV__ && !purchasesReady && !isPro ? (
                 <Pressable style={[styles.primary, { backgroundColor: config.accent, marginTop: 12 }]} onPress={async () => { const n = { ...state, settings: { ...state.settings, previewUnlocked: !preview } }; setPreview(!preview); await persist(n); }}>
                   <Text style={styles.primaryText}>{preview ? "✓ Preview unlocked" : `${L("unlock")} (preview)`}</Text>
                 </Pressable>
               ) : null}
-              <Text style={[styles.dim, { marginTop: 8 }]}>{L("previewNote")}</Text>
+              {__DEV__ ? <Text style={[styles.dim, { marginTop: 8 }]}>{L("previewNote")}</Text> : null}
             </View>
             <Text style={styles.section}>{L("reset")}</Text>
             {confirmReset ? (

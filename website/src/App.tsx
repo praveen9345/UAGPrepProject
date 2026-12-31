@@ -21,11 +21,11 @@ import { BANK_TARGET, FREE_COUNT, FREE_TOPIC_COUNTS, TOPICS, TOPIC_COUNTS, TOPIC
 let bankPromise: Promise<typeof import("./data/questions")> | null = null;
 const loadBank = () => (bankPromise ??= import("./data/questions"));
 import { LANGS, TOPIC_LABELS, UI, chartSpotsFor, legendFor, lessonsFor, metarsFor, type Lang } from "./data/content";
-import chicagoExcerpt from "./assets/chicago-sectional-excerpt.jpg";
-import denverExcerpt from "./assets/denver-sectional-excerpt.jpg";
-import newyorkExcerpt from "./assets/newyork-sectional-excerpt.jpg";
-import losangelesExcerpt from "./assets/losangeles-sectional-excerpt.jpg";
-import dallasExcerpt from "./assets/dallas-sectional-excerpt.jpg";
+import chicagoExcerpt from "./assets/chicago-sectional-excerpt.avif";
+import denverExcerpt from "./assets/denver-sectional-excerpt.avif";
+import newyorkExcerpt from "./assets/newyork-sectional-excerpt.avif";
+import losangelesExcerpt from "./assets/losangeles-sectional-excerpt.avif";
+import dallasExcerpt from "./assets/dallas-sectional-excerpt.avif";
 const FlyHere = lazy(() => import("./FlyHere")); // code-split: only loaded when opened
 import logo from "./assets/logo.webp";
 
@@ -93,6 +93,38 @@ export function App() {
     }).catch(() => {
       window.history.replaceState({}, "", window.location.pathname);
       setNotice(t.payFailed);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
+
+  // Pro re-validation on load: the Pro flag lives in localStorage and was
+  // never re-checked — flipping it granted Pro without paying. On load, a
+  // stored Pro is only kept when the worker confirms the stored paid email
+  // is still paid (checkPaid = GET /api/pay/status). A definitive "not
+  // paid" clears Pro and the stored email; a failed check (worker down,
+  // secrets not set yet) fails open and keeps Pro, so a paying user is
+  // never locked out by a transient. Pro with no paid email on file cannot
+  // be validated and is cleared — the only legitimate Pro paths (Mollie
+  // return, restore) always store the paid email.
+  const proRevalidated = useRef(false);
+  useEffect(() => {
+    if (proRevalidated.current || !state) return;
+    if (!state.settings.pro) return;
+    proRevalidated.current = true;
+    const email = state.paidEmail;
+    if (!email) {
+      // No purchase on file: the flag could only have been flipped by hand.
+      setPro.mutate(false);
+      return;
+    }
+    const deviceId = pay.getDeviceId();
+    void pay.checkPaid(email, deviceId).then((r) => {
+      if (!r.paid) {
+        pay.setPaidEmail(null);
+        void api.setPaidEmail({ email: null }).then(() => setPro.mutate(false));
+      }
+    }).catch(() => {
+      // Worker unreachable (e.g. secrets not set yet): fail open, keep Pro.
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
