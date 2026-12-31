@@ -145,6 +145,221 @@ if (fs.existsSync(dist)) {
   ok(total < 6 * 1048576, "dist total <6MB");
 } else console.log("dist not built — perf budget skipped");
 
+// 11. Mollie payments — mocked fetch + in-memory KV, no network, no real keys
+const payEntry = path.join(here, ".entry-pay.ts");
+fs.writeFileSync(payEntry, `
+export { computeAmount, normalizeEmail, isLaunchPrice, localeFromAcceptLanguage } from "../worker/validate";
+export { CONFIG } from "../worker/config";
+export { default as worker } from "../worker/_worker";
+`);
+const payOut = path.join(here, ".bundle-pay.cjs");
+execFileSync(path.join(web, "node_modules/.bin/esbuild"), [payEntry, "--bundle", "--platform=node", "--format=cjs", `--outfile=${payOut}`], { stdio: "pipe" });
+const PAY = await import(payOut);
+const { computeAmount, normalizeEmail, isLaunchPrice, localeFromAcceptLanguage, CONFIG, worker } = PAY;
+
+// Price maths: launch until 2027-03-23 inclusive, regular after
+eq(computeAmount(new Date("2026-12-31T12:00:00Z")), "14.99", "launch price Dec 2026");
+eq(computeAmount(new Date("2027-03-23T23:59:59Z")), "14.99", "launch price on 2027-03-23");
+eq(computeAmount(new Date("2027-03-24T00:00:00Z")), "19.99", "regular price on 2027-03-24");
+ok(isLaunchPrice(new Date("2027-03-23T00:00:00Z")) && !isLaunchPrice(new Date("2027-03-24T00:00:00Z")), "launch boundary inclusive");
+// Voucher FLY5: $5 off regular only
+eq(computeAmount(new Date("2027-03-24T00:00:00Z"), "FLY5"), "14.99", "FLY5 on regular = $14.99");
+eq(computeAmount(new Date("2027-03-23T12:00:00Z"), "FLY5"), "14.99", "FLY5 on launch stays $14.99");
+eq(computeAmount(new Date("2027-03-24T00:00:00Z"), "WRONG"), "19.99", "wrong voucher ignored");
+eq(computeAmount(new Date("2027-03-24T00:00:00Z"), "fly5"), "14.99", "lowercase fly5 works");
+eq(computeAmount(new Date("2027-03-24T00:00:00Z"), "  FLY5  "), "14.99", "trimmed FLY5 works");
+// Email validation
+eq(normalizeEmail("  Buyer@Example.COM "), "buyer@example.com", "email lowercase+trim");
+for (const bad of ["nope", "a@b", "a@b.c", "@x.com", "a b@c.com", "", "a@.com", "x".repeat(250) + "@example.com"]) {
+  eq(normalizeEmail(bad), null, `invalid email rejected: ${String(bad).slice(0, 20)}`);
+}
+// Locale mapping
+eq(localeFromAcceptLanguage("de-DE,de;q=0.9"), "de_DE", "locale de");
+eq(localeFromAcceptLanguage("es-ES"), "es_ES", "locale es");
+eq(localeFromAcceptLanguage("fr-FR"), "en_US", "locale default en");
+
+// Mocked Mollie fetch (records every call; never touches the network)
+const mockRes = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+let mollieCalls = [];
+let mollieMode = "paid"; // paid | open | throw | notfound
+const savedFetch = globalThis.fetch;
+globalThis.fetch = async (input, init) => {
+  const url = String(input);
+  mollieCalls.push({ url, init });
+  if (mollieMode === "throw") throw new Error("network down");
+  if (url.endsWith("/v2/payments") && init?.method === "POST") {
+    return mockRes(201, { id: "tr_test123", status: "open", _links: { checkout: { href: "https://www.mollie.com/checkout/test" } } });
+  }
+  if (url.includes("/v2/payments/")) {
+    const id = url.split("/v2/payments/")[1].split("?")[0];
+    if (mollieMode === "notfound" || id === "tr_fake") return mockRes(404, { status: 404, title: "Not Found" });
+    return mockRes(200, { id, status: mollieMode === "open" ? "open" : "paid", metadata: { email: "buyer@example.com", product: "uagprep" }, amount: { value: "14.99", currency: "USD" } });
+  }
+  throw new Error("unexpected fetch " + url);
+};
+const makeKV = () => {
+  const m = new Map();
+  return { store: m, get: async (k) => (m.has(k) ? m.get(k) : null), put: async (k, v) => { m.set(k, v); }, delete: async (k) => { m.delete(k); } };
+};
+const PLACEHOLDER_KEY = "test_00000000000000000000000000000000";
+async function callWorker(kv, { method = "GET", path, body, headers = {}, key = PLACEHOLDER_KEY } = {}) {
+  const init = { method, headers: { ...headers } };
+  if (body !== undefined) { init.body = typeof body === "string" ? body : JSON.stringify(body); if (!init.headers["Content-Type"]) init.headers["Content-Type"] = "application/json"; }
+  const res = await worker.fetch(new Request(`https://uagprep.pages.dev${path}`, init), { MOLLIE_API_KEY: key, PAID: kv });
+  let data = null; try { data = await res.json(); } catch { /* no body */ }
+  return { status: res.status, data };
+}
+
+// Create route: returns checkoutUrl, calls Mollie with the right payload
+{
+  const kv = makeKV(); mollieCalls = []; mollieMode = "paid";
+  const r = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "Buyer@Example.com" }, headers: { "Accept-Language": "de-DE" } });
+  eq(r.status, 200, "create 200");
+  eq(r.data.checkoutUrl, "https://www.mollie.com/checkout/test", "create returns checkoutUrl");
+  eq(mollieCalls.length, 1, "create calls Mollie once");
+  const sent = JSON.parse(mollieCalls[0].init.body);
+  eq(sent.amount, { value: "14.99", currency: "USD" }, "create amount USD 14.99");
+  eq(sent.metadata, { email: "buyer@example.com", product: "uagprep" }, "create metadata email+product");
+  eq(sent.redirectUrl, "https://uagprep.pages.dev/?paid=1&payment={id}", "create redirectUrl");
+  eq(sent.webhookUrl, "https://uagprep.pages.dev/api/pay/webhook", "create webhookUrl");
+  eq(sent.locale, "de_DE", "create locale de_DE");
+  ok(mollieCalls[0].init.headers.Authorization === `Bearer ${PLACEHOLDER_KEY}`, "create uses Bearer key");
+  const bad = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "not-an-email" } });
+  eq(bad.status, 400, "create bad email 400");
+  eq(bad.data.error, "invalid_email", "create bad email code");
+  const noKey = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "a@b.com" }, key: null });
+  eq(noKey.status, 503, "create missing key 503");
+  eq(noKey.data.error, "payment_unavailable", "create missing key code");
+  const xorig = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "a@b.com" }, headers: { Origin: "https://evil.example" } });
+  eq(xorig.status, 403, "create cross-origin 403");
+  const other = await callWorker(kv, { path: "/something-else" });
+  eq(other.status, 404, "non-pay path 404");
+}
+
+// Webhook fetch-to-confirm
+{
+  const kv = makeKV(); mollieMode = "paid";
+  const r = await callWorker(kv, { method: "POST", path: "/api/pay/webhook", body: "id=tr_paid", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  eq(r.status, 200, "webhook paid 200");
+  const rec = JSON.parse(kv.store.get("paid:uag:buyer@example.com") ?? "null");
+  ok(rec && rec.paymentId === "tr_paid", "webhook paid writes KV record");
+  ok(kv.store.get("pay:tr_paid") !== undefined, "webhook writes payment lookup");
+  mollieMode = "open";
+  const r2 = await callWorker(kv, { method: "POST", path: "/api/pay/webhook", body: "id=tr_open", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  eq(r2.status, 200, "webhook open 200");
+  ok(kv.store.get("paid:uag:buyer@example.com") && !kv.store.has("pay:tr_open"), "webhook open writes nothing");
+  mollieMode = "notfound";
+  const r3 = await callWorker(kv, { method: "POST", path: "/api/pay/webhook", body: "id=tr_fake", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  eq(r3.status, 200, "webhook fake id 200 (no retry)");
+  ok(!kv.store.has("pay:tr_fake"), "webhook fake id writes nothing");
+  mollieMode = "throw";
+  const r4 = await callWorker(kv, { method: "POST", path: "/api/pay/webhook", body: "id=tr_paid", headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  eq(r4.status, 503, "webhook Mollie fetch fails 503 (retry)");
+}
+
+// Verify route
+{
+  const kv = makeKV(); mollieMode = "paid";
+  const r = await callWorker(kv, { path: "/api/pay/verify?payment=tr_paid&device=dev1" });
+  eq(r.status, 200, "verify 200");
+  eq(r.data, { paid: true, email: "buyer@example.com" }, "verify paid true + email");
+  const rec = JSON.parse(kv.store.get("paid:uag:buyer@example.com") ?? "null");
+  ok(rec && rec.devices.some((d) => d.id === "dev1"), "verify registers device");
+  mollieMode = "open";
+  const r2 = await callWorker(kv, { path: "/api/pay/verify?payment=tr_open" });
+  eq(r2.data.paid, false, "verify open paid:false");
+}
+
+// Status route + 5-device limit + remove frees a slot
+{
+  const kv = makeKV(); mollieMode = "paid";
+  await callWorker(kv, { path: "/api/pay/verify?payment=tr_paid&device=dev1" });
+  const missing = await callWorker(kv, { path: "/api/pay/status?email=nobody@example.com" });
+  eq(missing.data, { paid: false }, "status unknown email paid:false");
+  for (const d of ["dev2", "dev3", "dev4", "dev5"]) {
+    const r = await callWorker(kv, { path: `/api/pay/status?email=buyer@example.com&device=${d}` });
+    eq(r.data.paid, true, `status ${d} paid`);
+  }
+  const sixth = await callWorker(kv, { path: "/api/pay/status?email=buyer@example.com&device=dev6" });
+  eq(sixth.data.deviceLimit, true, "6th device rejected");
+  eq(sixth.data.devices, 5, "6th device sees 5 devices");
+  const rem = await callWorker(kv, { method: "POST", path: "/api/pay/device/remove", body: { email: "buyer@example.com", deviceId: "dev2" } });
+  eq(rem.data, { ok: true, devices: 4 }, "remove device leaves 4");
+  const retry = await callWorker(kv, { path: "/api/pay/status?email=buyer@example.com&device=dev6" });
+  eq(retry.data.deviceLimit, undefined, "removed slot lets 6th device in");
+  eq(retry.data.devices, 5, "device count back to 5");
+}
+
+// Rate limit: 11th create in an hour -> 429
+{
+  const kv = makeKV(); mollieMode = "paid";
+  let last = 0;
+  for (let i = 0; i < 11; i++) {
+    const r = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "buyer@example.com" } });
+    last = r.status;
+  }
+  eq(last, 429, "11th create/hour 429");
+}
+
+// i18n parity for the NEW pay keys (all 3 languages, no empty strings)
+{
+  const payKeys = ["payEmailLabel", "payEmailPlaceholder", "payWithMollie", "payVoucherLabel", "payVoucherPlaceholder", "payError", "payFailed", "payCanceled", "paySuccess", "restoreTitle", "restoreButton", "restoreNotFound", "deviceLimit", "removeDevice", "payingRedirect"];
+  for (const k of payKeys) for (const l of langs) ok(typeof UI[l][k] === "string" && UI[l][k].trim().length > 0, `pay key ${k} present in ${l}`);
+}
+
+// Forbidden strings: no QrSortable / profile / org / real-key values in src + worker.
+// NOTE: one pre-existing footer line in src/App.tsx ("QrSortable ·
+// Einzelunternehmen · Nisha Das …") is the provider name Nisha authorised
+// Dec 30, 2026 for the Mollie verification pages — display text, NOT a
+// Mollie org/profile ID or API key, and not part of the payment code. The
+// scan below allows exactly that one known line and fails on any other
+// "qrsortable" mention anywhere in src/ or worker/.
+{
+  const forbidden = [/pfl_/, /test_dHar/, /live_[A-Za-z0-9]{20,}/, /org_\d+/];
+  const scanDir = (dir) => {
+    for (const f of fs.readdirSync(dir, { recursive: true })) {
+      const p = path.join(dir, f);
+      if (!fs.statSync(p).isFile()) continue;
+      const text = fs.readFileSync(p, "utf8");
+      for (const re of forbidden) ok(!re.test(text), `forbidden ${re} absent in ${path.relative(web, p)}`);
+    }
+  };
+  scanDir(path.join(web, "src"));
+  scanDir(path.join(web, "worker"));
+  const appText = fs.readFileSync(path.join(web, "src/App.tsx"), "utf8");
+  const qrHits = appText.match(/qrsortable/gi) ?? [];
+  eq(qrHits.length, 1, "exactly one pre-existing QrSortable footer mention in App.tsx");
+  ok(appText.includes("QrSortable · Einzelunternehmen"), "that one mention is the authorised provider footer line");
+  for (const f of ["src/api.ts", "src/pay.ts", "src/data/content.ts"]) {
+    ok(!/qrsortable/i.test(fs.readFileSync(path.join(web, f), "utf8")), `no qrsortable in ${f}`);
+  }
+  const workerText = fs.readdirSync(path.join(web, "worker")).map((f) => fs.readFileSync(path.join(web, "worker", f), "utf8")).join("\n");
+  ok(!/qrsortable/i.test(workerText), "no qrsortable in worker/");
+}
+
+// 12. No free Pro unlock in the UI: Pro may only be granted after a
+// server-verified payment (Mollie return) or a server-verified restore.
+// A button that calls setPro(true) on click is a revenue leak — the
+// BuergerPass v1.3 app had exactly this bug (free users became Pro).
+{
+  ok(!/onClick=\{\(\) => setPro\(true\)\}/.test(app), "no free-unlock button grants Pro on click");
+  const grants = app.match(/setPro\(true\)/g) ?? [];
+  eq(grants.length, 1, "setPro(true) only in verified restore (return uses setPro.mutate)");
+  ok(!app.includes("t.previewNote"), "no preview-unlock note in App");
+  ok(!app.includes("t.previewNoPay"), "no preview-no-pay note in App");
+  ok((app.match(/<PayForm/g) ?? []).length >= 2, "PayForm rendered in Home + MockIntro");
+  ok(!/no payment is taken on this website yet/i.test(app), "no stale 'no payment taken here' copy in App");
+}
+
+// Worker bundle builds and lands in dist/
+execFileSync("node", [path.join(web, "scripts/build-worker.mjs")], { stdio: "pipe" });
+ok(fs.existsSync(path.join(web, "dist/_worker.js")), "dist/_worker.js exists after build-worker");
+ok(fs.statSync(path.join(web, "dist/_worker.js")).size > 1000, "dist/_worker.js non-trivial");
+ok(fs.readFileSync(path.join(web, "dist/_worker.js"), "utf8").includes("/api/pay/create"), "worker bundle has pay routes");
+
+globalThis.fetch = savedFetch;
+fs.rmSync(payEntry, { force: true }); fs.rmSync(payOut, { force: true });
+
 fs.rmSync(entry, { force: true }); fs.rmSync(out, { force: true });
 console.log(`\n${pass} passed, ${fail} failed`);
 if (failures.length) { console.log("FAILURES:\n- " + failures.join("\n- ")); process.exit(1); }

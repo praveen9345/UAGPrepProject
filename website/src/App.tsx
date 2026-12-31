@@ -15,6 +15,7 @@ function SafeAreaTopScrim({ backgroundColor }: { backgroundColor?: string }) {
   );
 }
 import { api, type ApiResponse } from "./api";
+import * as pay from "./pay";
 import { BANK_TARGET, FREE_COUNT, FREE_TOPIC_COUNTS, TOPICS, TOPIC_COUNTS, TOPIC_WEIGHT, buildMockFrom, shuffle, type Question, type Topic } from "./data/bank-meta";
 // 600-question bank loads lazily on first session start (out of initial JS).
 let bankPromise: Promise<typeof import("./data/questions")> | null = null;
@@ -67,6 +68,34 @@ export function App() {
     onSuccess: invalidate, onError: (e) => setNotice(fmt(t.errPro, { msg: e.message })),
   });
   const pro = state?.settings.pro ?? false;
+
+  // Mollie return: ?paid=1&payment=tr_… — confirm with the worker (which
+  // asks Mollie), never trust the redirect alone.
+  const payReturnHandled = useRef(false);
+  useEffect(() => {
+    if (payReturnHandled.current || !state) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("paid") !== "1") return;
+    const paymentId = params.get("payment") ?? "";
+    if (!paymentId) return;
+    payReturnHandled.current = true;
+    const deviceId = pay.getDeviceId();
+    void pay.verifyReturn(paymentId, deviceId).then(async (r) => {
+      window.history.replaceState({}, "", window.location.pathname);
+      if (r.paid && r.email) {
+        pay.setPaidEmail(r.email);
+        await api.setPaidEmail({ email: r.email, deviceId });
+        setPro.mutate(true);
+        setNotice(r.deviceLimit ? t.deviceLimit : t.paySuccess);
+      } else {
+        setNotice(t.payFailed);
+      }
+    }).catch(() => {
+      window.history.replaceState({}, "", window.location.pathname);
+      setNotice(t.payFailed);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
   const stats = useMemo(() => {
     const prog = state?.progress ?? [];
@@ -207,7 +236,7 @@ export function App() {
             onFinish={(answers, durationSec) => submit.mutate({ mode: session.mode, topic: session.topic, durationSec, answers })} />
         )}
         {state && !session && view === "home" && (
-          <Home t={t} lang={lang} state={state} stats={stats} go={setView} pro={pro} setPro={(v) => setPro.mutate(v)}
+          <Home t={t} lang={lang} state={state} stats={stats} go={setView} pro={pro}
             startMock={startMock} startDiagnostic={startDiagnostic} startChartGauntlet={startChartGauntlet} startDue={startDue}
             drillWeak={() => stats.weakest ? startTopic(stats.weakest.topic) : startDiagnostic()} />
         )}
@@ -221,8 +250,8 @@ export function App() {
             bookmarkedCount={(state.progress ?? []).filter((p) => p.bookmarked).length}
             />
         )}
-        {state && !session && view === "mock" && <MockIntro t={t} lang={lang} stats={stats} pro={pro} setPro={(v) => setPro.mutate(v)} startMock={startMock} />}
-        {state && !session && view === "progress" && <ProgressView t={t} lang={lang} state={state} stats={stats} startBookmarks={startBookmarks} onSavePlan={(testDate, dailyGoal) => saveSettings.mutate({ language: lang, testDate, experience: state.settings.experience ?? "", dailyGoal })} />}
+        {state && !session && view === "mock" && <MockIntro t={t} lang={lang} stats={stats} pro={pro} startMock={startMock} />}
+        {state && !session && view === "progress" && <ProgressView t={t} lang={lang} state={state} stats={stats} pro={pro} setPro={(v) => setPro.mutate(v)} startBookmarks={startBookmarks} onSavePlan={(testDate, dailyGoal) => saveSettings.mutate({ language: lang, testDate, experience: state.settings.experience ?? "", dailyGoal })} />}
         <footer className="mt-16 border-t border-[var(--border)] pt-8 text-sm leading-relaxed text-[var(--dim)]">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div className="flex items-start gap-3">
@@ -289,8 +318,8 @@ function Bar({ value, label }: { value: number; label: string }) {
   );
 }
 
-function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnostic, startChartGauntlet, startDue, drillWeak }: {
-  t: Record<string, string>; lang: Lang; state: State; stats: Stats; go: (v: View) => void; pro: boolean; setPro: (v: boolean) => void;
+function Home({ t, lang, state, stats, go, pro, startMock, startDiagnostic, startChartGauntlet, startDue, drillWeak }: {
+  t: Record<string, string>; lang: Lang; state: State; stats: Stats; go: (v: View) => void; pro: boolean;
   startMock: () => void; startDiagnostic: () => void; startChartGauntlet: () => void; startDue: () => void; drillWeak: () => void;
 }) {
   const L = (en: string, es: string, de: string) => (lang === "es" ? es : lang === "de" ? de : en);
@@ -315,7 +344,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
   ];
   const faqs: [string, string][] = [
     [L("What is the real test like?", "¿Cómo es el examen real?", "Wie läuft die echte Prüfung?"), L("60 scored questions (plus 5 unscored), 3 choices each, 120 minutes, 70% to pass — 42 of 60. It costs about $175 at a PSI test centre, in person. If you fail, you can retake after 14 days. Note: PSI is moving to a new Test Taker Portal on 26 Jan 2027 — no booking or testing 23–25 Jan 2027, so book by 22 Jan or from 26 Jan.", "60 preguntas puntuadas (más 5 sin puntuar), 3 opciones, 120 minutos, 70 % para aprobar: 42 de 60. Cuesta unos $175 en un centro PSI. Si suspendes, puedes repetir a los 14 días. Nota: PSI cambia a un nuevo Portal del Candidato el 26 ene 2027: sin reservas ni exámenes del 23 al 25 ene 2027, reserva antes del 22 ene o a partir del 26 ene.", "60 gewertete Fragen (plus 5 ungewertete), 3 Antworten, 120 Minuten, 70 % zum Bestehen — 42 von 60. Kosten ca. 175 $ bei einem PSI-Testcenter. Bei Nichtbestehen: Wiederholung nach 14 Tagen. Hinweis: PSI wechselt am 26. Jan. 2027 auf ein neues Test-Taker-Portal – keine Buchung oder Prüfung vom 23. bis 25. Jan. 2027, also bis 22. Jan. oder ab 26. Jan. buchen.")],
-    [L("What is the pass guarantee?", "¿Qué es la garantía de aprobado?", "Was ist die Bestehensgarantie?"), L("Finish all 600 questions, score 85% or more on two timed mocks, and if you still don't pass the real test within 60 days, Pro is refunded. Full terms will be published with the store launch — no payment is taken on this website yet, so the guarantee applies to store purchases.", "Completa las 600 preguntas, saca 85 % o más en dos exámenes cronometrados y, si aun así no apruebas el examen real en 60 días, se reembolsa Pro. Los términos completos se publicarán con el lanzamiento en tienda; en esta web aún no se cobra nada, así que la garantía aplica a las compras de la tienda.", "Alle 600 Fragen bearbeiten, in zwei Probeprüfungen mit Zeitlimit 85 % oder mehr erreichen und, wenn du die echte Prüfung trotzdem nicht innerhalb von 60 Tagen bestehst, wird Pro erstattet. Die vollständigen Bedingungen erscheinen mit dem Store-Launch – auf dieser Website wird noch nichts bezahlt, die Garantie gilt also für Store-Käufe.")],
+    [L("What is the pass guarantee?", "¿Qué es la garantía de aprobado?", "Was ist die Bestehensgarantie?"), L("Finish all 600 questions, score 85% or more on two timed mocks, and if you still don't pass the real test within 60 days, Pro is refunded. Full terms will be published with the store launch. The guarantee applies to Pro purchases here and in the store.", "Completa las 600 preguntas, saca 85 % o más en dos exámenes cronometrados y, si aun así no apruebas el examen real en 60 días, se reembolsa Pro. Los términos completos se publicarán con el lanzamiento en tienda. La garantía aplica a las compras de Pro aquí y en la tienda.", "Alle 600 Fragen bearbeiten, in zwei Probeprüfungen mit Zeitlimit 85 % oder mehr erreichen und, wenn du die echte Prüfung trotzdem nicht innerhalb von 60 Tagen bestehst, wird Pro erstattet. Die vollständigen Bedingungen erscheinen mit dem Store-Launch. Die Garantie gilt für Pro-Käufe hier und im Store.")],
     [L("Why charts first?", "¿Por qué cartas primero?", "Warum Karten zuerst?"), L("Since 26 October 2026 the FAA asks chart questions from current sectional charts that are not in the study supplement. Memorising old figures is no longer enough — you have to read any chart, cold.", "Desde el 26 de octubre de 2026 la FAA usa cartas seccionales actuales que no están en el suplemento. Memorizar figuras antiguas ya no basta.", "Seit dem 26. Oktober 2026 stellt die FAA Chart-Fragen aus aktuellen Sectional-Karten, die nicht im Supplement stehen. Alte Figuren auswendig zu lernen reicht nicht mehr.")],
     [L("Are these the actual test questions?", "¿Son las preguntas reales del examen?", "Sind das die echten Prüfungsfragen?"), L("No — and anyone selling “actual questions” is selling you a problem. Every question here is original, written for this app, with a cited rule so you learn the reasoning, not the answer letter.", "No, y quien venda “preguntas reales” te está vendiendo un problema. Todas las preguntas aquí son originales, con su regla citada.", "Nein — und wer „echte Fragen“ verkauft, verkauft dir ein Problem. Alle Fragen hier sind eigens geschrieben, mit zitierter Regel.")],
     [L("Do I need an account?", "¿Necesito una cuenta?", "Brauche ich ein Konto?"), L("No. The free test needs no account and no email. Your progress is stored only on your device.", "No. La prueba gratis no necesita cuenta ni correo. Tu progreso se guarda solo en tu dispositivo.", "Nein. Der kostenlose Test braucht kein Konto und keine E-Mail. Dein Fortschritt bleibt nur auf deinem Gerät.")],
@@ -392,7 +421,7 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
       {/* Pass guarantee */}
       <section className="rounded-3xl border-2 border-[var(--accent)] bg-[var(--surface)] p-6">
         <p className="text-2xl font-extrabold">{L("✓ Pass guarantee", "✓ Garantía de aprobado", "✓ Bestehensgarantie")}</p>
-        <p className="mt-2 leading-relaxed text-[var(--dim)]">{L("Finish all 600 questions and score 85%+ on two timed mocks. If you still don't pass the real test within 60 days, Pro is refunded. Conditions: complete the bank and both mocks before your test date, and send us your PSI score report. Full terms come with the store launch — no payment is taken on this website yet.", "Completa las 600 preguntas y saca 85 % o más en dos exámenes cronometrados. Si aun así no apruebas el examen real en 60 días, se reembolsa Pro. Condiciones: completa el banco y ambos exámenes antes de tu fecha de examen y envíanos tu informe de PSI. Los términos completos llegan con el lanzamiento en tienda; en esta web aún no se cobra nada.", "Alle 600 Fragen bearbeiten und in zwei Probeprüfungen mit Zeitlimit 85 % oder mehr erreichen. Wenn du die echte Prüfung trotzdem nicht innerhalb von 60 Tagen bestehst, wird Pro erstattet. Bedingungen: Bank und beide Probeprüfungen vor dem Prüfungstermin abschließen und uns deinen PSI-Score-Report schicken. Vollständige Bedingungen kommen mit dem Store-Launch – auf dieser Website wird noch nichts bezahlt.")}</p>
+        <p className="mt-2 leading-relaxed text-[var(--dim)]">{L("Finish all 600 questions and score 85%+ on two timed mocks. If you still don't pass the real test within 60 days, Pro is refunded. Conditions: complete the bank and both mocks before your test date, and send us your PSI score report. Full terms come with the store launch.", "Completa las 600 preguntas y saca 85 % o más en dos exámenes cronometrados. Si aun así no apruebas el examen real en 60 días, se reembolsa Pro. Condiciones: completa el banco y ambos exámenes antes de tu fecha de examen y envíanos tu informe de PSI. Los términos completos llegan con el lanzamiento en tienda.", "Alle 600 Fragen bearbeiten und in zwei Probeprüfungen mit Zeitlimit 85 % oder mehr erreichen. Wenn du die echte Prüfung trotzdem nicht innerhalb von 60 Tagen bestehst, wird Pro erstattet. Bedingungen: Bank und beide Probeprüfungen vor dem Prüfungstermin abschließen und uns deinen PSI-Score-Report schicken. Vollständige Bedingungen kommen mit dem Store-Launch.")}</p>
       </section>
 
       {/* Your progress, only once you have started */}
@@ -473,10 +502,12 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
               <li>{t.proSets}</li>
               <li>{t.proRetake}</li>
             </ul>
-            <button type="button" onClick={() => setPro(true)} className="mt-5 w-full rounded-full bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)]">
-              {pro ? t.proActive : `${t.unlockPro} — $14.99`}
-            </button>
-            {/* Voucher — launch code FLY5: $5 off the $19.99 full price (= $14.99). Checks the code only; never unlocks Pro and no payment is taken here (preview). */}
+            {pro ? (
+              <p className="mt-5 w-full rounded-full bg-[var(--accent)] px-5 py-3 text-center font-bold text-[var(--on-accent)]">{t.proActive}</p>
+            ) : (
+              <PayForm t={t} />
+            )}
+            {/* Voucher — launch code FLY5: $5 off the $19.99 full price (= $14.99). Checks the code only; never unlocks Pro. Payment goes through the Mollie checkout below. */}
             <div className="mt-4 border-t border-slate-200 pt-4">
               <p className="text-sm font-extrabold">{L("Have a voucher code?", "¿Tienes un código de vale?", "Hast du einen Gutscheincode?")}</p>
               <div className="mt-2 flex gap-2">
@@ -507,9 +538,8 @@ function Home({ t, lang, state, stats, go, pro, setPro, startMock, startDiagnost
                 </button>
               </div>
               {voucherMsg ? <p className={`mt-2 text-sm ${voucherOk ? "font-bold text-[#0369a1]" : "text-[#7f1d1d]"}`}>{voucherMsg}</p> : null}
-              <p className="mt-2 text-xs text-slate-600">{L("Store promo codes are redeemed in the App Store or Play Store, not here. This code only changes the price shown — it never unlocks Pro by itself, and no payment is taken on this website yet.", "Los códigos promocionales de la tienda se canjean en el App Store o Play Store, no aquí. Este código solo cambia el precio mostrado: nunca desbloquea Pro por sí solo, y en esta web aún no se cobra nada.", "Store-Gutscheincodes werden im App Store oder Play Store eingelöst, nicht hier. Dieser Code ändert nur den angezeigten Preis — er schaltet Pro nie allein frei, und auf dieser Website wird noch nichts bezahlt.")}</p>
+              <p className="mt-2 text-xs text-slate-600">{L("Store promo codes are redeemed in the App Store or Play Store, not here. This code only changes the price shown — it never unlocks Pro by itself, and payment here goes through secure Mollie checkout.", "Los códigos promocionales de la tienda se canjean en el App Store o Play Store, no aquí. Este código solo cambia el precio mostrado: nunca desbloquea Pro por sí solo, y el pago aquí se hace por Mollie de forma segura.", "Store-Gutscheincodes werden im App Store oder Play Store eingelöst, nicht hier. Dieser Code ändert nur den angezeigten Preis — er schaltet Pro nie allein frei, und die Zahlung hier läuft über den sicheren Mollie-Checkout.")}</p>
             </div>
-            <p className="mt-2 text-center text-xs text-slate-600">{t.previewNote}</p>
           </div>
         </div>
       </section>
@@ -1095,7 +1125,7 @@ function LiveMetar({ lang }: { lang: Lang }) {
   );
 }
 
-function MockIntro({ t, lang, stats, pro, setPro, startMock }: { t: Record<string, string>; lang: Lang; stats: Stats; pro: boolean; setPro: (v: boolean) => void; startMock: () => void }) {
+function MockIntro({ t, lang, stats, pro, startMock }: { t: Record<string, string>; lang: Lang; stats: Stats; pro: boolean; startMock: () => void }) {
   return (
     <div>
       <h2 className="text-2xl font-extrabold">{t.mockTitle}</h2>
@@ -1111,8 +1141,7 @@ function MockIntro({ t, lang, stats, pro, setPro, startMock }: { t: Record<strin
               </div>
             : <div className="mt-5">
                 <p className="text-sm font-semibold">{t.proGate}</p>
-                <button type="button" onClick={() => setPro(true)} className="mt-3 rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)]">{t.unlockPro} — $14.99</button>
-                <p className="mt-2 text-xs opacity-80">{t.previewNoPay}</p>
+                <PayForm t={t} />
               </div>}
         </div>
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
@@ -1129,6 +1158,44 @@ function MockIntro({ t, lang, stats, pro, setPro, startMock }: { t: Record<strin
           <p className="mt-4 text-sm text-[var(--dim)]">{t.ready80}</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function PayForm({ t }: { t: Record<string, string> }) {
+  const [email, setEmail] = useState("");
+  const [voucher, setVoucher] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const start = async () => {
+    setErr("");
+    setBusy(true);
+    try {
+      pay.setPaidEmail(email.trim().toLowerCase());
+      const url = await pay.createCheckout(email, voucher || undefined);
+      window.location.href = url;
+    } catch {
+      setErr(t.payError);
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="mt-4 rounded-2xl border border-[var(--border)] p-4">
+      <label className="block text-sm font-bold">{t.payEmailLabel}
+        <input type="email" inputMode="email" autoComplete="email" value={email}
+          onChange={(e) => setEmail(e.target.value)} placeholder={t.payEmailPlaceholder}
+          className="mt-1 block w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-semibold text-[var(--text)]" />
+      </label>
+      <label className="mt-3 block text-sm font-bold">{t.payVoucherLabel}
+        <input type="text" autoComplete="off" value={voucher}
+          onChange={(e) => setVoucher(e.target.value)} placeholder={t.payVoucherPlaceholder}
+          className="mt-1 block w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-semibold text-[var(--text)]" />
+      </label>
+      <button type="button" onClick={start} disabled={busy || email.trim().length === 0}
+        className="mt-3 w-full rounded-xl bg-[var(--accent)] px-5 py-3 font-bold text-[var(--on-accent)] disabled:opacity-60">
+        {busy ? t.payingRedirect : t.payWithMollie}
+      </button>
+      {err && <p role="alert" className="mt-2 text-sm font-semibold">{err}</p>}
     </div>
   );
 }
@@ -1555,11 +1622,48 @@ function ReadinessMaths({ lang, state, stats, onSavePlan }: {
   );
 }
 
-function ProgressView({ t, lang, state, stats, startBookmarks, onSavePlan }: { t: Record<string, string>; lang: Lang; state: State; stats: Stats; startBookmarks: () => void; onSavePlan: (testDate: string, dailyGoal: number) => void }) {
+function ProgressView({ t, lang, state, stats, pro, setPro, startBookmarks, onSavePlan }: { t: Record<string, string>; lang: Lang; state: State; stats: Stats; pro: boolean; setPro: (v: boolean) => void; startBookmarks: () => void; onSavePlan: (testDate: string, dailyGoal: number) => void }) {
   const queryClient = useQueryClient();
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetError, setResetError] = useState("");
   const [backupMsg, setBackupMsg] = useState("");
+  const [restoreEmail, setRestoreEmail] = useState(state.paidEmail ?? "");
+  const [restoreMsg, setRestoreMsg] = useState("");
+  const [deviceCount, setDeviceCount] = useState<number | null>(null);
+  const [restoring, setRestoring] = useState(false);
+  const doRestore = async () => {
+    setRestoring(true);
+    setRestoreMsg("");
+    try {
+      const deviceId = pay.getDeviceId();
+      const r = await pay.checkPaid(restoreEmail, deviceId);
+      if (r.paid) {
+        const email = restoreEmail.trim().toLowerCase();
+        pay.setPaidEmail(email);
+        await api.setPaidEmail({ email, deviceId });
+        setPro(true);
+        setDeviceCount(r.devices ?? null);
+        setRestoreMsg(r.deviceLimit ? t.deviceLimit : t.paySuccess);
+        queryClient.invalidateQueries({ queryKey: ["state"] });
+      } else {
+        setRestoreMsg(t.restoreNotFound);
+      }
+    } catch {
+      setRestoreMsg(t.payError);
+    }
+    setRestoring(false);
+  };
+  const doRemoveDevice = async () => {
+    const email = state.paidEmail ?? restoreEmail;
+    if (!email) return;
+    try {
+      const remaining = await pay.removeDevice(email, pay.getDeviceId());
+      setDeviceCount(remaining);
+      setRestoreMsg("");
+    } catch {
+      setRestoreMsg(t.payError);
+    }
+  };
   const backupInputRef = useRef<HTMLInputElement | null>(null);
   const exportBackup = async () => {
     const { json } = await api.exportData({});
@@ -1618,6 +1722,31 @@ function ProgressView({ t, lang, state, stats, startBookmarks, onSavePlan }: { t
         <p className="mt-1 text-sm text-[var(--dim)]">{bookmarked.length === 1 ? t.bookmarkedOne : fmt(t.bookmarkedMany, { n: bookmarked.length })} · {state.reportCount === 1 ? t.reportOne : fmt(t.reportMany, { n: state.reportCount })}</p>
         <button type="button" onClick={startBookmarks} disabled={bookmarked.length === 0}
           className="mt-3 rounded-xl bg-[var(--text)] px-4 py-2.5 font-bold text-[var(--bg)] disabled:opacity-70">{t.drillBookmarks}</button>
+      </section>
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <h3 className="font-extrabold">{t.restoreTitle}</h3>
+        {pro && state.paidEmail && (
+          <p className="mt-1 text-sm text-[var(--dim)]">
+            {t.payEmailLabel}: {state.paidEmail}
+            {deviceCount !== null && <> · {deviceCount}/5</>}
+          </p>
+        )}
+        <div className="mt-3 flex flex-wrap items-end gap-2">
+          <label className="text-sm font-bold">{t.payEmailLabel}
+            <input type="email" inputMode="email" autoComplete="email" value={restoreEmail}
+              onChange={(e) => setRestoreEmail(e.target.value)} placeholder={t.payEmailPlaceholder}
+              className="mt-1 block w-72 max-w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-semibold" />
+          </label>
+          <button type="button" onClick={doRestore} disabled={restoring || restoreEmail.trim().length === 0}
+            className="rounded-xl bg-[var(--text)] px-4 py-2.5 font-bold text-[var(--bg)] disabled:opacity-60">
+            {restoring ? t.payingRedirect : t.restoreButton}
+          </button>
+          {pro && state.paidEmail && (
+            <button type="button" onClick={doRemoveDevice}
+              className="rounded-xl border border-[var(--border)] px-4 py-2.5 font-bold">{t.removeDevice}</button>
+          )}
+        </div>
+        {restoreMsg && <p className="mt-2 text-sm font-semibold" role="status">{restoreMsg}</p>}
       </section>
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <h3 className="font-extrabold">{t.exportBackup} / {t.restoreBackup}</h3>
