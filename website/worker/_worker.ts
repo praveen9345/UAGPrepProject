@@ -14,6 +14,9 @@ import { computeAmount, localeFromAcceptLanguage, normalizeEmail } from "./valid
 export interface Env {
   MOLLIE_API_KEY?: string;
   PAID: KVLike;
+  // Platform-provided static-asset binding (Pages Advanced Mode).
+  // Optional in the type so unit tests can pass an env without it.
+  ASSETS?: { fetch(request: Request): Promise<Response> };
 }
 
 const json = (status: number, body: unknown) =>
@@ -63,7 +66,14 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    if (!path.startsWith("/api/pay/")) return json(404, { error: "not_found" });
+    // Static assets and SPA pages: let Pages serve them. In Advanced Mode
+    // this worker handles EVERY request; without this fallback the whole
+    // site 404s (learned live on BuergerPass Dec 31, 2026 — and the live
+    // UAGPrep site was down from its first worker deploy until this fix).
+    if (!path.startsWith("/api/pay/")) {
+      if (env.ASSETS) return env.ASSETS.fetch(request);
+      return json(404, { error: "not_found" });
+    }
     if (request.method === "POST" && !sameOrigin(request)) return json(403, { error: "forbidden" });
     if (!env.PAID) return json(503, { error: "payment_unavailable" });
 

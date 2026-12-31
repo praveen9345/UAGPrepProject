@@ -244,6 +244,28 @@ async function callWorker(kv, { method = "GET", path, body, headers = {}, key = 
   eq(other.status, 404, "non-pay path 404");
 }
 
+// Static-asset fallback: in Advanced Mode the worker handles EVERY request,
+// so non-/api paths must fall through to env.ASSETS. Without this the whole
+// site 404s — the live UAGPrep site was down from its first worker deploy
+// (ffe70148, Dec 31, 2026) until this fix; only /api/pay/* answered.
+{
+  const kv = makeKV();
+  const assets = { fetch: async (req) => new Response("asset:" + new URL(req.url).pathname, { status: 200, headers: { "Content-Type": "text/html" } }) };
+  const env = { MOLLIE_API_KEY: PLACEHOLDER_KEY, PAID: kv, ASSETS: assets };
+  const home = await worker.fetch(new Request("https://uagprep.pages.dev/"), env);
+  eq(home.status, 200, "homepage falls through to ASSETS");
+  eq(await home.text(), "asset:/", "ASSETS serves homepage");
+  const asset = await worker.fetch(new Request("https://uagprep.pages.dev/assets/logo.webp"), env);
+  eq(asset.status, 200, "asset path falls through to ASSETS");
+  // Without an ASSETS binding (unit-test envs), non-API paths still 404.
+  const noAssets = await worker.fetch(new Request("https://uagprep.pages.dev/"), { MOLLIE_API_KEY: PLACEHOLDER_KEY, PAID: kv });
+  eq(noAssets.status, 404, "homepage without ASSETS binding 404s");
+  // /api/pay/* paths never fall through to assets.
+  const unknown = await worker.fetch(new Request("https://uagprep.pages.dev/api/pay/nope"), env);
+  eq(unknown.status, 404, "unknown /api/pay path 404s, never assets");
+  eq(await unknown.json(), { error: "not_found" }, "unknown /api/pay path returns JSON 404");
+}
+
 // Webhook fetch-to-confirm
 {
   const kv = makeKV(); mollieMode = "paid";
