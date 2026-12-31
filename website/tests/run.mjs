@@ -186,7 +186,7 @@ eq(localeFromAcceptLanguage("fr-FR"), "en_US", "locale default en");
 // Mocked Mollie fetch (records every call; never touches the network)
 const mockRes = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 let mollieCalls = [];
-let mollieMode = "paid"; // paid | open | throw | notfound | refunded | partial
+let mollieMode = "paid"; // paid | open | throw | notfound | refunded | partial | patchfail
 const savedFetch = globalThis.fetch;
 globalThis.fetch = async (input, init) => {
   const url = String(input);
@@ -197,6 +197,7 @@ globalThis.fetch = async (input, init) => {
   }
   if (url.includes("/v2/payments/")) {
     const id = url.split("/v2/payments/")[1].split("?")[0];
+    if (init?.method === "PATCH" && mollieMode === "patchfail") return mockRes(500, { status: 500, title: "Server Error" });
     if (mollieMode === "notfound" || id === "tr_fake") return mockRes(404, { status: 404, title: "Not Found" });
     // Mollie keeps status "paid" after a refund; amountRefunded is the signal.
     const amountRefunded = mollieMode === "refunded" ? "14.99" : mollieMode === "partial" ? "5.00" : "0.00";
@@ -224,12 +225,19 @@ async function callWorker(kv, { method = "GET", path, body, headers = {}, key = 
   const r = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "Buyer@Example.com" }, headers: { "Accept-Language": "de-DE" } });
   eq(r.status, 200, "create 200");
   eq(r.data.checkoutUrl, "https://www.mollie.com/checkout/test", "create returns checkoutUrl");
-  eq(mollieCalls.length, 1, "create calls Mollie once");
+  eq(mollieCalls.length, 2, "create + PATCH redirect");
   const sent = JSON.parse(mollieCalls[0].init.body);
   eq(sent.amount, { value: "14.99", currency: "USD" }, "create amount USD 14.99");
   eq(sent.metadata, { email: "buyer@example.com", product: "uagprep" }, "create metadata email+product");
-  eq(sent.redirectUrl, "https://uagprep.pages.dev/?paid=1&payment={id}", "create redirectUrl");
+  // The redirect URL cannot contain a {id} placeholder: Mollie does NOT
+  // substitute it (proven live Dec 31, 2026 — the redirect came back with
+  // a literal "{id}"). Create with the plain return URL, then PATCH the
+  // final URL with the real payment id.
+  eq(sent.redirectUrl, "https://uagprep.pages.dev/?paid=1", "create redirectUrl plain");
   eq(sent.webhookUrl, "https://uagprep.pages.dev/api/pay/webhook", "create webhookUrl");
+  const patched = JSON.parse(mollieCalls[1].init.body);
+  eq(mollieCalls[1].init.method, "PATCH", "redirect PATCH method");
+  eq(patched.redirectUrl, "https://uagprep.pages.dev/?paid=1&payment=tr_test123", "PATCH sets final redirectUrl with real id");
   eq(sent.locale, "de_DE", "create locale de_DE");
   ok(mollieCalls[0].init.headers.Authorization === `Bearer ${PLACEHOLDER_KEY}`, "create uses Bearer key");
   const bad = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "not-an-email" } });
@@ -242,6 +250,15 @@ async function callWorker(kv, { method = "GET", path, body, headers = {}, key = 
   eq(xorig.status, 403, "create cross-origin 403");
   const other = await callWorker(kv, { path: "/something-else" });
   eq(other.status, 404, "non-pay path 404");
+}
+
+// A failed redirect PATCH is non-fatal: create still returns checkoutUrl
+{
+  const kv = makeKV(); mollieCalls = []; mollieMode = "patchfail";
+  const r = await callWorker(kv, { method: "POST", path: "/api/pay/create", body: { email: "buyer@example.com" } });
+  eq(r.status, 200, "create 200 even when PATCH fails");
+  eq(r.data.checkoutUrl, "https://www.mollie.com/checkout/test", "create returns checkoutUrl even when PATCH fails");
+  eq(mollieCalls.length, 2, "create still attempted the PATCH");
 }
 
 // Static-asset fallback: in Advanced Mode the worker handles EVERY request,

@@ -4,7 +4,7 @@
 // (webhook fetch-to-confirm, or the verify endpoint). The Mollie API key
 // comes only from env.MOLLIE_API_KEY and is never exposed to the browser.
 import { CONFIG } from "./config";
-import { createPayment, getPayment, MollieError, type MollieAmount } from "./mollie";
+import { createPayment, getPayment, updatePayment, MollieError, type MollieAmount } from "./mollie";
 import {
   checkRateLimit, getPaidRecord, markPaid, registerDevice, removeDevice, revokePaid,
   type KVLike,
@@ -91,11 +91,15 @@ export default {
       const origin = url.origin;
       let payment;
       try {
+        // The payment id is assigned by Mollie at creation, so the redirect
+        // URL containing `?paid=1&payment=${id}` cannot be set in the
+        // create call: create with the plain return URL, then PATCH the
+        // final one (same pattern as the BuergerPass worker).
         payment = await createPayment(key, {
           amount,
           currency: CONFIG.currency,
           description: CONFIG.description,
-          redirectUrl: `${origin}/?paid=1&payment={id}`,
+          redirectUrl: `${origin}/?paid=1`,
           webhookUrl: `${origin}/api/pay/webhook`,
           metadata: { email, product: CONFIG.product },
           locale: localeFromAcceptLanguage(request.headers.get("Accept-Language")),
@@ -105,6 +109,12 @@ export default {
       }
       const checkoutUrl = payment._links?.checkout?.href;
       if (!checkoutUrl) return json(502, { error: "payment_failed" });
+      try {
+        await updatePayment(key, payment.id, { redirectUrl: `${origin}/?paid=1&payment=${payment.id}` });
+      } catch {
+        // Non-fatal: the browser also stores the payment id in
+        // sessionStorage as fallback for the return-page check.
+      }
       return json(200, { checkoutUrl });
     }
 

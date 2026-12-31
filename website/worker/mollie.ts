@@ -70,6 +70,25 @@ export async function getPayment(key: string, id: string): Promise<MolliePayment
   return body as MolliePayment;
 }
 
+// Update an open payment (Mollie PATCH /v2/payments/{id}).
+// Used to set the final redirectUrl once the payment id is known:
+// the id is only assigned by Mollie at creation, so the redirect URL
+// containing `?paid=1&payment={id}` cannot be set in the create call —
+// Mollie does NOT substitute a {id} placeholder (proven live Dec 31,
+// 2026: the redirect came back with a literal "{id}" and the site
+// wrongly showed "Payment failed" for a payment that had succeeded).
+export async function updatePayment(
+  key: string,
+  id: string,
+  patch: { redirectUrl?: string; webhookUrl?: string; description?: string; metadata?: Record<string, unknown> },
+): Promise<MolliePayment> {
+  const body = await call(key, `/payments/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(patch),
+  });
+  return body as MolliePayment;
+}
+
 export async function createRefund(
   key: string,
   id: string,
